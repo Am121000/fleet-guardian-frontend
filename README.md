@@ -3,6 +3,8 @@
 Single-page React + Tailwind + Leaflet dashboard (no build step, libraries load from CDNs). Black, blue and white
 theme with a dark mode.
 
+Sign in with the demo login (username `admin`, password `admin`). It is a front-end gate hard-coded in `index.html`, so anyone can read it: it is for the demo only and is not real security.
+
 Tabs: **Live** (map, city events, geofence drawing, time machine, incidents), **Forecast**, **Drivers** (scorecards,
 leaderboard, trip replay), **Maintenance**, **Pipeline** (alerts topic, scale test). Header: fleet **Report** (printable)
 and a light/dark switch.
