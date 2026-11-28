@@ -495,6 +495,7 @@ const ICONS = {
   bell: ["M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15L6 17Z", "M10 21a2 2 0 0 0 4 0"],
   mapview: ["M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z", "M9 4v14M15 6v14"],
   list: ["M4 6h16M4 12h16M4 18h16"],
+  cart: ["M4 5h2l2.2 10.5h9.6L20 8H7.2", "M10 20a1 1 0 1 0 0-.01", "M17 20a1 1 0 1 0 0-.01"],
   rupee: ["M7 5h10", "M7 9.5h10", "M9 5c5.5 0 7 3.2 4.6 6.2C12 13.2 9.5 13.4 9 13.4L16.5 20"],
   route: ["M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"],
   users: ["M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z", "M2.5 20c0-3.3 2.9-5.5 6.5-5.5S15.5 16.7 15.5 20", "M16 4.5a3.5 3.5 0 0 1 0 6.5", "M18 14.8c2 .6 3.5 2.3 3.5 5.2"],
@@ -588,7 +589,7 @@ function SideNav({ tab, setTab, alerts, onLogout }) {
     <Icon name={icon} size={19} /><span className="hidden lg:inline">{label}</span>{badge > 0 && <span className="nav-badge hidden lg:inline-flex">{badge}</span>}</button>);
   const rule = <div className="my-3 mx-5" style={{ borderTop: "1px solid var(--line)" }}></div>;
   return (<nav className="w-[68px] lg:w-[218px] flex-shrink-0 py-3 flex flex-col" style={{ background: "var(--shell)", borderRight: "1px solid var(--line)" }}>
-    {item("live", "Cabs", "car")}{item("business", "Business", "rupee")}{item("forecast", "Forecast", "trend")}{item("drivers", "Drivers", "user")}{item("maintenance", "Maintenance", "wrench")}
+    {item("live", "Cabs", "car")}{item("business", "Business", "rupee")}{item("planning", "Fleet planning", "cart")}{item("forecast", "Forecast", "trend")}{item("drivers", "Drivers", "user")}{item("maintenance", "Maintenance", "wrench")}
     {rule}{item("alerts", "Alerts", "bell", alerts)}{item("events", "City events", "star")}
     <div className="flex-1"></div>
     <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="nav-item no-underline" title="Fleet report"><Icon name="doc" size={19} /><span className="hidden lg:inline">Report</span></a>
@@ -1093,9 +1094,14 @@ function Wheel({ cx, cy }) {
 }
 const CAR_COLORS = ["#f2f4f7", "#dfe3ea", "#aeb6c3", "#1d2026", "#f2f4f7", "#1f4bff"];
 const carColor = id => CAR_COLORS[(parseInt(String(id || "").replace(/\D/g, ""), 10) || 0) % CAR_COLORS.length];
-function VehicleArt({ model = "", color = "#f2f4f7", uid = "x" }) {
-  const mpv = /innova|crysta|ertiga|mpv/i.test(model), ev = /ev|tigor/i.test(model), u = String(uid).replace(/\W/g, ""), g = "vg" + u, gl = "vl" + u, bl = "vb" + u;
-  const body = mpv ? "M22 110V84Q22 76 32 74L70 68Q82 44 112 40H214Q240 40 258 62L268 72L298 80Q312 84 312 98V110Z"
+function bodyOf(model, body) {
+  if (body) return body;
+  return /innova|crysta|ertiga|mpv|suv/i.test(model) ? "suv" : /wagonr|swift|hatch|i10|tiago/i.test(model) ? "hatchback" : "sedan";
+}
+function VehicleArt({ model = "", color = "#f2f4f7", uid = "x", body: bodyProp }) {
+  const kind = bodyOf(model, bodyProp), mpv = kind === "suv", hatch = kind === "hatchback", ev = /ev|tigor|tiago/i.test(model), u = String(uid).replace(/\W/g, ""), g = "vg" + u, gl = "vl" + u, bl = "vb" + u;
+  const body = mpv ? "M22 110V78Q22 70 30 68L50 41Q54 36 64 36H208Q238 36 256 62L266 74L298 80Q312 84 312 98V110Z"
+    : hatch ? "M46 110V84Q46 74 54 72L66 66Q76 48 104 46H190Q216 46 232 68L238 72L296 80Q312 84 312 98V110Z"
     : "M22 110V88Q22 80 32 78L76 72Q90 50 120 46H196Q226 46 246 66L252 70L296 78Q312 82 312 96V110Z";
   return (<svg viewBox="0 0 330 150" className="w-full h-full art" role="img" aria-label={model || "cab"}>
     <defs>
@@ -1104,18 +1110,22 @@ function VehicleArt({ model = "", color = "#f2f4f7", uid = "x" }) {
       <filter id={bl} x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="4.5" /></filter></defs>
     <ellipse cx="165" cy="133" rx="134" ry="8" fill="#000" opacity=".26" filter={"url(#" + bl + ")"} />
     <path d={body} fill={color} /><path d={body} fill={"url(#" + g + ")"} />
-    {mpv ? (<g><path d="M88 66Q96 50 114 48H150V66Z" fill={"url(#" + gl + ")"} /><path d="M156 48H194V66H156Z" fill={"url(#" + gl + ")"} /><path d="M200 48H214Q232 48 246 64L250 66H200Z" fill={"url(#" + gl + ")"} />
-      <path d="M153 48V66M197 48V66" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)
+    {mpv ? (<g><path d="M64 44H104V69H46Z" fill={"url(#" + gl + ")"} /><path d="M110 44H154V69H110Z" fill={"url(#" + gl + ")"} /><path d="M160 44H206Q226 44 242 62L247 69H160Z" fill={"url(#" + gl + ")"} />
+      <path d="M107 44V69M157 44V69" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)
+      : hatch ? (<g><path d="M82 68Q88 55 106 53H146V68Z" fill={"url(#" + gl + ")"} /><path d="M152 53H190Q210 53 224 70L228 72H152V53Z" fill={"url(#" + gl + ")"} /><path d="M149 53V70" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)
       : (<g><path d="M96 72Q103 55 122 53H146V72Z" fill={"url(#" + gl + ")"} /><path d="M152 53H196Q216 53 232 70L238 72H152Z" fill={"url(#" + gl + ")"} /><path d="M149 53V72" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)}
     <path d="M149 74V106M102 76L96 106" stroke="rgba(0,0,0,.15)" strokeWidth="1.5" /><path d="M158 86h12" stroke="rgba(0,0,0,.35)" strokeWidth="2" strokeLinecap="round" />
-    <rect x="20" y="104" width="292" height="7" rx="2" fill="rgba(0,0,0,.34)" />
+    <rect x={hatch ? 44 : 20} y="104" width={hatch ? 268 : 292} height="7" rx="2" fill="rgba(0,0,0,.34)" />
     {ev && <g><path d="M30 94H300" stroke="#1f4bff" strokeWidth="3" strokeLinecap="round" opacity=".85" /><path d="M270 82l-6 9h4.5l-2 8 8-11h-4.5z" fill="#1f4bff" /></g>}
-    <rect x="298" y={mpv ? 86 : 83} width="11" height="7" rx="2" fill="#fff3c4" /><rect x="20" y="86" width="4" height="12" rx="1.5" fill="#ff5a4f" />
-    <rect x="24" y="97" width="15" height="6" rx="1.5" fill="#f4c430" opacity=".95" />
-    <Wheel cx="86" cy="112" /><Wheel cx="250" cy="112" />
+    <rect x="298" y={mpv ? 86 : 83} width="11" height="7" rx="2" fill="#fff3c4" /><rect x={hatch ? 44 : 20} y="84" width="4" height="12" rx="1.5" fill="#ff5a4f" />
+    <rect x={hatch ? 50 : 24} y="97" width="15" height="6" rx="1.5" fill="#f4c430" opacity=".95" />
+    <Wheel cx={hatch ? 100 : 86} cy="112" /><Wheel cx="250" cy="112" />
   </svg>);
 }
 
+const BODY = { hatchback: "Hatchback", sedan: "Sedan", suv: "SUV / MPV" };
+const FUEL = { cng: "CNG", petrol: "Petrol", diesel: "Diesel", ev: "Electric" };
+const lakh = n => "₹" + (n / 1e5).toFixed(1) + " L";
 const PLAT = { uber: "Uber", ola: "Ola", rapido: "Rapido", namma_yatri: "Namma Yatri" };
 const inr = n => (n < 0 ? "-₹" : "₹") + Math.abs(Math.round(n || 0)).toLocaleString("en-IN");
 const STATE = { on_trip: { label: "On trip", color: "#1f4bff", soft: "rgba(31,75,255,.1)" }, idle: { label: "Idle", color: "#6b7280", soft: "rgba(107,114,128,.12)" }, offline: { label: "Off duty", color: "#9aa0ab", soft: "rgba(154,160,171,.14)" } };
@@ -1125,12 +1135,14 @@ function PlatformBadge({ k, small }) {
   if (CFG.LOGOS && !bad) return <img src={"logos/" + k + ".svg"} alt={name} title={name} onError={() => setBad(true)} style={{ height: small ? 14 : 18 }} />;
   return <span className={"inline-flex items-center rounded-md font-semibold whitespace-nowrap " + (small ? "px-1.5 py-0.5 text-[10.5px]" : "px-2 py-1 text-[11px]")} style={{ background: "var(--surface2)", border: "1px solid var(--line)", color: "var(--ink)" }}>{name}</span>;
 }
-const DEF_F = { status: "any", cab: "any", platforms: {}, attn: false, risk: [0, 100], levels: { low: true, medium: true, high: true, critical: true }, models: {}, fuel: "any", maint: { ok: true, watch: true, service_soon: true, urgent: true }, nearEvent: false };
+const DEF_F = { status: "any", cab: "any", platforms: {}, bodies: {}, fuels: {}, attn: false, risk: [0, 100], levels: { low: true, medium: true, high: true, critical: true }, models: {}, fuel: "any", maint: { ok: true, watch: true, service_soon: true, urgent: true }, nearEvent: false };
 const passes = (v, f) => {
   if (f.status === "moving" && !(v.speed > 1)) return false;
   if (f.status === "stopped" && v.speed > 1) return false;
   if (f.cab !== "any" && v.cabState !== f.cab) return false;
   if (v.platform && f.platforms[v.platform] === false) return false;
+  if (v.bodyType && f.bodies[v.bodyType] === false) return false;
+  if (v.fuelType && f.fuels[v.fuelType] === false) return false;
   if (f.attn && !(v.riskLevel === "high" || v.riskLevel === "critical" || (v.violations && v.violations.length) || v.tempLevel > 0)) return false;
   if (v.riskScore < f.risk[0] || v.riskScore > f.risk[1]) return false;
   if (v.riskLevel && f.levels[v.riskLevel] === false) return false;
@@ -1167,6 +1179,8 @@ function FilterPanel({ f, setF, vehicles, models }) {
         <input type="range" min="0" max="100" value={f.risk[1]} onChange={e => set({ risk: [f.risk[0], Math.max(+e.target.value, f.risk[0])] })} /></div>
       <div className="flex gap-2 mt-3"><div className="rbox">FROM <b className="tabular-nums">{f.risk[0]}</b></div><div className="rbox">TO <b className="tabular-nums">{f.risk[1]}</b></div></div></FSec>
     <FSec title="Risk level"><div className="grid grid-cols-2 gap-y-3">{Object.entries(LEVELS).map(([k, l]) => cbx("levels", k, l.label))}</div></FSec>
+    <FSec title="Body type"><div className="space-y-3">{Object.entries(BODY).map(([k, n]) => cbx("bodies", k, n))}</div></FSec>
+    <FSec title="Fuel type"><div className="grid grid-cols-2 gap-y-3">{Object.entries(FUEL).map(([k, n]) => cbx("fuels", k, n))}</div></FSec>
     {models.length > 0 && <FSec title="Vehicle model"><div className="space-y-3">{models.map(m => cbx("models", m, m))}</div></FSec>}
     <FSec title="Fuel level">{chips("fuel", [["any", "Any"], ["low", "Low"], ["mid", "Mid"], ["high", "High"]])}</FSec>
     <FSec title="Maintenance" open={false}><div className="grid grid-cols-2 gap-y-3">{Object.entries(MSTAT).map(([k, m]) => cbx("maint", k, m.label))}</div></FSec>
@@ -1184,14 +1198,14 @@ function VehicleCard({ v, sel, pinned, onSelect, onPin, idx }) {
         <span className="flex items-center gap-1 whitespace-nowrap" style={{ color: lv.color }}><Icon name="shield" size={14} /><b className="tabular-nums">{Math.round(v.riskScore)}</b></span></div>
       <button onClick={e => { e.stopPropagation(); onPin(); }} className="p-1 -m-1 transition" style={{ color: pinned ? "#e5484d" : "var(--muted)" }} title={pinned ? "Unpin" : "Pin to the top"}>
         <svg viewBox="0 0 24 24" width="17" height="17" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg></button></div>
-    <div className="relative h-[130px] my-1.5"><VehicleArt model={v.model || ""} color={carColor(v.deviceId)} uid={v.deviceId} />
+    <div className="relative h-[130px] my-1.5"><VehicleArt model={v.model || ""} body={v.bodyType} color={carColor(v.deviceId)} uid={v.deviceId} />
       <div className="absolute left-0 bottom-0 flex items-center gap-1.5">
         {cs && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1.5" style={{ background: cs.soft, color: cs.color }}>{v.cabState === "on_trip" && <span className="w-1.5 h-1.5 rounded-full livedot" style={{ background: cs.color }}></span>}{cs.label}{v.cabState === "on_trip" && v.loaded === false ? " · to pickup" : ""}</span>}
         {m && <span className="text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: m.soft, color: m.color }}>{m.label}</span>}</div>
       <div className="absolute right-0 bottom-0 flex items-center gap-1.5">{near && <span className="text-[11px] font-medium px-2 py-0.5 rounded-full note-blue">Near event</span>}{v.platform && v.cabState !== "offline" && <PlatformBadge k={v.platform} small />}</div></div>
     <div className="flex items-end justify-between gap-3">
       <div className="min-w-0"><div className="text-[15px] font-semibold leading-tight">{v.deviceId}</div>
-        <div className="text-[12px] truncate mt-1"><span style={{ color: TONE[st.tone] }}>{v.replay ? "At " + clock(v.ts) : st.text}</span><span className="muted"> · {v.model || "Cab"}</span></div></div>
+        <div className="text-[12px] truncate mt-1"><span style={{ color: TONE[st.tone] }}>{v.replay ? "At " + clock(v.ts) : st.text}</span><span className="muted"> · {v.model || "Cab"}{v.bodyType ? " · " + (BODY[v.bodyType] || v.bodyType) : ""}{v.fuelType ? " · " + (FUEL[v.fuelType] || v.fuelType) : ""}</span></div></div>
       <div className="text-right flex-shrink-0"><div className="text-[17px] font-semibold tabular-nums leading-none">{v.todayNet != null ? inr(v.todayNet) : "–"}</div><div className="text-[11px] muted mt-1">{v.todayTrips != null ? v.todayTrips + " trip" + (v.todayTrips === 1 ? "" : "s") + " today" : "today"}</div></div></div>
   </div>);
 }
@@ -1201,7 +1215,7 @@ function MapCard({ v, onClose, onDetails, onTrip }) {
   return (<div className="mappop absolute right-16 bottom-4 z-[1000] w-[264px]">
     <div className="flex items-center justify-between text-[12px]"><span className="flex items-center gap-1.5" style={{ color: lv.color }}><Icon name="shield" size={14} /><b>Risk {Math.round(v.riskScore)}</b><span className="muted font-normal">· {lv.label}</span></span>
       <button onClick={onClose} className="muted hover:text-ink-900"><Icon name="x" size={15} /></button></div>
-    <div className="h-[92px] my-1"><VehicleArt model={v.model || ""} color={carColor(v.deviceId)} uid={"m" + v.deviceId} /></div>
+    <div className="h-[92px] my-1"><VehicleArt model={v.model || ""} body={v.bodyType} color={carColor(v.deviceId)} uid={"m" + v.deviceId} /></div>
     <div className="text-[15px] font-semibold leading-tight">{v.deviceId} <span className="muted font-normal text-[13px]">· {v.model || "Vehicle"}</span></div>
     <div className="text-[12px] mt-1" style={{ color: TONE[st.tone] }}>{st.text} · {Math.round(v.speed)}/{Math.round(v.speedLimit || 0)} km/h</div>
     {v.cabState && <div className="text-[12px] mt-1.5 flex items-center gap-2"><span style={{ color: (STATE[v.cabState] || {}).color }}>{(STATE[v.cabState] || {}).label}</span>{v.platform && v.cabState !== "offline" && <PlatformBadge k={v.platform} small />}{v.todayNet != null && <span className="muted">· {inr(v.todayNet)} today</span>}</div>}
@@ -1236,9 +1250,9 @@ function Insights({ list }) {
 }
 function MoneyBar({ f }) {
   const total = Math.max(1, f.gross + f.tips);
-  const seg = [["Platform fees", f.fees, "#9aa3b2"], ["Fuel / energy", f.fuel, "#d98a00"], ["Driver pay", f.driverPay, "#4b5563"], ["Fixed costs", f.fixed, "#c4cad5"], [f.profit >= 0 ? "Profit" : "Loss", Math.abs(f.profit), f.profit >= 0 ? "#1f4bff" : "#dc2626"]];
+  const seg = [["Platform fees", f.fees, "#9aa3b2"], ["Fuel / energy", f.fuel, "#d98a00"], ["Servicing", f.maint || 0, "#e8b04a"], ["Driver pay", f.driverPay, "#4b5563"], ["Fixed costs", f.fixed, "#c4cad5"], [f.profit >= 0 ? "Profit" : "Loss", Math.abs(f.profit), f.profit >= 0 ? "#1f4bff" : "#dc2626"]];
   return (<div><div className="flex h-3.5 rounded-full overflow-hidden" style={{ background: "var(--line)" }}>{seg.map(([l, v, c]) => <div key={l} className="bar-anim" title={l + " " + inr(v)} style={{ width: (v / (total + (f.profit < 0 ? Math.abs(f.profit) : 0)) * 100) + "%", background: c }}></div>)}</div>
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">{seg.map(([l, v, c]) => (<div key={l}><div className="flex items-center gap-1.5 text-[11px] muted"><span className="w-2 h-2 rounded-full" style={{ background: c }}></span>{l}</div><div className="text-[15px] font-semibold tabular-nums mt-1">{inr(v)}</div><div className="text-[11px] muted tabular-nums">₹{(v / total * 100).toFixed(0)} of every ₹100</div></div>))}</div></div>);
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4">{seg.map(([l, v, c]) => (<div key={l}><div className="flex items-center gap-1.5 text-[11px] muted"><span className="w-2 h-2 rounded-full" style={{ background: c }}></span>{l}</div><div className="text-[15px] font-semibold tabular-nums mt-1">{inr(v)}</div><div className="text-[11px] muted tabular-nums">₹{(v / total * 100).toFixed(0)} of every ₹100</div></div>))}</div></div>);
 }
 function HourChart({ hourly }) {
   const mx = Math.max(0.01, ...hourly), nowH = new Date().getHours();
@@ -1314,6 +1328,70 @@ function BusinessPage({ biz, trips, onPick }) {
   </div>);
 }
 
+/* ---------------------------------------------------------------- fleet planning ---- */
+const BUY_ICON = { buy_fuel: "fuel", buy_body: "car", buy_model: "star", buy_avoid: "alert", buy_ev: "bolt" };
+function BuyInsights({ list }) {
+  if (!list || !list.length) return <div className="panel p-6 text-center text-sm muted">Not enough trips per model yet to compare them reliably.</div>;
+  return (<div className="grid md:grid-cols-2 gap-4">{list.map((i, idx) => { const c = i.kind === "buy_avoid" ? "#d97706" : "#1f4bff"; return (
+    <div key={i.id} className="vcard reveal overflow-hidden" style={{ cursor: "default", animationDelay: idx * 60 + "ms" }}>
+      <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: c }}></div>
+      <div className="flex items-start gap-3"><span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: c + "1c", color: c }}><Icon name={BUY_ICON[i.kind] || "star"} size={18} /></span>
+        <div className="min-w-0"><div className="font-semibold text-[14px] leading-snug">{i.title}</div><div className="text-[13px] muted mt-1.5 leading-relaxed">{i.body}</div></div></div>
+      <div className="mt-3 pt-3 flex items-start gap-2 text-[13px]" style={{ borderTop: "1px solid var(--line)" }}><span style={{ color: "var(--accent)" }} className="mt-0.5"><Icon name="arrow" size={14} /></span><span>{i.action}</span></div>
+    </div>); })}</div>);
+}
+function GroupBars({ title, sub, groups }) {
+  const mx = Math.max(1, ...groups.map(g => Math.abs(g.profitPerCabDay))), withPay = groups.filter(g => g.paybackMonths), bestKey = withPay.length ? withPay.reduce((a, b) => (a.paybackMonths <= b.paybackMonths ? a : b)).key : null;
+  return (<div className="panel p-5"><div className="section-title">{title}</div><div className="text-xs muted mb-4 mt-0.5">{sub}</div>
+    <div className="space-y-4">{groups.map((g) => (<div key={g.key}>
+      <div className="flex items-center justify-between text-[13px]"><span className="font-semibold">{g.label} <span className="muted font-normal text-[12px]">· {g.cabs} cab{g.cabs === 1 ? "" : "s"}</span></span><span className="tabular-nums font-semibold" style={{ color: g.profitPerCabDay < 0 ? "#dc2626" : "var(--ink)" }}>{inr(g.profitPerCabDay)}<span className="muted font-normal text-[11px]"> / cab / day</span></span></div>
+      <div className="h-2 rounded-full mt-2" style={{ background: "var(--line)" }}><div className="h-2 rounded-full bar-anim" style={{ width: Math.max(3, Math.abs(g.profitPerCabDay) / mx * 100) + "%", background: g.key === bestKey ? "var(--accent)" : "var(--ink)" }}></div></div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] muted mt-2 tabular-nums"><span>running cost ₹{g.runningPerKm.toFixed(1)}/km</span><span>{g.tripsPerCabDay.toFixed(1)} trips/day</span><span>avg fare {inr(g.avgFare)}</span>{g.paybackMonths && <span>payback ~{Math.round(g.paybackMonths)} mo</span>}{g.key === bestKey && <span className="font-semibold" style={{ color: "var(--accent)" }}>fastest payback</span>}</div></div>))}</div></div>);
+}
+function PlanningPage({ plan }) {
+  const [pick, setPick] = useState(""), [count, setCount] = useState(3);
+  if (!plan) return <div className="space-y-5"><div className="panel p-5"><Skeleton rows={2} h={90} /></div><div className="panel p-5"><Skeleton rows={4} h={48} /></div></div>;
+  const models = plan.byModel || [];
+  if (!models.length) return <div className="panel p-10 text-center text-sm muted">No trips yet. Once cabs have completed trips, the comparison appears here.</div>;
+  const ranked = models.filter(m => m.paybackMonths).sort((a, b) => a.paybackMonths - b.paybackMonths), top = ranked[0];
+  const chosen = models.find(m => m.key === pick) || top || models[0];
+  const monthly = chosen.monthlyProfitPerCab * count, invest = chosen.price * count, pay = monthly > 0 ? invest / monthly : null;
+  return (<div className="space-y-5">
+    {top && <section className="panel p-6 relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,var(--accent),#7f9bff)" }}></div>
+      <div className="grid lg:grid-cols-[1.2fr_1fr] gap-6 items-center">
+        <div><div className="eyebrow">Best next purchase</div>
+          <div className="text-[26px] font-semibold tracking-tight mt-2">{top.label}</div>
+          <div className="flex flex-wrap items-center gap-2 mt-2.5 text-[12px]"><span className="px-2 py-1 rounded-md font-medium" style={{ background: "var(--surface2)", border: "1px solid var(--line)" }}>{BODY[top.body] || top.body}</span><span className="px-2 py-1 rounded-md font-medium" style={{ background: "var(--surface2)", border: "1px solid var(--line)" }}>{FUEL[top.fuel] || top.fuel}</span>{top.seats && <span className="px-2 py-1 rounded-md font-medium" style={{ background: "var(--surface2)", border: "1px solid var(--line)" }}>{top.seats} seats</span>}<span className="muted">assumed {lakh(top.price)}</span></div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">{[["Payback", "~" + Math.round(top.paybackMonths) + " mo"], ["Profit / day", inr(top.profitPerCabDay)], ["Running cost", "₹" + top.runningPerKm.toFixed(1) + "/km"], ["Rating", top.avgRating ? top.avgRating.toFixed(2) + " ★" : "–"]].map(([l, v]) => <div key={l}><div className="eyebrow">{l}</div><div className="text-[20px] font-semibold tabular-nums mt-1">{v}</div></div>)}</div>
+          <div className="text-[11.5px] muted mt-4">Based on {top.cabs} cab{top.cabs === 1 ? "" : "s"} and {top.trips} trips. Payback is price divided by monthly profit, before loan payments.</div></div>
+        <div><div className="eyebrow mb-3">Fastest payback</div><div className="space-y-3">{ranked.slice(0, 4).map((m, i) => <div key={m.key}><div className="flex justify-between text-[13px]"><span className="font-medium">{i + 1}. {m.label}</span><span className="tabular-nums muted">{Math.round(m.paybackMonths)} months</span></div>
+          <div className="h-1.5 rounded-full mt-1.5" style={{ background: "var(--line)" }}><div className="h-1.5 rounded-full bar-anim" style={{ width: Math.max(8, 100 - (m.paybackMonths - top.paybackMonths) / Math.max(1, ranked[ranked.length - 1].paybackMonths - top.paybackMonths) * 80) + "%", background: i === 0 ? "var(--accent)" : "var(--ink)" }}></div></div></div>)}</div></div>
+      </div></section>}
+    <div><div className="section-title">What this says</div><div className="text-xs muted mb-3 mt-0.5">From your own trips. Small samples are flagged.</div><BuyInsights list={plan.insights} /></div>
+    <section className="grid lg:grid-cols-2 gap-5">
+      <GroupBars title="By fuel type" sub="Profit per cab per day, before loan payments" groups={plan.byFuel} />
+      <GroupBars title="By body type" sub="Hatchbacks, sedans and SUV / MPVs" groups={plan.byBody} />
+    </section>
+    <section className="panel p-5"><div className="section-title">Every model</div><div className="text-xs muted mb-3 mt-0.5">Sorted by profit per cab per day. Prices are assumptions, not quotes.</div>
+      <div className="overflow-x-auto"><div className="min-w-[860px]">
+        <div className="grid grid-cols-[1.7fr_.8fr_.7fr_.5fr_.8fr_.9fr_.9fr_.8fr_.7fr_.7fr] gap-3 eyebrow pb-2" style={{ borderBottom: "1px solid var(--line)" }}><span>Model</span><span>Body</span><span>Fuel</span><span>Cabs</span><span>Price</span><span>Profit / day</span><span>Running cost</span><span>Payback</span><span>Rating</span><span>Issues</span></div>
+        {models.map(m => (<div key={m.key} className="grid grid-cols-[1.7fr_.8fr_.7fr_.5fr_.8fr_.9fr_.9fr_.8fr_.7fr_.7fr] gap-3 items-center py-2.5 text-[13px]" style={{ borderBottom: "1px solid var(--line)" }}>
+          <span className="font-semibold">{m.label}</span><span>{BODY[m.body] || m.body}</span><span>{FUEL[m.fuel] || m.fuel}</span><span className="tabular-nums">{m.cabs}</span><span className="tabular-nums">{m.price ? lakh(m.price) : "–"}</span>
+          <span className="tabular-nums font-semibold" style={{ color: m.profitPerCabDay < 0 ? "#dc2626" : "var(--ink)" }}>{inr(m.profitPerCabDay)}</span><span className="tabular-nums">₹{m.runningPerKm.toFixed(1)}/km</span>
+          <span className="tabular-nums">{m.paybackMonths ? Math.round(m.paybackMonths) + " mo" : "–"}</span><span className="tabular-nums">{m.avgRating ? m.avgRating.toFixed(2) : "–"}</span>
+          <span className="tabular-nums" style={{ color: m.issueCabs ? "#d97706" : "var(--muted)" }}>{m.issueCabs ? m.issueCabs + " of " + m.cabs : "none"}</span></div>))}</div></div></section>
+    <section className="panel p-5"><div className="section-title">What if I add cabs?</div><div className="text-xs muted mb-4 mt-0.5">Assumes new cabs perform like the ones you already run of that model.</div>
+      <div className="grid md:grid-cols-[1.2fr_1fr_2fr] gap-5 items-end">
+        <label className="block"><div className="eyebrow mb-2">Model</div><select value={chosen.key} onChange={e => setPick(e.target.value)} className="w-full rounded-lg px-3 py-2 text-[13px] outline-none" style={{ border: "1px solid var(--line)", background: "var(--surface)", color: "var(--ink)" }}>{models.map(m => <option key={m.key} value={m.key}>{m.label} · {FUEL[m.fuel] || m.fuel}</option>)}</select></label>
+        <label className="block"><div className="eyebrow mb-2">Cabs to add: <b style={{ color: "var(--ink)" }}>{count}</b></div><input type="range" min="1" max="10" value={count} onChange={e => setCount(+e.target.value)} className="w-full" /></label>
+        <div className="grid grid-cols-3 gap-3">{[["Investment", chosen.price ? "₹" + (invest / 1e5).toFixed(1) + " L" : "–"], ["Profit / month", inr(monthly)], ["Payback", pay ? "~" + Math.round(pay) + " mo" : "no payback"]].map(([l, v]) => <div key={l} className="rounded-xl px-3 py-2.5" style={{ background: "var(--surface2)" }}><div className="eyebrow">{l}</div><div className="text-[17px] font-semibold tabular-nums mt-1">{v}</div></div>)}</div></div></section>
+    <details className="panel p-5 text-[13px]"><summary className="cursor-pointer font-medium">How this is calculated</summary><div className="mt-3 space-y-2 muted leading-relaxed">
+      <p>Profit = fares after the platform's cut plus tips, minus fuel or charging, servicing, driver pay and fixed costs (insurance, permits, parking). Loan payments are not included, so payback is price divided by monthly profit ({plan.workingDays} working days a month).</p>
+      <p>The prices above are rough placeholders. Replace them with real quotes in the catalogue settings. All trips here are simulated, and with only a few cabs per model each conclusion is an early signal, not proof.</p></div></details>
+  </div>);
+}
+
 /* ---------------------------------------------------------------------- app ---- */
 function App({ onLogout }) {
   const { vehicles: liveVehicles, incidents: liveIncidents, summary, live, zones, down, mode } = useFleet();
@@ -1353,6 +1431,7 @@ function App({ onLogout }) {
   const togglePin = id => setPins(p => { const n = p.includes(id) ? p.filter(x => x !== id) : [...p, id]; try { localStorage.setItem("fg-pins", JSON.stringify(n)); } catch (e) {} return n; });
   const maint = usePoll("/api/maintenance", 4000, tab === "maintenance");
   const biz = usePoll("/api/business/summary?days=7", 6000, tab === "business");
+  const plan = usePoll("/api/fleet/planning?days=7", 6000, tab === "planning");
   const recentTrips = usePoll("/api/trips?limit=12", 6000, tab === "business");
   const drawApi = useRef(null);
   const big = !!(summary && summary.largeFleet);
@@ -1479,6 +1558,7 @@ function App({ onLogout }) {
     : tab === "drivers" ? <Page title="Drivers" sub="Safety scores, coaching and trip replay for every driver."><DriversTab lb={lb} card={card} sel={dId} setSel={setDsel} onTrip={setTripFor} /></Page>
     : tab === "maintenance" ? <Page title="Maintenance" sub="Tyres, battery and cooling, flagged from each vehicle's own trends."><MaintenanceTab data={maint} total={summary && summary.totalVehicles} /></Page>
     : tab === "business" ? <Page title="Business" sub="Trips, earnings and profit across your platforms, and what to do about them."><BusinessPage biz={biz} trips={recentTrips && recentTrips.trips} onPick={id => { setSelected(id); setTab("live"); const v = vehicles[id]; if (v && v.lat != null) setFocusEv({ lat: v.lat, lon: v.lon, n: Date.now() }); }} /></Page>
+    : tab === "planning" ? <Page title="Fleet planning" sub="Which cabs earn the most for their cost, to guide what you buy next."><PlanningPage plan={plan} /></Page>
     : tab === "alerts" ? alertsPage : tab === "events" ? eventsPage : livePage;
 
   return (<div className="h-screen flex flex-col" style={{ background: "var(--shell)" }}>

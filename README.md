@@ -7,6 +7,7 @@ Sign in with the demo login (username `admin`, password `admin`). It is a front-
 
 Pages: **Cabs** (filters, cab cards with state, platform and today's earnings, map, details drawer, geofence drawing, time machine),
 **Business** (profit and KPIs, platform comparison, recommendations, profit by cab, demand by hour, latest trips),
+**Fleet planning** (fuel type, body type and model comparison with payback, a best-next-purchase card, a what-if calculator),
 **Forecast**, **Drivers** (scorecards, leaderboard, trip replay), **Maintenance**, **Alerts** and **City events**.
 Header: fleet **Report** (printable) and a light/dark switch. All trip, fare and rating data comes from the simulator.
 
