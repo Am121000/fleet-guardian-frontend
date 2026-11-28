@@ -81,6 +81,32 @@ tailwind.config = { theme: { extend: { colors: {
   @keyframes drawroute { to { stroke-dashoffset:0; } }
   .lg-route { stroke-dasharray:1; stroke-dashoffset:1; animation:drawroute 3.2s cubic-bezier(.5,0,.2,1) .4s forwards; }
   @keyframes fadein { from { opacity:0; } to { opacity:1; } } .lg-fade { animation:fadein 1.1s ease both; }
+  /* ---- design system ---- */
+  :root { --surface:#fff; --surface2:#f6f8fc; --accent:#2563eb; --accent-soft:#eaf1ff; --shadow:0 1px 2px rgba(10,10,11,.04), 0 12px 30px -16px rgba(10,10,11,.14); }
+  html.dark { --surface:#11141b; --surface2:#161a24; --accent:#5b93ff; --accent-soft:rgba(91,147,255,.14); --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 34px -18px rgba(0,0,0,.7); }
+  html { scroll-behavior:smooth; }
+  body { background: radial-gradient(900px 420px at 90% -10%, rgba(37,99,235,.08), transparent 62%), radial-gradient(700px 380px at 2% -8%, rgba(10,10,11,.035), transparent 60%), var(--bg); background-attachment:fixed; font-feature-settings:"cv11","ss01"; }
+  html.dark body { background: radial-gradient(900px 420px at 90% -10%, rgba(91,147,255,.13), transparent 62%), var(--bg); background-attachment:fixed; }
+  .panel { background:var(--surface); box-shadow:var(--shadow); border-radius:18px; }
+  .topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom:1px solid color-mix(in srgb, var(--line) 80%, transparent); }
+  .tab-ind { background:#0a0a0b; transition:left .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1); box-shadow:0 4px 14px -4px rgba(10,10,11,.45); }
+  html.dark .tab-ind { background:#2563eb; box-shadow:0 4px 16px -4px rgba(37,99,235,.7); }
+  .icon-btn { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; transition:color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+  .icon-btn:hover { color:var(--ink); border-color:var(--accent); transform:translateY(-1px); box-shadow:0 6px 16px -8px var(--accent); }
+  .lift { transition:transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s, border-color .22s; }
+  .lift:hover { transform:translateY(-3px); box-shadow:0 18px 36px -18px rgba(37,99,235,.38); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .tab-in { animation:rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .reveal { animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes shimmer { to { background-position:-200% 0; } }
+  .skeleton { background:linear-gradient(90deg, var(--line) 25%, var(--surface2) 50%, var(--line) 75%); background-size:200% 100%; animation:shimmer 1.5s linear infinite; border-radius:10px; }
+  @keyframes livepulse { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow:0 0 0 8px rgba(34,197,94,0); } }
+  .livedot { animation:livepulse 2s ease-out infinite; }
+  .tile-icon { width:28px; height:28px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent); }
+  .section-title { font-size:13px; font-weight:600; letter-spacing:-.005em; }
+  .eyebrow { font-size:11px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .ring-anim { transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1); }
+  .bar-anim { transition:width .9s cubic-bezier(.3,.8,.3,1); }
   .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12px; cursor:pointer; user-select:none; }
 </style>
 </head>
@@ -379,10 +405,101 @@ function ZoneTool({ zones, mode, setMode, kind, setKind, name, setName, onDelete
   </div>);
 }
 
-function Stat({ label, value, hint, color }) {
-  return (<div className="px-5 py-4"><div className="text-[13px] muted">{label}</div>
-    <div className="text-[34px] leading-none font-semibold mt-2 tabular-nums" style={{ color: color || "var(--ink)" }}>{value}</div>
-    <div className="text-xs muted mt-2">{hint}</div></div>);
+const ICONS = {
+  map: ["M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z", "M12 8.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z"],
+  trend: ["M3 17l6-6 4 4 7-8", "M15 7h5v5"],
+  user: ["M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z", "M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"],
+  wrench: ["M14.7 6.3a4 4 0 0 0-5.2 5.2L3.5 17.5a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.7 2.7-2.4-.6-.6-2.4 2.7-2.7Z"],
+  doc: ["M7 3h7l5 5v13H7Z", "M14 3v5h5", "M10 13h6M10 17h6"],
+  sun: ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z", "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"],
+  moon: ["M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"],
+  logout: ["M10 4H5v16h5", "M15 8l4 4-4 4", "M19 12H9"],
+  car: ["M4 16v-4l2-5h12l2 5v4", "M4 16h16", "M4 16v2.5M20 16v2.5", "M7 12h10"],
+  shield: ["M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z", "M9 12l2 2 4-4"],
+  alert: ["M12 4l9 16H3L12 4Z", "M12 10v4M12 17.5v.01"],
+  fuel: ["M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14", "M4 20h11", "M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 0 3 0V8l-2-2", "M7 8h5"],
+  battery: ["M3 8h15v8H3z", "M18 11h2v2h-2"],
+  thermo: ["M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0Z"],
+  tyre: ["M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z", "M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z", "M12 4v3M12 17v3M4 12h3M17 12h3"],
+  clock: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M12 7v5l3 2"],
+  check: ["M5 12.5l4.5 4.5L19 7.5"],
+  star: ["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"],
+  bolt: ["M13 2L4 14h7l-1 8 9-12h-7l1-8Z"],
+  gauge: ["M4 18a8 8 0 1 1 16 0", "M12 18l4-5"],
+  play: ["M8 5v14l11-7-11-7Z"],
+  arrow: ["M5 12h14", "M13 6l6 6-6 6"],
+  building: ["M4 21V8l8-4 8 4v13", "M9 21v-6h6v6", "M9 11h.01M15 11h.01"],
+  pin: ["M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"],
+};
+function Icon({ name, size = 18, stroke = 1.7, className = "" }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    {(ICONS[name] || []).map((d, i) => <path key={i} d={d} />)}</svg>;
+}
+
+function useCountUp(value, ms = 750) {
+  const [v, setV] = useState(typeof value === "number" ? value : 0);
+  const from = useRef(typeof value === "number" ? value : 0);
+  useEffect(() => {
+    if (typeof value !== "number") return;
+    const start = performance.now(), a = from.current; let raf;
+    const tick = t => { const p = Math.min(1, (t - start) / ms), e = 1 - Math.pow(1 - p, 3), cur = a + (value - a) * e; from.current = cur; setV(cur); if (p < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return v;
+}
+
+function Spark({ data, color = "var(--accent)", w = 96, h = 34 }) {
+  const id = useMemo(() => "sp" + Math.random().toString(36).slice(2, 8), []);
+  if (!data || data.length < 2) return null;
+  const min = Math.min(...data), max = Math.max(...data), rng = max - min || 1;
+  const pts = data.map((v, i) => [2 + i / (data.length - 1) * (w - 4), h - 4 - (v - min) / rng * (h - 10)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const last = pts[pts.length - 1];
+  return (<svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="overflow-visible">
+    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity=".3" /><stop offset="100%" stopColor={color} stopOpacity="0" /></linearGradient></defs>
+    <path d={d + `L${w - 2} ${h}L2 ${h}Z`} fill={`url(#${id})`} />
+    <path d={d} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx={last[0]} cy={last[1]} r="2.8" fill={color} /><circle cx={last[0]} cy={last[1]} r="5.5" fill={color} opacity=".18" /></svg>);
+}
+
+function Skeleton({ rows = 4, h = 52 }) {
+  return <div className="space-y-3">{Array.from({ length: rows }).map((_, i) => <div key={i} className="skeleton" style={{ height: h, opacity: 1 - i * 0.12 }}></div>)}</div>;
+}
+
+function IconBtn({ icon, title, onClick, href }) {
+  const inner = <Icon name={icon} size={17} />;
+  return href ? <a className="icon-btn" href={href} target="_blank" rel="noreferrer" title={title} aria-label={title}>{inner}</a>
+    : <button className="icon-btn" onClick={onClick} title={title} aria-label={title}>{inner}</button>;
+}
+
+const TABS = [["live", "Live", "map"], ["forecast", "Forecast", "trend"], ["drivers", "Drivers", "user"], ["maintenance", "Maintenance", "wrench"]];
+function TabNav({ tab, setTab }) {
+  const refs = useRef({}), [ind, setInd] = useState({ left: 4, width: 0 });
+  useEffect(() => {
+    const place = () => { const el = refs.current[tab]; if (el) setInd({ left: el.offsetLeft, width: el.offsetWidth }); };
+    place(); window.addEventListener("resize", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    return () => window.removeEventListener("resize", place);
+  }, [tab]);
+  return (<nav className="relative flex items-center p-1 rounded-full" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
+    <span className="tab-ind absolute top-1 bottom-1 rounded-full" style={{ left: ind.left, width: ind.width }}></span>
+    {TABS.map(([id, label, ic]) => (
+      <button key={id} ref={el => { refs.current[id] = el; }} onClick={() => setTab(id)}
+        className={"relative z-10 flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors " + (tab === id ? "text-white" : "text-ink-600 hover:text-ink-900")}>
+        <Icon name={ic} size={15} /><span className="hidden sm:inline">{label}</span></button>))}
+  </nav>);
+}
+
+function Stat({ label, value, hint, color, icon, spark, sparkColor }) {
+  const n = typeof value === "number" ? value : (typeof value === "string" && /^[\d,]+$/.test(value) ? parseInt(value.replace(/,/g, ""), 10) : null);
+  const cv = useCountUp(n == null ? 0 : n);
+  const shown = n == null ? value : Math.round(cv).toLocaleString();
+  return (<div className="px-5 py-4 relative overflow-hidden">
+    <div className="flex items-center gap-2">{icon && <span className="tile-icon"><Icon name={icon} size={15} /></span>}<span className="text-[13px] muted">{label}</span></div>
+    <div className="text-[34px] leading-none font-semibold mt-3 tabular-nums" style={{ color: color || "var(--ink)", letterSpacing: "-0.02em" }}>{shown}</div>
+    <div className="text-xs muted mt-2.5 pr-20">{hint}</div>
+    {spark && <div className="absolute right-4 bottom-4 opacity-95"><Spark data={spark} color={sparkColor || "var(--accent)"} /></div>}</div>);
 }
 function Pill({ level, score }) {
   const l = LEVELS[level] || LEVELS.low;
@@ -474,6 +591,8 @@ function RiskChart({ hist, cursor }) {
   return (<div>
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
       {[30, 60, 80].map(g => <line key={g} x1={P} x2={W - P} y1={y(g)} y2={y(g)} style={{ stroke: "var(--line)" }} />)}
+      <defs><linearGradient id="riskfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2563eb" stopOpacity=".22" /><stop offset="100%" stopColor="#2563eb" stopOpacity="0" /></linearGradient></defs>
+      {(() => { const pts = s.filter(r => r.risk != null); if (pts.length < 2) return null; return <polygon points={`${x(pts[0].ts).toFixed(1)},${H - P} ${line("risk")} ${x(pts[pts.length - 1].ts).toFixed(1)},${H - P}`} fill="url(#riskfill)" />; })()}
       <polyline points={line("predicted_for_now")} fill="none" stroke={INDIGO} strokeWidth="1.8" strokeDasharray="4 3" />
       <polyline points={line("risk")} fill="none" style={{ stroke: "var(--ink)" }} strokeWidth="1.8" />
       {cursor && cursor >= t0 && cursor <= t1 && <line x1={x(cursor)} x2={x(cursor)} y1={P} y2={H - P} stroke={INDIGO} strokeWidth="1" />}
@@ -516,20 +635,20 @@ function ForecastTab({ vehicles, acc, hist, sel, setSelected, horizonMin, replay
   return (<div className="space-y-5">
     {big && <div className="rounded-xl p-3 text-[13px] bg-ink-100 text-ink-600">Large fleet: showing forecasts for the 50 highest-risk vehicles.</div>}
     <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
-      <Stat label="Overheating soon" value={nHot} hint={"engines trending toward " + (summary && summary.limits ? summary.limits.tempCritical : 110) + " °C"} color={nHot ? "#dc2626" : null} />
-      <Stat label="Need fuel" value={nFuel} hint="below 25% or under 15 min left" color={nFuel ? "#d97706" : null} />
-      <Stat label="Risk rising" value={nRise} hint={"expected to worsen in " + horizonMin + " min"} color={nRise ? "#d97706" : null} />
-      <Stat label="Forecast error" value={acc && acc.n >= 10 ? "±" + acc.mae_model : "–"} hint={acc && acc.n >= 10 ? "pts vs ±" + acc.mae_naive + " if assuming no change" : "scoring as data arrives"} />
+      <Stat label="Overheating soon" icon="thermo" value={nHot} hint={"engines trending toward " + (summary && summary.limits ? summary.limits.tempCritical : 110) + " °C"} color={nHot ? "#dc2626" : null} />
+      <Stat label="Need fuel" icon="fuel" value={nFuel} hint="below 25% or under 15 min left" color={nFuel ? "#d97706" : null} />
+      <Stat label="Risk rising" icon="trend" value={nRise} hint={"expected to worsen in " + horizonMin + " min"} color={nRise ? "#d97706" : null} />
+      <Stat label="Forecast error" icon="gauge" value={acc && acc.n >= 10 ? "±" + acc.mae_model : "–"} hint={acc && acc.n >= 10 ? "pts vs ±" + acc.mae_naive + " if assuming no change" : "scoring as data arrives"} />
     </section>
     <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <div className="panel lg:col-span-2 p-5">
-        <div className="text-[13px] font-medium">Fleet forecast</div>
+        <div className="section-title">Fleet forecast</div>
         <div className="text-xs muted mb-3">Most urgent first. Select a vehicle for details.</div>
         <div className="hidden md:grid grid-cols-[1.1fr_1.3fr_1.6fr_1.8fr] gap-3 text-[11px] uppercase tracking-wide muted pb-2 border-b border-ink-100">
           <span>Vehicle</span><span>Risk in {horizonMin} min</span><span>Engine</span><span>Fuel</span></div>
         <div className="divide-y divide-ink-100">
           {rows.slice(0, 50).map(r => { const e = engineCell(r.forecast), u = fuelCell(r.forecast), rk = r.forecast.risk; return (
-            <div key={r.deviceId} onClick={() => setSelected(r.deviceId)} className={"grid grid-cols-2 md:grid-cols-[1.1fr_1.3fr_1.6fr_1.8fr] gap-x-3 gap-y-1 py-3 px-2 -mx-2 rounded-lg cursor-pointer hover:bg-ink-50 text-[13px] " + (r.deviceId === sel ? "bg-ink-50" : "")}>
+            <div key={r.deviceId} onClick={() => setSelected(r.deviceId)} className={"grid grid-cols-2 md:grid-cols-[1.1fr_1.3fr_1.6fr_1.8fr] gap-x-3 gap-y-1 py-3 px-2 -mx-2 rounded-lg cursor-pointer hover:bg-[color:var(--surface2)] transition text-[13px] " + (r.deviceId === sel ? "bg-[color:var(--surface2)]" : "")}>
               <div className="font-medium">{r.deviceId}</div>
               <div className="tabular-nums"><span className="muted">{Math.round(rk.risk_now)}</span> → <b style={{ color: LEVELS[levelOf(rk.risk_pred)].color }}>{Math.round(rk.risk_pred)}</b> <span style={{ color: rk.trend === "rising" ? "#dc2626" : rk.trend === "falling" ? "#16a34a" : "#8b93a1" }}>{arrow(rk.trend)}</span></div>
               <div style={{ color: e.tone === "ok" ? "var(--ink)" : TONE[e.tone] }}>{e.text}</div>
@@ -560,11 +679,11 @@ function ForecastTab({ vehicles, acc, hist, sel, setSelected, horizonMin, replay
     </section>
     <section className="panel p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><div className="text-[13px] font-medium">Coming up</div><div className="text-xs muted mb-2">Predicted for the next {horizonMin} min</div>
+        <div><div className="section-title">Coming up</div><div className="text-xs muted mb-2">Predicted for the next {horizonMin} min</div>
           {soon.length === 0 ? <div className="text-sm muted">Nothing is predicted to go wrong. All clear.</div> :
             <div className="space-y-1">{soon.slice(0, 6).map((s, i) => (
-              <div key={s.v.deviceId + i} onClick={() => setSelected(s.v.deviceId)} className="flex items-start gap-2.5 py-1 cursor-pointer hover:opacity-80">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: TONE[s.tone] }}></span>
+              <div key={s.v.deviceId + i} onClick={() => setSelected(s.v.deviceId)} className="reveal flex items-start gap-3 py-1.5 cursor-pointer hover:opacity-80" style={{ animationDelay: i * 50 + "ms" }}>
+                <span className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: TONE[s.tone] + "1f", color: TONE[s.tone] }}><Icon name={/fuel/i.test(s.text) ? "fuel" : /risk/i.test(s.text) ? "trend" : "thermo"} size={15} /></span>
                 <div className="text-[13px]"><span className="font-medium">{s.v.deviceId}</span> <span className="text-ink-600">{s.text}</span></div></div>))}</div>}</div>
         <div className="text-xs muted max-w-sm leading-relaxed">
           <div className="text-[13px] font-medium text-ink-900 mb-1">How it works</div>
@@ -577,47 +696,64 @@ function ForecastTab({ vehicles, acc, hist, sel, setSelected, horizonMin, replay
 }
 
 /* ---------------------------------------------------------------- events ---- */
+const CAT_ICON = { tech_park: "building", stadium: "star", concert: "bolt", expo: "pin", other: "pin" };
 function EventsPanel({ events, onFocus }) {
-  const list = events.filter(e => e.status !== "ended");
-  return (<section className="panel p-4">
-    <div className="flex items-baseline justify-between mb-3"><div className="text-[13px] font-medium">City events near the fleet</div>
-      <div className="text-xs muted">Synthetic schedule: tech-park shift changes, matches, concerts</div></div>
-    <div className="flex gap-3 overflow-x-auto pb-1">{list.map(e => { const live = e.status === "active"; return (
-      <div key={e.id} onClick={() => onFocus({ lat: e.lat, lon: e.lon, n: Date.now() })} className="min-w-[270px] max-w-[300px] flex-1 rounded-xl border border-ink-200 p-3 cursor-pointer hover:bg-ink-50">
-        <div className="flex items-start justify-between gap-2"><div className="font-medium text-[13px] leading-snug">{e.name}</div>
-          <span className="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" style={live ? { background: "#2563eb", color: "#fff" } : { background: "var(--line)", color: "var(--muted)" }}>{live ? "Live" : "In " + Math.max(1, Math.round(e.minutesToStart)) + " min"}</span></div>
-        <div className="text-xs muted mt-0.5">{e.venue} · {num(e.attendance)} expected · {e.impact} impact</div>
-        <div className="flex items-center gap-3 mt-2 text-[12px]"><span><b>{e.vehiclesNear}</b> vehicle{e.vehiclesNear === 1 ? "" : "s"} near</span>
-          {e.congestion != null && <span style={{ color: e.congestion >= .35 ? "#dc2626" : e.congestion >= .15 ? "#d97706" : "#16a34a" }}>{Math.round(e.congestion * 100)}% slower</span>}</div>
-        {e.congestion != null && <div className="h-1 rounded-full bg-ink-100 mt-1.5"><div className="h-1 rounded-full" style={{ width: Math.round(e.congestion * 100) + "%", background: e.congestion >= .35 ? "#dc2626" : e.congestion >= .15 ? "#d97706" : "#16a34a" }}></div></div>}
-        <div className="text-xs text-ink-600 mt-2 leading-snug">{e.advice}</div></div>); })}</div>
+  const list = events.filter(e => e.status !== "ended"), nowS = Date.now() / 1000;
+  return (<section className="panel p-5">
+    <div className="flex items-start justify-between mb-4 gap-3 flex-wrap"><div><div className="section-title">City events near the fleet</div><div className="text-xs muted mt-0.5">Synthetic schedule: matches, concerts and tech-park shift changes</div></div>
+      <span className="eyebrow">{list.filter(e => e.status === "active").length} live · {list.filter(e => e.status === "upcoming").length} upcoming</span></div>
+    <div className="flex gap-3.5 overflow-x-auto pb-2 -mx-1 px-1">{list.map((e, idx) => {
+      const live = e.status === "active", pct = live ? Math.min(100, Math.max(0, (nowS - e.start) / (e.end - e.start) * 100)) : 0, cg = e.congestion;
+      const cc = cg == null ? "var(--muted)" : cg >= .35 ? "#dc2626" : cg >= .15 ? "#d97706" : "#16a34a";
+      return (<div key={e.id} onClick={() => onFocus({ lat: e.lat, lon: e.lon, n: Date.now() })} className="reveal lift min-w-[280px] max-w-[310px] flex-1 rounded-2xl p-4 cursor-pointer relative overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--line)", animationDelay: idx * 60 + "ms" }}>
+        {live && <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div>}
+        <div className="flex items-start gap-3"><span className="tile-icon" style={{ width: 36, height: 36, borderRadius: 12 }}><Icon name={CAT_ICON[e.category] || "pin"} size={18} /></span>
+          <div className="min-w-0 flex-1"><div className="font-medium text-[13.5px] leading-snug">{e.name}</div><div className="text-xs muted mt-0.5 truncate">{e.venue}</div></div>
+          <span className="text-[10.5px] font-semibold tracking-wide px-2 py-1 rounded-full whitespace-nowrap flex items-center gap-1.5" style={live ? { background: "#2563eb", color: "#fff" } : { background: "var(--surface2)", color: "var(--muted)", border: "1px solid var(--line)" }}>{live && <span className="w-1.5 h-1.5 rounded-full bg-white livedot"></span>}{live ? "LIVE" : "in " + Math.max(1, Math.round(e.minutesToStart)) + " min"}</span></div>
+        <div className="grid grid-cols-3 gap-2 mt-4">
+          <div><div className="eyebrow">Expected</div><div className="text-sm font-semibold tabular-nums mt-0.5">{num(e.attendance)}</div></div>
+          <div><div className="eyebrow">Near</div><div className="text-sm font-semibold tabular-nums mt-0.5">{e.vehiclesNear}</div></div>
+          <div><div className="eyebrow">Slowdown</div><div className="text-sm font-semibold tabular-nums mt-0.5" style={{ color: cc }}>{cg == null ? "–" : Math.round(cg * 100) + "%"}</div></div></div>
+        {live && <div className="mt-3"><div className="h-1 rounded-full" style={{ background: "var(--line)" }}><div className="h-1 rounded-full bar-anim" style={{ width: pct + "%", background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div></div><div className="text-[11px] muted mt-1">{Math.round(e.minutesLeft)} min left</div></div>}
+        <div className="text-xs mt-3 leading-snug muted">{e.advice}</div></div>); })}</div>
   </section>);
 }
 
 /* ------------------------------------------------------------ maintenance ---- */
+const COMP_ICON = { "Cooling system": "thermo", "Front tyre": "tyre", "Rear tyre": "tyre", "Battery": "battery" };
 function MaintenanceTab({ data, total }) {
-  if (!data) return <div className="panel p-8 text-center muted text-sm">Loading maintenance predictions…</div>;
+  if (!data) return <div className="space-y-5"><div className="panel p-5"><Skeleton rows={1} h={70} /></div><div className="grid md:grid-cols-2 gap-5"><div className="panel p-5"><Skeleton rows={3} h={44} /></div><div className="panel p-5"><Skeleton rows={3} h={44} /></div></div></div>;
   const rows = data.vehicles, cnt = k => rows.filter(r => r.status === k).length;
   const healthy = Math.max(0, (total || 0) - rows.length);
   return (<div className="space-y-5">
     <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
-      <Stat label="Urgent" value={cnt("urgent")} hint="stop and inspect" color={cnt("urgent") ? "#dc2626" : null} />
-      <Stat label="Service soon" value={cnt("service_soon")} hint="book this week" color={cnt("service_soon") ? "#d97706" : null} />
-      <Stat label="Watch" value={cnt("watch")} hint="trend worth checking" color={cnt("watch") ? "#2563eb" : null} />
-      <Stat label="Healthy" value={healthy} hint="no worrying trends" color="#16a34a" />
+      <Stat label="Urgent" icon="alert" value={cnt("urgent")} hint="stop and inspect" color={cnt("urgent") ? "#dc2626" : null} />
+      <Stat label="Service soon" icon="wrench" value={cnt("service_soon")} hint="book this week" color={cnt("service_soon") ? "#d97706" : null} />
+      <Stat label="Watch" icon="clock" value={cnt("watch")} hint="trend worth checking" color={cnt("watch") ? "#2563eb" : null} />
+      <Stat label="Healthy" icon="check" value={healthy} hint="no worrying trends" color="#16a34a" />
     </section>
-    <section className="panel p-5">
-      <div className="text-[13px] font-medium">Vehicles that need attention</div>
-      <div className="text-xs muted mb-3">Most urgent first. Predictions come from trends in each vehicle's own telemetry: engine temperature drift, tyre pressure, battery voltage.</div>
-      {rows.length === 0 ? <div className="text-sm muted py-6 text-center">Nothing needs maintenance from the trends we can see. Baselines build up in the first minute of driving.</div> :
-        <div className="divide-y divide-ink-100">{rows.map(r => { const c = MSTAT[r.status]; return (
-          <div key={r.deviceId} className="py-3 grid grid-cols-1 md:grid-cols-[1.2fr_3fr_2fr] gap-x-4 gap-y-1.5">
-            <div><div className="text-sm font-medium">{r.deviceId} <span className="text-xs muted font-normal">· {r.driver}</span></div>
-              <div className="text-xs muted">{r.model || "Vehicle"}{r.odometerKm != null ? " · " + num(Math.round(r.odometerKm)) + " km" : ""}</div>
-              <span className="inline-flex mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style={{ background: c.soft, color: c.color }}>{c.label} · {r.priority}</span></div>
-            <div className="space-y-1.5">{r.findings.map((f, i) => (<div key={i} className="text-[13px]"><b>{f.component}:</b> {f.message}{f.etaMin != null && <span className="muted"> About {f.etaMin} min until the limit at this rate.</span>}</div>))}</div>
-            <div className="text-[13px] text-ink-600">{r.action}</div></div>); })}</div>}
-    </section>
+    <div className="flex items-end justify-between flex-wrap gap-2"><div><div className="section-title">Vehicles that need attention</div>
+      <div className="text-xs muted mt-0.5">Most urgent first. Predictions come from each vehicle's own telemetry trends: engine temperature drift, tyre pressure and battery voltage.</div></div></div>
+    {rows.length === 0 ? <div className="panel py-14 flex flex-col items-center gap-3 text-center px-6">
+        <span className="tile-icon" style={{ width: 52, height: 52, borderRadius: 18, background: "#dcfce7", color: "#16a34a" }}><Icon name="check" size={26} stroke={2} /></span>
+        <div className="font-medium">Nothing needs maintenance</div>
+        <div className="text-sm muted max-w-md">No worrying trends in the telemetry. Baselines build up during the first minute of driving, so new vehicles show here a little later.</div></div> :
+      <div className="grid md:grid-cols-2 gap-5">{rows.map((r, idx) => { const c = MSTAT[r.status], health = Math.max(4, 100 - r.priority); return (
+        <div key={r.deviceId} className="panel reveal lift p-5 relative overflow-hidden" style={{ animationDelay: idx * 70 + "ms" }}>
+          <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: c.color }}></div>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: c.soft, color: c.color }}><Icon name="car" size={19} /></span>
+              <div><div className="font-semibold leading-tight">{r.deviceId} <span className="text-xs muted font-normal">· {r.driver}</span></div>
+                <div className="text-xs muted mt-0.5">{r.model || "Vehicle"}{r.odometerKm != null ? " · " + num(Math.round(r.odometerKm)) + " km" : ""}</div></div></div>
+            <span className="px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style={{ background: c.soft, color: c.color }}>{c.label}</span></div>
+          <div className="mt-4"><div className="flex justify-between text-[11px] muted mb-1.5"><span className="eyebrow">Health</span><span className="tabular-nums">{health}%</span></div>
+            <div className="h-1.5 rounded-full" style={{ background: "var(--line)" }}><div className="h-1.5 rounded-full bar-anim" style={{ width: health + "%", background: c.color }}></div></div></div>
+          <div className="mt-4 space-y-2.5">{r.findings.map((f, i) => (
+            <div key={i} className="flex items-start gap-3"><span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: (MSTAT[f.severity] || c).soft, color: (MSTAT[f.severity] || c).color }}><Icon name={COMP_ICON[f.component] || "wrench"} size={16} /></span>
+              <div className="min-w-0"><div className="text-[13px] font-medium">{f.component}</div><div className="text-[13px] muted leading-snug">{f.message}</div>
+                {f.etaMin != null && <span className="inline-flex items-center gap-1 mt-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}><Icon name="clock" size={11} />about {f.etaMin} min to the limit</span>}</div></div>))}</div>
+          <div className="mt-4 pt-3.5 text-[13px] flex items-center gap-2" style={{ borderTop: "1px solid var(--line)" }}><span style={{ color: "var(--accent)" }}><Icon name="arrow" size={15} /></span><span>{r.action}</span></div>
+        </div>); })}</div>}
     <div className="text-xs muted leading-relaxed max-w-3xl">These are advisories from trends, not guarantees. Each vehicle is compared with its own early baseline, so a high-mileage truck is not flagged just for being older.</div>
   </div>);
 }
@@ -690,26 +826,38 @@ function GradeChip({ g, big }) {
   const c = GRADE[g] || GRADE.D;
   return <span className={"inline-flex items-center justify-center rounded-lg font-semibold " + (big ? "w-9 h-9 text-lg" : "w-6 h-6 text-xs")} style={{ background: c.soft, color: c.color }}>{g}</span>;
 }
-function ScoreRing({ score, grade }) {
-  const r = 46, c = 2 * Math.PI * r, col = (GRADE[grade] || GRADE.D).color;
-  return (<svg viewBox="0 0 120 120" className="w-28 h-28">
+function ScoreRing({ score, grade, size = "w-28 h-28" }) {
+  const r = 46, c = 2 * Math.PI * r, col = (GRADE[grade] || GRADE.D).color, [sc, setSc] = useState(0);
+  useEffect(() => { const t = requestAnimationFrame(() => setSc(score)); return () => cancelAnimationFrame(t); }, [score]);
+  return (<svg viewBox="0 0 120 120" className={size}>
     <circle cx="60" cy="60" r={r} fill="none" style={{ stroke: "var(--line)" }} strokeWidth="9" />
-    <circle cx="60" cy="60" r={r} fill="none" stroke={col} strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} transform="rotate(-90 60 60)" />
-    <text x="60" y="58" textAnchor="middle" fontSize="28" fontWeight="600" style={{ fill: "var(--ink)" }}>{score}</text>
-    <text x="60" y="76" textAnchor="middle" fontSize="11" fill="#78716c">safety score</text></svg>);
+    <circle cx="60" cy="60" r={r} fill="none" stroke={col} strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - sc / 100)} transform="rotate(-90 60 60)" className="ring-anim" />
+    <text x="60" y="60" textAnchor="middle" fontSize="30" fontWeight="600" style={{ fill: "var(--ink)" }}>{score}</text>
+    <text x="60" y="78" textAnchor="middle" fontSize="10" style={{ fill: "var(--muted)" }}>safety score</text></svg>);
+}
+function Podium({ top, onSel }) {
+  if (!top || top.length < 3) return null;
+  const order = [top[1], top[0], top[2]], heights = [88, 118, 70];
+  return (<div className="grid grid-cols-3 gap-3 items-end">{order.map((c, i) => { const first = c.rank === 1; return (
+    <div key={c.deviceId} onClick={() => onSel(c.deviceId)} className="reveal lift cursor-pointer text-center rounded-2xl pt-4 overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--line)", animationDelay: i * 90 + "ms" }}>
+      <div className="mx-auto w-12 h-12 rounded-full flex items-center justify-center" style={{ background: first ? "#0a0a0b" : "var(--accent-soft)", color: first ? "#fff" : "var(--accent)" }}><Icon name={first ? "star" : "user"} size={20} /></div>
+      <div className="text-[13px] font-medium mt-2 truncate px-2">{c.driver}</div>
+      <div className="text-xs muted">{c.deviceId}</div>
+      <div className="text-2xl font-semibold tabular-nums mt-1.5" style={{ color: (GRADE[c.grade] || GRADE.D).color, letterSpacing: "-0.02em" }}>{c.score}</div>
+      <div className="mt-3 flex items-end justify-center text-3xl font-semibold" style={{ height: heights[i], background: first ? "linear-gradient(180deg,#2563eb,#1d4ed8)" : "linear-gradient(180deg,var(--accent-soft),transparent)", color: first ? "#fff" : "var(--accent)", paddingBottom: 10 }}>{c.rank}</div></div>); })}</div>);
 }
 const TIP = { high: { bar: "#dc2626", cls: "tip-high" }, medium: { bar: "#d97706", cls: "tip-medium" }, good: { bar: "#16a34a", cls: "tip-good" } };
 
 function DriversTab({ lb, card, sel, setSel, onTrip }) {
-  if (!lb) return <div className="panel p-8 text-center muted text-sm">Loading driver scores…</div>;
+  if (!lb) return <div className="grid lg:grid-cols-3 gap-5"><div className="lg:col-span-2 panel p-5"><Skeleton rows={6} /></div><div className="panel p-5"><Skeleton rows={4} h={70} /></div></div>;
   if (!lb.count) return <div className="panel p-8 text-center muted text-sm">Waiting for vehicles to report…</div>;
   const worst = lb.worst.length ? lb.worst : [...lb.best].reverse().slice(0, 3);
   const nD = lb.distribution.D || 0;
   const row = (c, i) => (
-    <div key={c.deviceId} onClick={() => setSel(c.deviceId)} className={"grid grid-cols-[28px_1.6fr_1.4fr_40px_70px] md:grid-cols-[36px_1.6fr_1.6fr_44px_80px_1.6fr] items-center gap-3 py-2.5 px-2 -mx-2 rounded-lg cursor-pointer hover:bg-ink-50 text-[13px] " + (c.deviceId === sel ? "bg-ink-50" : "")}>
-      <span className="text-ink-400 tabular-nums">{c.rank}</span>
+    <div key={c.deviceId} onClick={() => setSel(c.deviceId)} className={"grid grid-cols-[28px_1.6fr_1.4fr_40px_70px] md:grid-cols-[36px_1.6fr_1.6fr_44px_80px_1.6fr] items-center gap-3 py-2.5 px-2 -mx-2 rounded-lg cursor-pointer hover:bg-[color:var(--surface2)] transition text-[13px] " + (c.deviceId === sel ? "bg-[color:var(--surface2)]" : "")}>
+      <span className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold tabular-nums" style={c.rank <= 3 ? { background: "#0a0a0b", color: "#fff" } : { background: "var(--surface2)", color: "var(--muted)" }}>{c.rank}</span>
       <div className="min-w-0"><div className="font-medium truncate">{c.driver}</div><div className="text-xs muted">{c.deviceId}{c.calibrating ? " · calibrating" : ""}</div></div>
-      <div className="flex items-center gap-2"><div className="flex-1 h-1.5 rounded-full bg-ink-100"><div className="h-1.5 rounded-full" style={{ width: c.score + "%", background: (GRADE[c.grade] || GRADE.D).color }}></div></div><span className="tabular-nums w-7 text-right font-medium">{c.score}</span></div>
+      <div className="flex items-center gap-2"><div className="flex-1 h-1.5 rounded-full bg-ink-100"><div className="h-1.5 rounded-full bar-anim" style={{ width: c.score + "%", background: (GRADE[c.grade] || GRADE.D).color }}></div></div><span className="tabular-nums w-7 text-right font-medium">{c.score}</span></div>
       <GradeChip g={c.grade} />
       <span className="text-xs muted tabular-nums">{c.distance_km} km</span>
       <div className="hidden md:flex gap-1.5 text-[11px] muted flex-wrap">{c.stats.overspeed > 0 && <span>{c.stats.overspeed} speeding</span>}{c.stats.hardBraking > 0 && <span>{c.stats.hardBraking} braking</span>}{c.stats.zoneViolations > 0 && <span>{c.stats.zoneViolations} zone</span>}{c.stats.engineEpisodes > 0 && <span>{c.stats.engineEpisodes} engine</span>}</div>
@@ -717,20 +865,21 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
   const best = lb.best[0];
   return (<div className="space-y-5">
     <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
-      <Stat label="Fleet average" value={lb.fleetAverage} hint="safety score, 100 is best" color={(GRADE[lb.fleetAverage >= 90 ? "A" : lb.fleetAverage >= 80 ? "B" : lb.fleetAverage >= 65 ? "C" : "D"]).color} />
-      <Stat label="Top driver" value={best.score} hint={best.driver} color="#16a34a" />
-      <Stat label="Need coaching" value={nD} hint="drivers graded D (below 65)" color={nD ? "#dc2626" : null} />
-      <Stat label="Drivers ranked" value={num(lb.count)} hint={"A " + (lb.distribution.A || 0) + " · B " + (lb.distribution.B || 0) + " · C " + (lb.distribution.C || 0) + " · D " + nD} />
+      <Stat label="Fleet average" icon="shield" value={lb.fleetAverage} hint="safety score, 100 is best" color={(GRADE[lb.fleetAverage >= 90 ? "A" : lb.fleetAverage >= 80 ? "B" : lb.fleetAverage >= 65 ? "C" : "D"]).color} />
+      <Stat label="Top driver" icon="star" value={best.score} hint={best.driver} color="#16a34a" />
+      <Stat label="Need coaching" icon="alert" value={nD} hint="drivers graded D (below 65)" color={nD ? "#dc2626" : null} />
+      <Stat label="Drivers ranked" icon="user" value={num(lb.count)} hint={"A " + (lb.distribution.A || 0) + " · B " + (lb.distribution.B || 0) + " · C " + (lb.distribution.C || 0) + " · D " + nD} />
     </section>
     <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <div className="lg:col-span-2 space-y-5">
+        <Podium top={lb.best.slice(0, 3)} onSel={setSel} />
         <div className="panel p-5">
-          <div className="text-[13px] font-medium">Leaderboard</div>
+          <div className="section-title">Leaderboard</div>
           <div className="text-xs muted mb-3">Safest first. Scores use this session's driving: incidents per 100 km, time over the limit, and zone and engine events. Drivers are numbered after their vehicle.</div>
           <div className="divide-y divide-ink-100">{lb.best.map(row)}</div>
         </div>
         <div className="panel p-5">
-          <div className="text-[13px] font-medium">Needs coaching</div>
+          <div className="section-title">Needs coaching</div>
           <div className="text-xs muted mb-3">Lowest scores</div>
           <div className="divide-y divide-ink-100">{worst.map(row)}</div>
         </div>
@@ -741,12 +890,12 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
             <div><div className="text-lg font-semibold">{card.driver}</div><div className="text-xs muted">{card.deviceId} · rank {card.rank} of {card.of}</div>
               <div className="flex items-center gap-2 mt-2"><GradeChip g={card.grade} big /><span className="text-xs muted">{card.distance_km} km · {card.active_min} min{card.calibrating ? " · not enough distance yet" : ""}</span></div>
               <button onClick={() => onTrip(card.deviceId)} className="chip bg-ink-900 text-white mt-2.5">Replay trip</button></div></div>
-          <div><div className="text-[13px] font-medium mb-2">Where points were lost</div>
+          <div><div className="section-title mb-2.5">Where points were lost</div>
             <div className="space-y-2.5">{card.breakdown.map(b => (
               <div key={b.key}><div className="flex justify-between text-[13px]"><span>{b.label}</span><span className="muted tabular-nums">{b.penalty > 0 ? "−" + b.penalty : "0"}</span></div>
-                <div className="h-1 rounded-full bg-ink-100 mt-1"><div className="h-1 rounded-full bg-ink-800" style={{ width: Math.min(100, b.penalty / 35 * 100) + "%" }}></div></div>
+                <div className="h-1.5 rounded-full bg-ink-100 mt-1"><div className="h-1.5 rounded-full bar-anim" style={{ width: Math.min(100, b.penalty / 35 * 100) + "%", background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div></div>
                 <div className="text-[11px] muted mt-0.5">{b.detail}</div></div>))}</div></div>
-          <div><div className="text-[13px] font-medium mb-2">Coaching tips</div>
+          <div><div className="section-title mb-2.5">Coaching tips</div>
             <div className="space-y-2">{card.tips.map((t, i) => { const s = TIP[t.level] || TIP.medium; return (
               <div key={i} className={"rounded-lg p-3 text-[13px] " + s.cls} style={{ borderLeft: "3px solid " + s.bar }}>
                 <div className="font-medium">{t.title}</div><div className="text-ink-600 mt-0.5 leading-snug">{t.body}</div></div>); })}</div></div>
@@ -829,6 +978,16 @@ function Root() {
   return authed ? <App onLogout={logout} /> : <Login onSuccess={login} />;
 }
 
+function MapLegend({ vehicles }) {
+  const counts = { low: 0, medium: 0, high: 0, critical: 0 };
+  Object.values(vehicles).forEach(v => { if (counts[v.riskLevel] !== undefined) counts[v.riskLevel]++; });
+  return (<div className="absolute left-3 bottom-3 z-[1000] flex items-center gap-3 px-3 py-2 rounded-xl text-[11px]"
+    style={{ background: "color-mix(in srgb, var(--surface) 88%, transparent)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
+    {Object.entries(LEVELS).map(([k, l]) => <span key={k} className="flex items-center gap-1.5 whitespace-nowrap"><span className="w-2 h-2 rounded-full" style={{ background: l.color }}></span><span className="muted">{l.label}</span><b className="tabular-nums">{counts[k]}</b></span>)}
+  </div>);
+}
+const TYPE_ICON = { overspeed: "gauge", engine_temp: "thermo", harsh_braking: "alert", geofence: "pin" };
+
 /* ---------------------------------------------------------------------- app ---- */
 function App({ onLogout }) {
   const { vehicles: liveVehicles, incidents: liveIncidents, summary, live, zones, down, mode } = useFleet();
@@ -853,6 +1012,11 @@ function App({ onLogout }) {
   const [focusEv, setFocusEv] = useState(null);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
   const toggleDark = () => { const d = !dark; setDark(d); document.documentElement.classList.toggle("dark", d); try { localStorage.setItem("fg-theme", d ? "dark" : "light"); } catch (e) {} };
+  const [series, setSeries] = useState({ safety: [], active: [], crit: [] });
+  useEffect(() => {
+    if (!summary) return;
+    setSeries(p => ({ safety: [...p.safety, 100 - summary.avgRisk].slice(-40), active: [...p.active, summary.activeVehicles].slice(-40), crit: [...p.crit, summary.criticalVehicles].slice(-40) }));
+  }, [summary && summary.now]);
   const evs = usePoll("/api/events", 4000, tab === "live");
   const maint = usePoll("/api/maintenance", 4000, tab === "maintenance");
   const drawApi = useRef(null);
@@ -914,20 +1078,23 @@ function App({ onLogout }) {
   const base = selected ? vehicles[selected] : null;
   const sel = base && !inReplay && detail && detail.deviceId === selected ? { ...base, ...detail } : base;
   const hour = [["Speeding", "overspeed"], ["Zone violations", "geofence"], ["Engine heat", "engine_temp"], ["Hard braking", "harsh_braking"]];
-  const tabBtn = (id, label) => <button onClick={() => setTab(id)} className={"px-4 py-1.5 rounded-full text-[13px] " + (tab === id ? "bg-ink-900 text-white" : "text-ink-600 hover:bg-ink-100")}>{label}</button>;
-
-  return (<div className="max-w-[1280px] mx-auto px-5 py-6 space-y-5">
-    <header className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-2.5"><div className="w-7 h-7 rounded-lg bg-ink-900 text-white text-xs font-semibold flex items-center justify-center">FG</div><span className="font-semibold">Fleet Guardian</span></div>
-      <nav className="flex items-center gap-1 p-1 rounded-full bg-white border border-ink-200">{tabBtn("live", "Live")}{tabBtn("forecast", "Forecast")}{tabBtn("drivers", "Drivers")}{tabBtn("maintenance", "Maintenance")}</nav>
-      <div className="flex items-center gap-2 text-[13px] muted justify-end">
-        <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="chip bg-ink-100 text-ink-700 hover:bg-ink-200" title="Open the fleet report (print or save as PDF)">Report</a>
-        <button onClick={toggleDark} className="chip bg-ink-100 text-ink-700 hover:bg-ink-200" title="Switch theme">{dark ? "Light" : "Dark"}</button>
-        <button onClick={onLogout} className="chip bg-ink-100 text-ink-700 hover:bg-ink-200" title="Sign out">Sign out</button>
-        <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500" : "bg-red-500")}></span><span className="w-20">{inReplay ? "Replay" : live ? (mode === "poll" ? "Live (polling)" : "Live") : "Reconnecting…"}</span></div>
+  return (<div className="max-w-[1280px] mx-auto px-5 pb-8 space-y-5">
+    <header className="topbar sticky top-0 z-[1500] -mx-5 px-5 py-3 flex items-center justify-between gap-4">
+      <div className="flex items-center gap-2.5">
+        <div className="w-8 h-8 rounded-[10px] bg-ink-900 text-white text-[11px] font-semibold tracking-wide flex items-center justify-center relative">FG<span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full border-2 border-white" style={{ background: "#2563eb" }}></span></div>
+        <div className="hidden sm:block leading-tight"><div className="font-semibold tracking-tight text-[15px]">Fleet Guardian</div><div className="text-[11px] muted">Fleet intelligence</div></div></div>
+      <TabNav tab={tab} setTab={setTab} />
+      <div className="flex items-center gap-2">
+        <span className="hidden md:inline-flex items-center gap-2 px-3 h-9 rounded-full text-[12px] font-medium" style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--muted)" }}>
+          <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? (mode === "poll" ? "Live · polling" : "Live") : "Reconnecting"}</span>
+        <IconBtn icon="doc" title="Fleet report (print or save as PDF)" href={API_BASE + "/api/report.html"} />
+        <IconBtn icon={dark ? "sun" : "moon"} title={dark ? "Light mode" : "Dark mode"} onClick={toggleDark} />
+        <IconBtn icon="logout" title="Sign out" onClick={onLogout} />
+      </div>
     </header>
     {toast && <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full bg-ink-900 text-white text-[13px] shadow-lg">{toast}</div>}
 
+    <div key={tab} className="tab-in space-y-5">
     {tab === "forecast" ? <ForecastTab vehicles={fvehicles} acc={acc} hist={hist} sel={fcSel} setSelected={setSelected} horizonMin={horizonMin} replayTs={replayTs} replay={replay} summary={summary} big={big} />
     : tab === "drivers" ? <DriversTab lb={lb} card={card} sel={dId} setSel={setDsel} onTrip={setTripFor} />
     : tab === "maintenance" ? <MaintenanceTab data={maint} total={summary && summary.totalVehicles} />
@@ -935,10 +1102,10 @@ function App({ onLogout }) {
     {down && <div className="rounded-xl p-3 text-[13px] bg-red-50 text-red-700 border border-red-200">Can't reach the backend at <b>{API_BASE || location.origin}</b>. Check that it is running and that CORS_ORIGINS allows this page.</div>}
     {!down && summary && summary.totalVehicles === 0 && <div className="rounded-xl p-3 text-[13px] note-blue">Connected. Waiting for vehicles to report. Start the simulator and they will appear here.</div>}
     <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
-      <Stat label="Vehicles" value={summary ? num(summary.totalVehicles) : "–"} hint="in your fleet" />
-      <Stat label="On the road" value={summary ? num(summary.activeVehicles) : "–"} hint="reporting right now" />
-      <Stat label="Need attention" value={summary ? num(summary.criticalVehicles) : "–"} hint="had a critical alert, last 30 min" color={summary && summary.criticalVehicles ? "#dc2626" : null} />
-      <Stat label="Fleet safety" value={avg == null ? "–" : Math.round(100 - avg)} hint={avg == null ? "" : "out of 100 · " + LEVELS[avgLevel].label} color={LEVELS[avgLevel].color} />
+      <Stat label="Vehicles" icon="car" value={summary ? num(summary.totalVehicles) : "–"} hint="in your fleet" />
+      <Stat label="On the road" icon="pin" value={summary ? num(summary.activeVehicles) : "–"} hint="reporting right now" spark={series.active} />
+      <Stat label="Need attention" icon="alert" value={summary ? num(summary.criticalVehicles) : "–"} hint="had a critical alert, last 30 min" color={summary && summary.criticalVehicles ? "#dc2626" : null} spark={series.crit} sparkColor="#dc2626" />
+      <Stat label="Fleet safety" icon="shield" value={avg == null ? "–" : Math.round(100 - avg)} hint={avg == null ? "" : "out of 100 · " + LEVELS[avgLevel].label} color={LEVELS[avgLevel].color} spark={series.safety} sparkColor={LEVELS[avgLevel].color} />
     </section>
 
     {evs && evs.some(e => e.status !== "ended") && <EventsPanel events={evs} onFocus={setFocusEv} />}
@@ -948,6 +1115,7 @@ function App({ onLogout }) {
         <div className="flex-1 min-h-0 p-1.5 relative">
           <FleetMap vehicles={vehicles} zones={zones} stations={stations} selected={selected} onSelect={setSelected} trail={!inReplay && detail && detail.trail}
             drawMode={drawMode} onDraw={saveZone} onCancelDraw={() => setDrawMode(null)} drawApi={drawApi} events={evs || []} focus={focusEv} />
+          <MapLegend vehicles={vehicles} />
         </div>
         <ZoneTool zones={zones} mode={drawMode} setMode={setDrawMode} kind={drawKind} setKind={setDrawKind} name={drawName} setName={setDrawName} onDelete={deleteZone} drawApi={drawApi} />
         {big ? <div className="px-4 py-3 text-xs muted border-t border-ink-100">Time machine is off for large fleets ({num(summary.totalVehicles)} vehicles). Vehicles are shown as dots.</div>
@@ -957,32 +1125,35 @@ function App({ onLogout }) {
         {sel ? <Detail v={sel} detail={detail} limits={summary && summary.limits} onBack={() => setSelected(null)} now={now} onTrip={setTripFor} /> :
           <div className="p-5">
             {inReplay && <div className="rounded-xl p-3 mb-4 text-[13px] note-blue">Replaying <b>{clock(replayTs)}</b>. Open the Forecast tab to compare what we predicted with what happened.</div>}
-            <div className="text-[13px] font-medium">Vehicles</div>
+            <div className="section-title">Vehicles</div>
             <div className="text-xs muted mb-3">{big ? "Top 50 of " + num(list.length) + " by risk. " : "Highest risk first. "}Select one for details.</div>
-            <div className="divide-y divide-ink-100">{list.slice(0, 50).map(v => { const st = status(v); return (
-              <div key={v.deviceId} onClick={() => setSelected(v.deviceId)} className="flex items-center justify-between py-2.5 cursor-pointer hover:bg-ink-50 -mx-2 px-2 rounded-lg">
-                <div><div className="text-sm font-medium">{v.deviceId}</div><div className="text-xs" style={{ color: TONE[st.tone] }}>{v.replay ? Math.round(v.speed) + " km/h" : st.text}{v.maintenance && v.maintenance.status !== "ok" && <span className="ml-2" style={{ color: MSTAT[v.maintenance.status].color }}>● {MSTAT[v.maintenance.status].label}</span>}</div></div>
-                <div className="flex items-center gap-3">{!v.replay && <span className="text-xs muted tabular-nums text-right">{Math.round(v.speed)}<span className="opacity-60">/{Math.round(v.speedLimit || 0)}</span> km/h</span>}<Pill level={v.riskLevel} score={v.riskScore} /></div></div>); })}</div>
+            <div className="space-y-1 -mx-1">{list.slice(0, 50).map((v, idx) => { const st = status(v), lv = LEVELS[v.riskLevel] || LEVELS.low, m = v.maintenance && v.maintenance.status !== "ok" ? MSTAT[v.maintenance.status] : null; return (
+              <div key={v.deviceId} onClick={() => setSelected(v.deviceId)} className="reveal flex items-center gap-3 p-2.5 rounded-xl cursor-pointer border border-transparent hover:border-[color:var(--line)] hover:bg-[color:var(--surface2)] transition" style={{ animationDelay: Math.min(idx, 12) * 25 + "ms" }}>
+                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: lv.soft, color: lv.color }}><Icon name="car" size={17} />{m && <span className="absolute -right-1 -top-1 w-3 h-3 rounded-full border-2" style={{ background: m.color, borderColor: "var(--surface)" }} title={"Maintenance: " + m.label}></span>}</div>
+                <div className="min-w-0 flex-1"><div className="text-sm font-medium leading-tight">{v.deviceId}</div><div className="text-xs truncate mt-0.5" style={{ color: TONE[st.tone] }}>{v.replay ? Math.round(v.speed) + " km/h" : st.text}</div></div>
+                <div className="text-right flex-shrink-0">{!v.replay && <div className="text-xs muted tabular-nums">{Math.round(v.speed)}<span className="opacity-60">/{Math.round(v.speedLimit || 0)}</span> km/h</div>}<div className="mt-1"><Pill level={v.riskLevel} score={v.riskScore} /></div></div></div>); })}</div>
           </div>}
       </div>
     </section>
 
     <section className="panel p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <div><div className="text-[13px] font-medium">{inReplay ? "What happened in the minute before " + clock(replayTs) : "What happened"}</div>
+        <div><div className="section-title">{inReplay ? "What happened in the minute before " + clock(replayTs) : "What happened"}</div>
           <div className="text-xs muted mt-0.5">{inReplay ? "Replay mode" : "Last hour: " + hour.map(([l, t]) => n(t) + " " + l.toLowerCase()).join(" · ")}</div></div>
-        <div className="flex gap-1">{FILTERS.map(([k, l]) => <button key={k} onClick={() => setFilter(k)} className={"px-3 py-1.5 rounded-full text-xs " + (filter === k ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-600 hover:bg-ink-200")}>{l}</button>)}</div>
+        <div className="flex gap-0.5 p-1 rounded-full" style={{ background: "var(--surface2)", border: "1px solid var(--line)" }}>{FILTERS.map(([k, l]) => <button key={k} onClick={() => setFilter(k)} className={"px-3 py-1 rounded-full text-xs font-medium transition " + (filter === k ? "bg-ink-900 text-white shadow" : "text-ink-600 hover:text-ink-900")}>{l}</button>)}</div>
       </div>
-      <div className="max-h-[320px] overflow-auto divide-y divide-ink-100 mt-2">
-        {shown.length === 0 && <div className="text-sm muted py-6 text-center">Nothing to report. All quiet.</div>}
-        {shown.slice(0, 80).map(i => (
-          <div key={i.id} onClick={() => setSelected(i.deviceId)} className="flex items-center gap-3 py-2.5 cursor-pointer hover:bg-ink-50 -mx-2 px-2 rounded-lg">
-            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: i.severity === "critical" ? "#dc2626" : "#d97706" }}></span>
-            <span className="text-sm font-medium w-20 flex-shrink-0">{i.deviceId}</span>
-            <span className="text-sm flex-1">{say(i)}</span>
-            <span className="text-xs muted whitespace-nowrap">{inReplay ? clock(i.ts) : ago(i.ts, now)}</span></div>))}
+      <div className="max-h-[340px] overflow-auto mt-3 space-y-0.5">
+        {shown.length === 0 && <div className="py-10 flex flex-col items-center gap-2 muted text-sm"><span className="tile-icon" style={{ width: 40, height: 40, borderRadius: 14 }}><Icon name="check" size={20} /></span>Nothing to report. All quiet.</div>}
+        {shown.slice(0, 80).map((i, idx) => { const c = SEV[i.severity] || "#d97706"; return (
+          <div key={i.id} onClick={() => setSelected(i.deviceId)} className="reveal flex items-center gap-3 py-2 px-2 -mx-2 rounded-xl cursor-pointer hover:bg-[color:var(--surface2)] transition" style={{ animationDelay: Math.min(idx, 10) * 20 + "ms" }}>
+            <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: c + "1f", color: c }}><Icon name={TYPE_ICON[i.type] || "alert"} size={16} /></span>
+            <span className="text-sm font-medium w-[72px] flex-shrink-0">{i.deviceId}</span>
+            <span className="text-sm flex-1 min-w-0 truncate">{say(i)}</span>
+            <span className="hidden sm:inline text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: c + "1f", color: c }}>{i.severity === "critical" ? "Critical" : "Warning"}</span>
+            <span className="text-xs muted whitespace-nowrap w-16 text-right">{inReplay ? clock(i.ts) : ago(i.ts, now)}</span></div>); })}
       </div>
     </section></>}
+    </div>
     {tripFor && <TripModal id={tripFor} onClose={() => setTripFor(null)} />}
   </div>);
 }
