@@ -7,7 +7,7 @@
 <script src="config.js"></script>
 <script>try { var t = localStorage.getItem("fg-theme"); if (t === "dark") document.documentElement.classList.add("dark"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { theme: { extend: { colors: {
@@ -66,25 +66,21 @@ tailwind.config = { theme: { extend: { colors: {
   html.dark .leaflet-control-zoom a, html.dark .leaflet-bar a { background:#11141b; color:#e7eaf0!important; border-color:#222735!important; }
   html.dark .leaflet-tooltip { background:#11141b; color:#e7eaf0; border-color:#222735; }
   html.dark input[type=range] { background:#2a3042; } html.dark ::-webkit-scrollbar-thumb { background:#2a3042; }
-  /* login page */
-  .login-bg { background: radial-gradient(1100px 620px at 15% 8%, rgba(37,99,235,.38), transparent 60%), radial-gradient(900px 520px at 92% 92%, rgba(59,130,246,.26), transparent 62%), radial-gradient(600px 400px at 60% 40%, rgba(99,102,241,.10), transparent 70%), #04060c; }
-  .grid-fade { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 52px 52px; -webkit-mask-image: radial-gradient(circle at 38% 42%, #000 0%, transparent 72%); mask-image: radial-gradient(circle at 38% 42%, #000 0%, transparent 72%); }
-  .glass { background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.13); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .glass-card { background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); box-shadow: 0 30px 80px -20px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.18); }
-  .float { animation: float 6s ease-in-out infinite; } .float.d1 { animation-delay: -1.5s; } .float.d2 { animation-delay: -3s; } .float.d3 { animation-delay: -4.5s; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; } .rise.d1 { animation-delay: .12s; } .rise.d2 { animation-delay: .24s; } .rise.d3 { animation-delay: .36s; }
-  @keyframes shake { 10%,90% { transform: translateX(-2px); } 20%,80% { transform: translateX(4px); } 30%,50%,70% { transform: translateX(-7px); } 40%,60% { transform: translateX(7px); } }
-  .shake { animation: shake .5s both; }
-  @keyframes dashmove { to { stroke-dashoffset: -120; } }
-  .road-dash { stroke-dasharray: 10 14; animation: dashmove 5s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } } .spin-slow { transform-origin: center; transform-box: fill-box; animation: spin 40s linear infinite; }
-  @keyframes shine { 0% { transform: translateX(-120%) skewX(-18deg); } 60%,100% { transform: translateX(260%) skewX(-18deg); } }
-  .btn-shine { position: relative; overflow: hidden; } .btn-shine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: shine 3.4s ease-in-out infinite; }
-  .login-input { width: 100%; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 13px 14px 13px 44px; color: #fff; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
-  .login-input::placeholder { color: rgba(255,255,255,.38); }
-  .login-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.22); background: rgba(255,255,255,.1); }
+  /* login page: fixed light palette, independent of the dashboard theme */
+  .lg-page { background:#fff; color:#0a0a0b; font-family:Inter,system-ui,sans-serif; }
+  .lg-page .lg-input { width:100%; background:transparent; color:#0a0a0b; border:0; border-bottom:1px solid #d4d7de; border-radius:0; padding:10px 0 11px; font-size:16px; outline:none; transition:border-color .2s; }
+  .lg-page .lg-input::placeholder { color:#a3a8b3; }
+  .lg-page .lg-input:focus { border-bottom-color:#0a0a0b; }
+  .lg-page .lg-label { display:block; font-size:12px; font-weight:500; color:#6b7280; margin-bottom:2px; }
+  .lg-page .lg-btn { height:48px; width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 18px; border:0; border-radius:6px; background:#0a0a0b; color:#fff; font-size:14px; font-weight:500; cursor:pointer; transition:background .2s; }
+  .lg-page .lg-btn:hover:not(:disabled) { background:#2563eb; }
+  .lg-page .lg-btn:disabled { background:#e6e8ec; color:#9aa0ab; cursor:not-allowed; }
+  .lg-page .lg-btn .arr { transition:transform .2s; } .lg-page .lg-btn:hover:not(:disabled) .arr { transform:translateX(4px); }
+  .lg-page .lg-link { background:none; border:0; padding:0; font-size:12px; color:#6b7280; cursor:pointer; } .lg-page .lg-link:hover { color:#0a0a0b; }
+  .lg-serif { font-family:"Instrument Serif", Georgia, serif; font-weight:400; }
+  @keyframes drawroute { to { stroke-dashoffset:0; } }
+  .lg-route { stroke-dasharray:1; stroke-dashoffset:1; animation:drawroute 3.2s cubic-bezier(.5,0,.2,1) .4s forwards; }
+  @keyframes fadein { from { opacity:0; } to { opacity:1; } } .lg-fade { animation:fadein 1.1s ease both; }
   .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12px; cursor:pointer; user-select:none; }
 </style>
 </head>
@@ -845,91 +841,63 @@ function PipelineTab({ summary, alerts, scale, onTest, onRun, ingest }) {
 // Demo access gate only. It runs in the browser, so anyone can read these values: it is not real security.
 const ADMIN = { user: "admin", pass: "admin" };
 
-function CityArt() {
-  const roads = [
-    ["r1", "M-60 640 C 200 570, 340 720, 580 610 S 920 480, 1280 570"],
-    ["r2", "M170 -50 C 250 210, 110 390, 330 530 S 540 770, 470 880"],
-    ["r3", "M-50 300 C 260 250, 430 390, 710 300 S 1010 110, 1260 220"],
-    ["r4", "M820 -50 C 770 190, 910 330, 830 530 S 970 770, 1010 880"],
-    ["r5", "M610 140 C 910 140, 1070 300, 1070 430 S 910 710, 610 710 S 150 570, 150 430 S 310 140, 610 140 Z"],
-  ];
-  const cars = [["r1", 16, 0, "#fff"], ["r1", 16, -8, "#60a5fa"], ["r2", 18, -3, "#fff"], ["r3", 20, -6, "#60a5fa"], ["r3", 20, -14, "#fff"],
-    ["r4", 17, -5, "#60a5fa"], ["r5", 30, 0, "#fff"], ["r5", 30, -10, "#60a5fa"], ["r5", 30, -20, "#fff"], ["r2", 18, -12, "#60a5fa"]];
-  return (<svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-      <radialGradient id="zone" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#3b82f6" stopOpacity=".28" /><stop offset="100%" stopColor="#3b82f6" stopOpacity="0" /></radialGradient>
-    </defs>
-    {roads.map(([id, d]) => <g key={id}><path id={id} d={d} fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="16" strokeLinecap="round" />
-      <path d={d} fill="none" stroke="rgba(147,197,253,.38)" strokeWidth="1.6" className="road-dash" /></g>)}
-    {/* geofence + event pulse */}
-    <circle cx="430" cy="410" r="120" fill="url(#zone)" />
-    <circle cx="430" cy="410" r="120" fill="none" stroke="#60a5fa" strokeOpacity=".55" strokeWidth="1.5" strokeDasharray="6 8" className="spin-slow" />
-    <circle cx="430" cy="410" r="6" fill="#93c5fd" filter="url(#glow)" />
-    <circle cx="430" cy="410" r="8" fill="none" stroke="#93c5fd" strokeWidth="1.5"><animate attributeName="r" values="8;60" dur="2.8s" repeatCount="indefinite" /><animate attributeName="opacity" values=".8;0" dur="2.8s" repeatCount="indefinite" /></circle>
-    <circle cx="880" cy="560" r="5" fill="#fb7185" filter="url(#glow)" />
-    <circle cx="880" cy="560" r="6" fill="none" stroke="#fb7185" strokeWidth="1.5"><animate attributeName="r" values="6;40" dur="2.2s" repeatCount="indefinite" /><animate attributeName="opacity" values=".9;0" dur="2.2s" repeatCount="indefinite" /></circle>
-    {cars.map(([id, dur, begin, c], i) => (
-      <g key={i} filter="url(#glow)"><rect x="-9" y="-4.5" width="18" height="9" rx="3.5" fill={c} />
-        <rect x="3" y="-3" width="4" height="6" rx="1.4" fill="#0b1220" opacity=".75" />
-        <animateMotion dur={dur + "s"} begin={begin + "s"} repeatCount="indefinite" rotate="auto"><mpath href={"#" + id} /></animateMotion></g>))}
+function PlanArt() {
+  const major = ["M-20 180 C160 150 300 260 520 210 S760 120 840 160", "M-20 420 C140 380 260 470 430 440 S700 330 840 380",
+    "M-20 690 C180 650 300 760 500 720 S740 620 840 660", "M120 -20 C150 200 90 420 140 640 S180 900 150 1020",
+    "M560 -20 C590 200 520 440 570 660 S610 900 580 1020", "M-20 560 L420 120", "M200 1020 L840 520"];
+  const minor = ["M-20 900 C160 870 320 960 520 930 S760 860 840 890", "M330 -20 C300 220 380 430 340 650 S300 900 360 1020", "M740 -20 C720 240 780 420 730 680 S760 900 770 1020",
+    "M-20 300 C100 330 220 300 330 330", "M430 440 C470 520 440 600 500 720", "M60 760 C140 740 230 780 330 650"];
+  const route = "M70 610 C170 590 250 520 330 470 S500 400 570 320 S690 200 725 130";
+  return (<svg className="absolute inset-0 w-full h-full lg-fade" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" strokeLinecap="round">
+      {minor.map((d, i) => <path key={"n" + i} d={d} stroke="rgba(255,255,255,.09)" strokeWidth="1" />)}
+      {major.map((d, i) => <path key={"m" + i} d={d} stroke="rgba(255,255,255,.2)" strokeWidth="1" />)}
+      <circle cx="430" cy="520" r="230" stroke="rgba(255,255,255,.12)" strokeWidth="1" />
+      <path id="lg-route" className="lg-route" pathLength="1" d={route} stroke="#2563eb" strokeWidth="2.5" />
+    </g>
+    <circle cx="725" cy="130" r="7" fill="none" stroke="#fff" strokeOpacity=".7" />
+    <circle cx="725" cy="130" r="2.5" fill="#fff" />
+    <circle r="4" fill="#fff"><animateMotion dur="16s" begin="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#lg-route" /></animateMotion></circle>
   </svg>);
 }
 
-const FEATURES = [
-  ["Live tracking", "Every vehicle on real roads, in real time", "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"],
-  ["Explainable risk", "A score you can trace back to its causes", "M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Zm-1 12-3-3 1.4-1.4L11 12.2l3.6-3.6L16 10l-5 5Z"],
-  ["Predictive maintenance", "Tyres, battery and cooling, before they fail", "M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"],
-  ["City-aware", "Match days, concerts and tech-park rush hours", "M3 21V9l6-3v15H3Zm8 0V3l10 4v14H11Zm-5-9h1v2H6v-2Zm0 4h1v2H6v-2Zm8-7h2v2h-2V9Zm0 4h2v2h-2v-2Z"],
-];
-
 function Login({ onSuccess }) {
   const [user, setUser] = useState(""), [pass, setPass] = useState(""), [show, setShow] = useState(false);
-  const [err, setErr] = useState(""), [busy, setBusy] = useState(false), [shake, setShake] = useState(0);
+  const [err, setErr] = useState(""), [busy, setBusy] = useState(false);
   const submit = e => {
     e.preventDefault(); if (busy) return;
     setBusy(true); setErr("");
     setTimeout(() => {
       if (user.trim() === ADMIN.user && pass === ADMIN.pass) onSuccess();
-      else { setBusy(false); setErr("That username or password is not right."); setShake(n => n + 1); }
-    }, 650);
+      else { setBusy(false); setErr("Incorrect username or password."); }
+    }, 500);
   };
-  return (<div className="login-bg min-h-screen relative overflow-hidden text-white" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
-    <div className="grid-fade absolute inset-0"></div>
-    <CityArt />
-    <div className="absolute -top-40 -left-40 w-[460px] h-[460px] rounded-full bg-blue-600/20 blur-[110px]"></div>
-    <div className="relative z-10 min-h-screen grid lg:grid-cols-[1.15fr_1fr] items-center gap-10 px-6 sm:px-12 lg:px-16 py-10 max-w-[1400px] mx-auto">
-      <div className="rise">
-        <div className="flex items-center gap-3 mb-10">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-semibold shadow-lg shadow-blue-900/50">FG</div>
-          <div><div className="font-semibold tracking-tight">Fleet Guardian</div><div className="text-xs text-white/50">Fleet intelligence on Condense</div></div></div>
-        <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold leading-[1.05] tracking-tight">See the risk<br />
-          <span className="bg-gradient-to-r from-blue-300 via-blue-400 to-white bg-clip-text text-transparent">before it happens.</span></h1>
-        <p className="text-white/60 mt-5 max-w-md text-[15px] leading-relaxed">A live view of your fleet that explains every alert, forecasts what comes next, and keeps an eye on the city around your vehicles.</p>
-        <div className="hidden sm:grid grid-cols-2 gap-3 mt-10 max-w-xl">{FEATURES.map(([t, d, ic], i) => (
-          <div key={t} className={"glass rounded-2xl p-4 float d" + (i % 4)}>
-            <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center mb-2.5"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d={ic} /></svg></div>
-            <div className="text-[13px] font-medium">{t}</div><div className="text-xs text-white/50 mt-0.5 leading-snug">{d}</div></div>))}</div>
-      </div>
-      <div className="rise d2 w-full max-w-[420px] mx-auto lg:mx-0 lg:justify-self-center">
-        <form onSubmit={submit} key={shake} className={"glass-card rounded-3xl p-8 sm:p-9 " + (shake ? "shake" : "")}>
-          <div className="text-2xl font-semibold tracking-tight">Welcome back</div>
-          <div className="text-sm text-white/55 mt-1 mb-7">Sign in to open the control room.</div>
-          <label className="block text-xs text-white/60 mb-1.5">Username</label>
-          <div className="relative mb-4">
-            <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-white/45" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5Z" /></svg>
-            <input className="login-input" value={user} onChange={e => setUser(e.target.value)} placeholder="admin" autoComplete="username" autoFocus /></div>
-          <label className="block text-xs text-white/60 mb-1.5">Password</label>
-          <div className="relative mb-2">
-            <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-white/45" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Z" /></svg>
-            <input className="login-input pr-16" type={show ? "text" : "password"} value={pass} onChange={e => setPass(e.target.value)} placeholder="Your password" autoComplete="current-password" />
-            <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/55 hover:text-white px-2 py-1">{show ? "Hide" : "Show"}</button></div>
-          <div className="h-5 text-[13px] text-rose-300 mb-2">{err}</div>
-          <button type="submit" disabled={busy || !user || !pass} className="btn-shine w-full rounded-2xl py-3.5 font-medium bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-600 shadow-lg shadow-blue-900/50 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-            {busy ? <><svg className="animate-spin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3"><circle cx="12" cy="12" r="9" opacity=".25" /><path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" /></svg>Signing in…</> : "Sign in"}</button>
-          <div className="mt-6 pt-5 border-t border-white/10 text-xs text-white/45 text-center">Demo access: <b className="text-white/70">admin</b> / <b className="text-white/70">admin</b></div>
+  return (<div className="lg-page min-h-screen grid lg:grid-cols-[minmax(440px,1fr)_1.15fr]">
+    <div className="flex flex-col px-8 sm:px-14 py-9 min-h-screen">
+      <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight"><span className="w-2.5 h-2.5 rounded-full" style={{ background: "#2563eb" }}></span>Fleet Guardian</div>
+      <div className="flex-1 flex items-center">
+        <form onSubmit={submit} className="w-full max-w-[340px]">
+          <h1 className="text-[30px] leading-[1.1] font-semibold" style={{ letterSpacing: "-0.025em" }}>Sign in</h1>
+          <p className="text-[14px] mt-2 mb-10" style={{ color: "#6b7280" }}>Use your admin account to continue.</p>
+          <label className="lg-label" htmlFor="u">Username</label>
+          <input id="u" className="lg-input mb-7" value={user} onChange={e => setUser(e.target.value)} autoComplete="username" autoFocus spellCheck={false} />
+          <div className="flex items-baseline justify-between"><label className="lg-label" htmlFor="p">Password</label>
+            <button type="button" className="lg-link" onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button></div>
+          <input id="p" className="lg-input" type={show ? "text" : "password"} value={pass} onChange={e => setPass(e.target.value)} autoComplete="current-password" />
+          <div className="h-10 pt-3 text-[13px]" style={{ color: "#b42318" }}>{err}</div>
+          <button type="submit" className="lg-btn" disabled={busy || !user || !pass}><span>{busy ? "Signing in…" : "Sign in"}</span><span className="arr">→</span></button>
+          <div className="text-[12px] mt-4" style={{ color: "#9aa0ab" }}>Demo: admin / admin</div>
         </form>
-        <div className="text-center text-[11px] text-white/35 mt-5">Simulated fleet data · Road data © OpenStreetMap contributors</div>
+      </div>
+      <div className="text-[11px]" style={{ color: "#9aa0ab" }}>Simulated fleet data. Map © OpenStreetMap contributors.</div>
+    </div>
+    <div className="hidden lg:block relative overflow-hidden" style={{ background: "#0a0a0b" }}>
+      <PlanArt />
+      <div className="absolute left-12 right-12 bottom-12 text-white">
+        <div className="lg-serif text-[58px] leading-[1.02]" style={{ letterSpacing: "-0.01em" }}>Every vehicle,<br />explained.</div>
+        <div className="flex items-end justify-between mt-6">
+          <div className="text-[14px] max-w-[300px] leading-relaxed" style={{ color: "rgba(255,255,255,.55)" }}>Live risk, forecasts and maintenance for the whole fleet.</div>
+          <div className="text-[11px] tabular-nums" style={{ color: "rgba(255,255,255,.4)", letterSpacing: ".04em" }}>12.9716° N &nbsp; 77.5946° E</div></div>
       </div>
     </div>
   </div>);
