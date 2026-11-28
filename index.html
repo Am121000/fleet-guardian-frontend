@@ -756,87 +756,6 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
   </div>);
 }
 
-/* ------------------------------------------------------------ pipeline tab ---- */
-function ScaleChart({ results }) {
-  if (!results.length) return null;
-  const W = 560, H = 190, P = 28, bw = Math.min(70, (W - 2 * P) / results.length - 18);
-  const max = Math.max(...results.map(r => r.events_per_s)) * 1.18;
-  const mean = results.reduce((a, r) => a + r.events_per_s, 0) / results.length;
-  const slot = (W - 2 * P) / results.length;
-  const y = v => H - 26 - (v / max) * (H - 52);
-  return (<svg viewBox={`0 0 ${W} ${H}`} className="w-full">
-    <line x1={P} x2={W - P} y1={y(mean)} y2={y(mean)} stroke="#c4c9d2" strokeDasharray="4 4" />
-    {results.map((r, i) => { const x = P + i * slot + (slot - bw) / 2; return (<g key={r.vehicles}>
-      <rect x={x} y={y(r.events_per_s)} width={bw} height={H - 26 - y(r.events_per_s)} rx="6" fill={INDIGO} opacity=".9" />
-      <text x={x + bw / 2} y={y(r.events_per_s) - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#0a0a0b">{num(r.events_per_s)}</text>
-      <text x={x + bw / 2} y={H - 9} textAnchor="middle" fontSize="11" fill="#78716c">{num(r.vehicles)}</text></g>); })}
-  </svg>);
-}
-
-function PipelineTab({ summary, alerts, scale, onTest, onRun, ingest }) {
-  const [sizes, setSizes] = useState([100, 1000, 5000, 10000]);
-  const [seconds, setSeconds] = useState(20);
-  const [workers, setWorkers] = useState(1);
-  const [err, setErr] = useState("");
-  const ALL = [100, 1000, 5000, 10000];
-  const toggle = n => setSizes(s => s.includes(n) ? s.filter(x => x !== n) : [...s, n].sort((a, b) => a - b));
-  const res = scale && scale.results ? scale.results : [];
-  const eps = res.map(r => r.events_per_s);
-  const spread = eps.length > 1 ? Math.round(100 * (1 - Math.min(...eps) / Math.max(...eps))) : null;
-  const biggest = res.length ? res[res.length - 1] : null;
-  const cpus = scale ? scale.cpus : 1;
-  const run = async () => { setErr(""); const r = await onRun({ sizes, seconds, workers }); if (r && r.detail) setErr(r.detail); };
-  const modeInfo = alerts ? ({ kafka: { t: "Publishing to Kafka", c: "#16a34a", bg: "#dcfce7" }, loopback: { t: "Local loopback", c: "#d97706", bg: "#fef3c7" }, misconfigured: { t: "Misconfigured", c: "#dc2626", bg: "#fee2e2" } }[alerts.mode]) : null;
-  const flow = [["Fleet Guardian", "detects critical incidents"], ["Condense topic", alerts && alerts.topic ? alerts.topic : "not configured"], ["Output connector", "HTTP or Kafka"], ["Webhook / system", "receives alerts"]];
-  return (<div className="space-y-5">
-    <section className="panel p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><div className="text-[13px] font-medium">Critical alerts topic</div>
-          <div className="text-xs muted mt-0.5">Critical incidents are published to their own Condense topic, so any connector or system can act on them.</div></div>
-        <div className="flex items-center gap-2">{modeInfo && <span className="chip" style={{ background: modeInfo.bg, color: modeInfo.c, cursor: "default" }}>{modeInfo.t}</span>}
-          <button onClick={onTest} className="chip bg-ink-900 text-white">Send test alert</button></div></div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-        {flow.map(([a, b], i) => (<div key={a} className="relative rounded-xl border border-ink-200 p-3"><div className="text-[13px] font-medium">{a}</div><div className="text-xs muted truncate" title={b}>{b}</div>
-          {i < 3 && <span className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 text-ink-300 z-10">→</span>}
-          <div className="text-xs mt-2 tabular-nums" style={{ color: INDIGO }}>{i === 1 && alerts ? num(alerts.published) + " published" : i === 3 && alerts ? num(alerts.deliveredTotal) + " delivered" : " "}</div></div>))}</div>
-      {alerts && alerts.mode === "loopback" && <div className="mt-3 text-xs rounded-lg p-3" style={{ background: "#fffbeb", color: "#92400e" }}>No topic is configured, so alerts stay inside this app (local loopback) and nothing is sent to Kafka. Set <b>ALERTS_TOPIC</b> and the Kafka settings to publish to Condense.</div>}
-      {alerts && alerts.lastError && <div className="mt-3 text-xs rounded-lg p-3 bg-red-50 text-red-700">Last error: {alerts.lastError}</div>}
-      <div className="grid md:grid-cols-2 gap-5 mt-4">
-        {[["Published", alerts ? alerts.outbox : [], o => o.payload, o => o.state], ["Delivered", alerts ? alerts.delivered : [], o => o.payload, o => o.via]].map(([title, list, getP, getTag]) => (
-          <div key={title}><div className="text-[13px] font-medium mb-1.5">{title}</div>
-            <div className="max-h-52 overflow-auto divide-y divide-ink-100">
-              {list.length === 0 && <div className="text-xs muted py-3">Nothing yet. Critical incidents appear here.</div>}
-              {list.map((o, i) => { const p = getP(o); return (<div key={i} className="py-2 text-[12px] flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 flex-shrink-0"></span>
-                <div className="flex-1 min-w-0"><div className="truncate"><b>{p.deviceId}</b>{p.driver ? " · " + p.driver : ""} · {p.message}</div><div className="muted">{clock(p.ts)} · {getTag(o)}</div></div></div>); })}</div></div>))}
-      </div>
-    </section>
-
-    <section className="panel p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><div className="text-[13px] font-medium">Scale test</div>
-          <div className="text-xs muted mt-0.5 max-w-xl">Runs the full detection, risk and forecast pipeline for simulated fleets, each vehicle reporting every second. Pipeline only: Kafka transport and the browser are not included.</div></div>
-        <div className="text-xs muted text-right">Live ingest: <b className="text-ink-800 tabular-nums">{num(ingest)}</b> events/s{summary ? " · " + num(summary.totalVehicles) + " vehicles" : ""}</div></div>
-      <div className="flex flex-wrap items-center gap-2 mt-4">
-        {ALL.map(n => <span key={n} onClick={() => toggle(n)} className={"chip " + (sizes.includes(n) ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-600")}>{num(n)} vehicles</span>)}
-        <select value={seconds} onChange={e => setSeconds(+e.target.value)} className="chip bg-ink-100 text-ink-700 border-0 outline-none">{[10, 20, 30, 60].map(s => <option key={s} value={s}>{s}s each</option>)}</select>
-        <select value={workers} onChange={e => setWorkers(+e.target.value)} className="chip bg-ink-100 text-ink-700 border-0 outline-none">{[1, 2, 4, 8].filter(w => w <= cpus).map(w => <option key={w} value={w}>{w} worker{w > 1 ? "s" : ""}</option>)}</select>
-        <button disabled={scale && scale.running || !sizes.length} onClick={run} className="chip bg-brand-600 text-white disabled:opacity-40">{scale && scale.running ? "Running…" : "Run scale test"}</button>
-        {err && <span className="text-xs text-red-600">{err}</span>}
-        {scale && scale.running && scale.plan && <span className="text-xs muted">{res.length} of {scale.plan.sizes.length} sizes done</span>}
-      </div>
-      {res.length > 0 && <div className="grid lg:grid-cols-2 gap-6 mt-5">
-        <div><div className="text-[13px]"><b>{num(Math.min(...eps))} to {num(Math.max(...eps))}</b> events per second across {num(res[0].vehicles)} to {num(biggest.vehicles)} vehicles{spread != null ? <span className="muted"> · spread {spread}%</span> : null}</div>
-          <div className="text-xs muted mb-1">Events per second by fleet size. A flat chart means cost per event does not grow with the fleet.</div><ScaleChart results={res} /></div>
-        <div className="overflow-auto"><table className="w-full text-[12px]"><thead><tr className="text-left muted"><th className="py-1.5 font-normal">Vehicles</th><th className="font-normal">Events/s</th><th className="font-normal">µs/event</th><th className="font-normal">p99 µs</th><th className="font-normal">× real time</th><th className="font-normal">KB/vehicle</th></tr></thead>
-          <tbody>{res.map(r => <tr key={r.vehicles} className="border-t border-ink-100 tabular-nums"><td className="py-1.5 font-medium">{num(r.vehicles)}</td><td>{num(r.events_per_s)}</td><td>{r.us_per_event}</td><td>{r.p99_us}</td><td>{r.realtime_factor}×</td><td>{r.kb_per_vehicle}</td></tr>)}</tbody></table>
-          <div className="text-xs mt-3 leading-relaxed" style={{ color: "#44403c" }}>{num(biggest.vehicles)} vehicles reporting once a second need {num(biggest.vehicles)} events/s. The pipeline handled {num(biggest.events_per_s)} ({biggest.realtime_factor}× real time) on {biggest.workers} worker{biggest.workers > 1 ? "s" : ""}. Vehicles are partitioned across workers by key, like Kafka partitions, so adding workers adds throughput.</div></div>
-      </div>}
-      {scale && scale.error && <div className="mt-3 text-xs text-red-600">{scale.error}</div>}
-      {!res.length && !(scale && scale.running) && <div className="text-sm muted mt-5">Run the test to see throughput across fleet sizes. It uses separate processes, so the live dashboard keeps working (it will be a little slower while the test runs).</div>}
-    </section>
-  </div>);
-}
-
 /* ---------------------------------------------------------------- login ---- */
 // Demo access gate only. It runs in the browser, so anyone can read these values: it is not real security.
 const ADMIN = { user: "admin", pass: "admin" };
@@ -889,7 +808,6 @@ function Login({ onSuccess }) {
           <div className="text-[12px] mt-4" style={{ color: "#9aa0ab" }}>Demo: admin / admin</div>
         </form>
       </div>
-      <div className="text-[11px]" style={{ color: "#9aa0ab" }}>Simulated fleet data. Map © OpenStreetMap contributors.</div>
     </div>
     <div className="hidden lg:block relative overflow-hidden" style={{ background: "#0a0a0b" }}>
       <PlanArt />
@@ -970,15 +888,6 @@ function App({ onLogout }) {
   const dId = dsel || worstId;
   const card = usePoll(dId ? "/api/drivers/" + dId : null, 4000, tab === "drivers" && !!dId);
 
-  // pipeline tab
-  const alerts = usePoll("/api/alerts/status", 3000, tab === "pipeline");
-  const [scaleFast, setScaleFast] = useState(false);
-  const scale = usePoll("/api/scale/status", scaleFast ? 1500 : 6000, tab === "pipeline");
-  useEffect(() => { setScaleFast(!!(scale && scale.running)); }, [scale && scale.running]);
-  const prevRecv = useRef(null); const [ingest, setIngest] = useState(0);
-  useEffect(() => { if (!summary) return; const p = prevRecv.current; if (p && summary.now > p.t) setIngest(Math.round((summary.received - p.n) / (summary.now - p.t))); prevRecv.current = { n: summary.received, t: summary.now }; }, [summary && summary.received]);
-  const runScale = async body => { const r = await send("/api/scale/run", "POST", body); return r.json(); };
-  const sendTest = async () => { await send("/api/alerts/test", "POST"); setToast("Test alert sent"); };
 
   // zones
   const saveZone = useCallback(async spec => {
@@ -1010,7 +919,7 @@ function App({ onLogout }) {
   return (<div className="max-w-[1280px] mx-auto px-5 py-6 space-y-5">
     <header className="flex items-center justify-between gap-4">
       <div className="flex items-center gap-2.5"><div className="w-7 h-7 rounded-lg bg-ink-900 text-white text-xs font-semibold flex items-center justify-center">FG</div><span className="font-semibold">Fleet Guardian</span></div>
-      <nav className="flex items-center gap-1 p-1 rounded-full bg-white border border-ink-200">{tabBtn("live", "Live")}{tabBtn("forecast", "Forecast")}{tabBtn("drivers", "Drivers")}{tabBtn("maintenance", "Maintenance")}{tabBtn("pipeline", "Pipeline")}</nav>
+      <nav className="flex items-center gap-1 p-1 rounded-full bg-white border border-ink-200">{tabBtn("live", "Live")}{tabBtn("forecast", "Forecast")}{tabBtn("drivers", "Drivers")}{tabBtn("maintenance", "Maintenance")}</nav>
       <div className="flex items-center gap-2 text-[13px] muted justify-end">
         <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="chip bg-ink-100 text-ink-700 hover:bg-ink-200" title="Open the fleet report (print or save as PDF)">Report</a>
         <button onClick={toggleDark} className="chip bg-ink-100 text-ink-700 hover:bg-ink-200" title="Switch theme">{dark ? "Light" : "Dark"}</button>
@@ -1022,7 +931,6 @@ function App({ onLogout }) {
     {tab === "forecast" ? <ForecastTab vehicles={fvehicles} acc={acc} hist={hist} sel={fcSel} setSelected={setSelected} horizonMin={horizonMin} replayTs={replayTs} replay={replay} summary={summary} big={big} />
     : tab === "drivers" ? <DriversTab lb={lb} card={card} sel={dId} setSel={setDsel} onTrip={setTripFor} />
     : tab === "maintenance" ? <MaintenanceTab data={maint} total={summary && summary.totalVehicles} />
-    : tab === "pipeline" ? <PipelineTab summary={summary} alerts={alerts} scale={scale} onTest={sendTest} onRun={runScale} ingest={ingest} />
     : <>
     {down && <div className="rounded-xl p-3 text-[13px] bg-red-50 text-red-700 border border-red-200">Can't reach the backend at <b>{API_BASE || location.origin}</b>. Check that it is running and that CORS_ORIGINS allows this page.</div>}
     {!down && summary && summary.totalVehicles === 0 && <div className="rounded-xl p-3 text-[13px] note-blue">Connected. Waiting for vehicles to report. Start the simulator and they will appear here.</div>}
@@ -1076,7 +984,6 @@ function App({ onLogout }) {
       </div>
     </section></>}
     {tripFor && <TripModal id={tripFor} onClose={() => setTripFor(null)} />}
-    <footer className="text-center text-xs muted pb-2">Powered by Condense{summary ? " · source: " + summary.source : ""} · Road data © OpenStreetMap contributors</footer>
   </div>);
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<Root />);
