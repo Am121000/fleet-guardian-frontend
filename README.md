@@ -5,9 +5,12 @@ theme with a dark mode.
 
 Sign in with the demo login (username `admin`, password `admin`). It is a front-end gate hard-coded in `index.html`, so anyone can read it: it is for the demo only and is not real security.
 
-Tabs: **Live** (map, city events, geofence drawing, time machine, incidents), **Forecast**, **Drivers** (scorecards,
-leaderboard, trip replay), and **Maintenance**. Header: fleet **Report** (printable)
-and a light/dark switch.
+Pages: **Cabs** (filters, cab cards with state, platform and today's earnings, map, details drawer, geofence drawing, time machine),
+**Business** (profit and KPIs, platform comparison, recommendations, profit by cab, demand by hour, latest trips),
+**Forecast**, **Drivers** (scorecards, leaderboard, trip replay), **Maintenance**, **Alerts** and **City events**.
+Header: fleet **Report** (printable) and a light/dark switch. All trip, fare and rating data comes from the simulator.
+
+Platform names are plain text badges. If you have the right to use their logos, see `logos/README.txt`.
 
 ## Run locally
 ```bash

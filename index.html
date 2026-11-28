@@ -7,12 +7,12 @@
 <script src="config.js"></script>
 <script>try { var t = localStorage.getItem("fg-theme"); if (t === "dark") document.documentElement.classList.add("dark"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { theme: { extend: { colors: {
   ink:   { 50:"#f6f7f9", 100:"#eceef2", 200:"#dfe2e8", 300:"#c4c9d2", 400:"#8b93a1", 500:"#6b7280", 600:"#4b5160", 700:"#2d313b", 800:"#16181d", 900:"#0a0a0b" },
-  brand: { 50:"#eff6ff", 100:"#dbeafe", 200:"#bfdbfe", 500:"#3b82f6", 600:"#2563eb", 700:"#1d4ed8" }
+  brand: { 50:"#eff6ff", 100:"#dbeafe", 200:"#bfdbfe", 500:"#3b82f6", 600:"#1f4bff", 700:"#1536cc" }
 } } } };
 </script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -21,10 +21,10 @@ tailwind.config = { theme: { extend: { colors: {
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 <style>
-  :root { --bg:#f5f7fb; --ink:#0a0a0b; --muted:#6b7280; --line:#e2e6ee; --blue:#2563eb; }
+  :root { --bg:#f5f7fb; --ink:#0a0a0b; --muted:#6b7280; --line:#e2e6ee; --blue:#1f4bff; }
   body { background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   .panel { background:#fff; border:1px solid var(--line); border-radius:16px; }
-  .panel.replay { border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+  .panel.replay { border-color:#1f4bff; box-shadow:0 0 0 3px rgba(31,75,255,.12); }
   .muted { color:var(--muted); }
   .leaflet-container { background:#eef1f6; border-radius:14px; font-family:Inter,system-ui,sans-serif; }
   .leaflet-tile-pane { filter:grayscale(.85) brightness(1.04) contrast(.95); }
@@ -40,26 +40,26 @@ tailwind.config = { theme: { extend: { colors: {
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)} 100%{box-shadow:0 0 0 12px rgba(220,38,38,0)} }
   input[type=range] { -webkit-appearance:none; appearance:none; height:4px; border-radius:4px; background:#e2e6ee; outline:none; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#0a0a0b; border:3px solid #fff; box-shadow:0 0 0 1px #c4c9d2; cursor:pointer; }
-  input[type=range].rp::-webkit-slider-thumb { background:#2563eb; }
+  input[type=range].rp::-webkit-slider-thumb { background:#1f4bff; }
   ::-webkit-scrollbar { width:6px } ::-webkit-scrollbar-thumb { background:#c4c9d2; border-radius:6px }
-  .note-blue { background:#eff6ff; color:#2563eb; }
+  .note-blue { background:#eff6ff; color:#1f4bff; }
   .tip-high { background:#fef2f2; } .tip-medium { background:#fffbeb; } .tip-good { background:#f0fdf4; }
   .ev-wrap { background:none; border:none; }
-  .ev-pin { width:22px; height:22px; border-radius:50%; background:#2563eb; color:#fff; font-size:12px; line-height:18px; text-align:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .ev-pin { width:22px; height:22px; border-radius:50%; background:#1f4bff; color:#fff; font-size:12px; line-height:18px; text-align:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
   .ev-pin.live { animation:evpulse 1.8s ease-out infinite; }
-  @keyframes evpulse { 0%{box-shadow:0 0 0 0 rgba(37,99,235,.55)} 100%{box-shadow:0 0 0 14px rgba(37,99,235,0)} }
+  @keyframes evpulse { 0%{box-shadow:0 0 0 0 rgba(31,75,255,.55)} 100%{box-shadow:0 0 0 14px rgba(31,75,255,0)} }
   /* dark mode: remap the neutrals; status colours stay as they are */
   html.dark { color-scheme:dark; --bg:#0a0c10; --ink:#e7eaf0; --muted:#8e97a8; --line:#222735; }
   html.dark .panel, html.dark .bg-white, html.dark .bg-white\/95 { background:#11141b; }
   html.dark .bg-ink-50 { background:#151922; } html.dark .bg-ink-100 { background:#1a1f2b; } html.dark .bg-ink-200 { background:#252b3a; }
   html.dark .hover\:bg-ink-50:hover, html.dark .hover\:bg-ink-100:hover { background:#171c27; } html.dark .hover\:bg-ink-200:hover { background:#252b3a; }
-  html.dark .bg-ink-800 { background:#c3c9d6; } html.dark .bg-ink-900 { background:#2563eb; color:#fff; }
+  html.dark .bg-ink-800 { background:#c3c9d6; } html.dark .bg-ink-900 { background:#1f4bff; color:#fff; }
   html.dark .border-ink-100, html.dark .border-ink-200 { border-color:#222735; }
   html.dark .divide-ink-100 > :not([hidden]) ~ :not([hidden]), html.dark .divide-ink-200 > :not([hidden]) ~ :not([hidden]) { border-color:#222735; }
   html.dark .text-ink-400 { color:#6f788a; } html.dark .text-ink-500, html.dark .text-ink-600 { color:#9aa3b5; }
   html.dark .text-ink-700, html.dark .text-ink-800, html.dark .text-ink-900 { color:#e7eaf0; } html.dark .hover\:text-ink-900:hover { color:#fff; }
   html.dark input, html.dark select { background:#0e1117; color:var(--ink); border-color:#222735; }
-  html.dark .note-blue { background:rgba(37,99,235,.16); color:#7aa7ff; }
+  html.dark .note-blue { background:rgba(31,75,255,.16); color:#7aa7ff; }
   html.dark .tip-high { background:rgba(220,38,38,.12); } html.dark .tip-medium { background:rgba(217,119,6,.12); } html.dark .tip-good { background:rgba(22,163,74,.12); }
   html.dark .leaflet-container { background:#0e1117; }
   html.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) grayscale(.55) brightness(.82) contrast(.92); }
@@ -71,9 +71,9 @@ tailwind.config = { theme: { extend: { colors: {
   .lg-page .lg-input { width:100%; background:transparent; color:#0a0a0b; border:0; border-bottom:1px solid #d4d7de; border-radius:0; padding:10px 0 11px; font-size:16px; outline:none; transition:border-color .2s; }
   .lg-page .lg-input::placeholder { color:#a3a8b3; }
   .lg-page .lg-input:focus { border-bottom-color:#0a0a0b; }
-  .lg-page .lg-label { display:block; font-size:12px; font-weight:500; color:#6b7280; margin-bottom:2px; }
+  .lg-page .lg-label { display:block; font-size:10.5px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; margin-bottom:2px; }
   .lg-page .lg-btn { height:48px; width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 18px; border:0; border-radius:6px; background:#0a0a0b; color:#fff; font-size:14px; font-weight:500; cursor:pointer; transition:background .2s; }
-  .lg-page .lg-btn:hover:not(:disabled) { background:#2563eb; }
+  .lg-page .lg-btn:hover:not(:disabled) { background:#1f4bff; }
   .lg-page .lg-btn:disabled { background:#e6e8ec; color:#9aa0ab; cursor:not-allowed; }
   .lg-page .lg-btn .arr { transition:transform .2s; } .lg-page .lg-btn:hover:not(:disabled) .arr { transform:translateX(4px); }
   .lg-page .lg-link { background:none; border:0; padding:0; font-size:12px; color:#6b7280; cursor:pointer; } .lg-page .lg-link:hover { color:#0a0a0b; }
@@ -81,33 +81,85 @@ tailwind.config = { theme: { extend: { colors: {
   @keyframes drawroute { to { stroke-dashoffset:0; } }
   .lg-route { stroke-dasharray:1; stroke-dashoffset:1; animation:drawroute 3.2s cubic-bezier(.5,0,.2,1) .4s forwards; }
   @keyframes fadein { from { opacity:0; } to { opacity:1; } } .lg-fade { animation:fadein 1.1s ease both; }
-  /* ---- design system ---- */
-  :root { --surface:#fff; --surface2:#f6f8fc; --accent:#2563eb; --accent-soft:#eaf1ff; --shadow:0 1px 2px rgba(10,10,11,.04), 0 12px 30px -16px rgba(10,10,11,.14); }
-  html.dark { --surface:#11141b; --surface2:#161a24; --accent:#5b93ff; --accent-soft:rgba(91,147,255,.14); --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 34px -18px rgba(0,0,0,.7); }
-  html { scroll-behavior:smooth; }
-  body { background: radial-gradient(900px 420px at 90% -10%, rgba(37,99,235,.08), transparent 62%), radial-gradient(700px 380px at 2% -8%, rgba(10,10,11,.035), transparent 60%), var(--bg); background-attachment:fixed; font-feature-settings:"cv11","ss01"; }
-  html.dark body { background: radial-gradient(900px 420px at 90% -10%, rgba(91,147,255,.13), transparent 62%), var(--bg); background-attachment:fixed; }
-  .panel { background:var(--surface); box-shadow:var(--shadow); border-radius:18px; }
-  .topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom:1px solid color-mix(in srgb, var(--line) 80%, transparent); }
-  .tab-ind { background:#0a0a0b; transition:left .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1); box-shadow:0 4px 14px -4px rgba(10,10,11,.45); }
-  html.dark .tab-ind { background:#2563eb; box-shadow:0 4px 16px -4px rgba(37,99,235,.7); }
-  .icon-btn { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; transition:color .2s, border-color .2s, transform .2s, box-shadow .2s; }
-  .icon-btn:hover { color:var(--ink); border-color:var(--accent); transform:translateY(-1px); box-shadow:0 6px 16px -8px var(--accent); }
-  .lift { transition:transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s, border-color .22s; }
-  .lift:hover { transform:translateY(-3px); box-shadow:0 18px 36px -18px rgba(37,99,235,.38); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
-  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-  .tab-in { animation:rise .5s cubic-bezier(.2,.7,.2,1) both; }
-  .reveal { animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  /* ===== theme: clean product UI. White shell, light-grey canvas, black accents, one cobalt blue ===== */
+  :root { --bg:#f3f4f6; --shell:#fff; --ink:#0b0c0f; --muted:#6b7280; --line:#e8e9ee; --accent:#1f4bff; --accent-soft:rgba(31,75,255,.09);
+    --surface:#fff; --surface2:#f6f7f9; --shadow:0 1px 2px rgba(10,10,11,.04); --shadow-lg:0 18px 40px -16px rgba(10,10,11,.28); }
+  html.dark { --bg:#0a0b0e; --shell:#101217; --ink:#eceef3; --muted:#8d94a4; --line:#23272f; --accent:#6b87ff; --accent-soft:rgba(107,135,255,.14);
+    --surface:#151820; --surface2:#1a1e27; --shadow:none; --shadow-lg:0 20px 44px -16px rgba(0,0,0,.85); }
+  html, body, #root { height:100%; }
+  body { background:var(--shell); color:var(--ink); font-family:Inter,system-ui,sans-serif; font-feature-settings:"cv11","ss01"; }
+  .panel, html.dark .panel, html.dark .bg-white, html.dark .bg-white\/95 { background:var(--surface); }
+  .panel { border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); }
+  .panel.replay { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .eyebrow { font-size:10.5px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .section-title { font-size:15px; font-weight:600; letter-spacing:-.01em; }
+  .border-ink-100, .border-ink-200 { border-color:var(--line) !important; }
+  .divide-ink-100 > :not([hidden]) ~ :not([hidden]), .divide-ink-200 > :not([hidden]) ~ :not([hidden]) { border-color:var(--line) !important; }
+  /* shell */
+  .nav-item { display:flex; align-items:center; gap:12px; width:100%; padding:10px 20px; font-size:14px; color:var(--ink); background:none; border:0; text-align:left; cursor:pointer; position:relative; transition:background .15s; }
+  .nav-item:hover { background:var(--surface2); } .nav-item.on { font-weight:600; }
+  .nav-item.on::before { content:""; position:absolute; left:0; top:7px; bottom:7px; width:3px; border-radius:0 3px 3px 0; background:var(--ink); }
+  html.dark .nav-item.on::before { background:var(--accent); }
+  .nav-badge { margin-left:auto; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:var(--ink); color:var(--shell); font-size:11px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+  .pill-dark { display:inline-flex; align-items:center; gap:7px; background:var(--ink); color:var(--shell); border-radius:8px; padding:7px 12px; font-size:12px; font-weight:500; text-decoration:none; transition:opacity .15s; }
+  .pill-dark:hover { opacity:.86; }
+  .btn-dark { display:flex; align-items:center; justify-content:space-between; width:100%; background:var(--ink); color:var(--shell); border:0; border-radius:8px; padding:10px 13px; font-size:13px; font-weight:500; cursor:pointer; transition:opacity .15s; }
+  .btn-dark:hover { opacity:.88; }
+  .icon-btn { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; transition:color .2s, border-color .2s; }
+  .icon-btn:hover { color:var(--ink); border-color:var(--ink); }
+  /* filters */
+  .fchip { padding:5px 12px; border:1px solid transparent; border-radius:8px; font-size:13px; color:var(--ink); background:transparent; cursor:pointer; transition:border-color .15s, background .15s; }
+  .fchip:hover { background:var(--surface2); } .fchip.on { border-color:var(--ink); }
+  html.dark .fchip.on { border-color:var(--accent); }
+  .switch { position:relative; width:40px; height:24px; border-radius:999px; background:#d9dce3; border:0; cursor:pointer; flex-shrink:0; transition:background .2s; }
+  html.dark .switch { background:#2c313c; }
+  .switch::after { content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .22s cubic-bezier(.3,.8,.3,1); }
+  .switch.on { background:var(--ink); } html.dark .switch.on { background:var(--accent); } .switch.on::after { transform:translateX(16px); }
+  .cbx { display:flex; align-items:center; gap:9px; font-size:13px; cursor:pointer; user-select:none; }
+  .cbx input { -webkit-appearance:none; appearance:none; width:16px; height:16px; border-radius:4px; border:1.5px solid #c4c8d1; background:var(--surface); display:grid; place-items:center; cursor:pointer; transition:background .15s, border-color .15s; flex-shrink:0; margin:0; padding:0; }
+  .cbx input:checked { background:var(--ink); border-color:var(--ink); }
+  html.dark .cbx input:checked { background:var(--accent); border-color:var(--accent); }
+  .cbx input:checked::after { content:""; width:8px; height:4px; border-left:2px solid var(--shell); border-bottom:2px solid var(--shell); transform:rotate(-45deg) translate(1px,-1px); }
+  .fsec { border-bottom:1px solid var(--line); padding:15px 0; } .fsec:last-child { border-bottom:0; }
+  .fhead { display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none; }
+  .fhead svg { transition:transform .2s; } .fhead.shut svg { transform:rotate(-90deg); }
+  .rbars { display:flex; align-items:flex-end; gap:2px; height:46px; }
+  .rbars span { flex:1; border-radius:1px; transition:background .2s, height .5s cubic-bezier(.3,.8,.3,1); }
+  .range { position:relative; height:16px; margin-top:-2px; }
+  .range input[type=range] { position:absolute; left:0; right:0; top:0; width:100%; margin:0; height:16px; background:transparent !important; pointer-events:none; -webkit-appearance:none; appearance:none; }
+  .range input[type=range]::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); box-shadow:none; cursor:grab; }
+  .range input[type=range]::-moz-range-thumb { pointer-events:auto; width:9px; height:9px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); cursor:grab; }
+  .rbox { flex:1; display:flex; justify-content:space-between; align-items:center; gap:6px; background:var(--surface2); border-radius:8px; padding:7px 10px; font-size:12px; color:var(--muted); }
+  .rbox b { color:var(--ink); font-weight:600; }
+  /* cards, map popup, drawer */
+  .vcard { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px 14px; cursor:pointer; transition:transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s, border-color .2s; }
+  .vcard:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+  .vcard.sel { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); } html.dark .vcard.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .vcard .art { transition:transform .6s cubic-bezier(.2,.7,.2,1); } .vcard:hover .art { transform:translateX(7px) scale(1.035); }
+  .mappop { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-lg); padding:12px; animation:rise .4s cubic-bezier(.2,.8,.2,1) both; }
+  .drawer { position:fixed; top:60px; right:0; bottom:0; width:430px; max-width:100%; z-index:1400; background:var(--surface); border-left:1px solid var(--line); box-shadow:var(--shadow-lg); overflow:auto; animation:slidein .38s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes slidein { from { transform:translateX(44px); opacity:0; } to { transform:none; opacity:1; } }
+  .searchbox { display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:9px 13px; box-shadow:var(--shadow); color:var(--muted); }
+  .searchbox input { border:0 !important; outline:0; background:transparent !important; font-size:13px; width:100%; color:var(--ink); }
+  /* motion */
+  @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+  .reveal { animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards; }
+  .tab-in { animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards; }
+  .mask { display:block; overflow:hidden; padding-bottom:.1em; } .mask-in { display:block; animation:maskup .9s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes maskup { from { transform:translateY(108%); } to { transform:none; } }
   @keyframes shimmer { to { background-position:-200% 0; } }
   .skeleton { background:linear-gradient(90deg, var(--line) 25%, var(--surface2) 50%, var(--line) 75%); background-size:200% 100%; animation:shimmer 1.5s linear infinite; border-radius:10px; }
   @keyframes livepulse { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow:0 0 0 8px rgba(34,197,94,0); } }
   .livedot { animation:livepulse 2s ease-out infinite; }
-  .tile-icon { width:28px; height:28px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent); }
-  .section-title { font-size:13px; font-weight:600; letter-spacing:-.005em; }
-  .eyebrow { font-size:11px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .ring-anim { transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1); }
-  .bar-anim { transition:width .9s cubic-bezier(.3,.8,.3,1); }
-  .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12px; cursor:pointer; user-select:none; }
+  .tile-icon { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent); }
+  .ring-anim { transition:stroke-dashoffset 1.1s cubic-bezier(.3,.8,.3,1); } .bar-anim { transition:width 1s cubic-bezier(.3,.8,.3,1); }
+  .lift { transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; } .lift:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+  /* map */
+  .leaflet-container { background:#eceef2; border-radius:0; }
+  .leaflet-tile-pane { filter:grayscale(1) brightness(1.06) contrast(.9); }
+  html.dark .leaflet-container { background:#0e1117; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:8px; font-size:12px; cursor:pointer; user-select:none; }
 </style>
 </head>
 <body>
@@ -125,11 +177,11 @@ const levelOf = s => s < 30 ? "low" : s < 60 ? "medium" : s < 80 ? "high" : "cri
 const GRADE = { A: { color: "#16a34a", soft: "#dcfce7" }, B: { color: "#65a30d", soft: "#ecfccb" }, C: { color: "#d97706", soft: "#fef3c7" }, D: { color: "#dc2626", soft: "#fee2e2" } };
 const SIGNALS = { overspeed: "Speeding", geofence: "Zone violations", engine_temp: "Engine heat", harsh_braking: "Hard braking", repeat_incidents: "Repeat incidents" };
 const FILTERS = [["all", "All"], ["geofence", "Zones"], ["overspeed", "Speeding"], ["engine_temp", "Engine"], ["harsh_braking", "Braking"]];
-const BLUE = "#2563eb"; const INDIGO = BLUE;
+const BLUE = "#1f4bff"; const INDIGO = BLUE;
 const TONE = { ok: "#16a34a", warn: "#d97706", crit: "#dc2626" };
 const BIG_FLEET = 150;
 const MSTAT = { urgent: { label: "Urgent", color: "#dc2626", soft: "#fee2e2" }, service_soon: { label: "Service soon", color: "#d97706", soft: "#fef3c7" },
-  watch: { label: "Watch", color: "#2563eb", soft: "#dbeafe" }, ok: { label: "Healthy", color: "#16a34a", soft: "#dcfce7" } };
+  watch: { label: "Watch", color: "#1f4bff", soft: "#dbeafe" }, ok: { label: "Healthy", color: "#16a34a", soft: "#dcfce7" } };
 const SEV = { critical: "#dc2626", warning: "#d97706" };
 
 const ago = (ts, now) => { const s = Math.max(0, Math.round(now / 1000 - ts)); return s < 5 ? "just now" : s < 60 ? s + "s ago" : s < 3600 ? Math.floor(s / 60) + " min ago" : Math.floor(s / 3600) + " h ago"; };
@@ -264,7 +316,8 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
   const ref = useRef(null), map = useRef(null), markers = useRef({}), last = useRef({}), angle = useRef({});
   const evLayer = useRef(null), trailLine = useRef(null), fitted = useRef(false), stn = useRef(false), zoneLayer = useRef(null), dotsMode = useRef(null), canvas = useRef(null);
   useEffect(() => {
-    map.current = L.map(ref.current, { zoomControl: true }).setView([12.9716, 77.5946], 12);
+    map.current = L.map(ref.current, { zoomControl: false }).setView([12.9716, 77.5946], 12);
+    L.control.zoom({ position: "bottomright" }).addTo(map.current);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map.current);
     zoneLayer.current = L.layerGroup().addTo(map.current);
     evLayer.current = L.layerGroup().addTo(map.current);
@@ -278,8 +331,8 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
     const g = zoneLayer.current; g.clearLayers();
     zones.forEach(z => {
       const restricted = z.kind === "restricted";
-      const st = restricted ? { color: z.custom ? "#2563eb" : "#dc2626", fillColor: restricted && z.custom ? "#2563eb" : "#dc2626", fillOpacity: .12, weight: z.custom ? 2 : 1.2 }
-                            : { color: z.custom ? "#2563eb" : "#8b93a1", fillOpacity: z.custom ? .05 : 0, fillColor: "#2563eb", weight: z.custom ? 2 : 1.2, dashArray: "5 6", interactive: !!z.custom };
+      const st = restricted ? { color: z.custom ? "#1f4bff" : "#dc2626", fillColor: restricted && z.custom ? "#1f4bff" : "#dc2626", fillOpacity: .12, weight: z.custom ? 2 : 1.2 }
+                            : { color: z.custom ? "#1f4bff" : "#8b93a1", fillOpacity: z.custom ? .05 : 0, fillColor: "#1f4bff", weight: z.custom ? 2 : 1.2, dashArray: "5 6", interactive: !!z.custom };
       const shape = z.shape === "circle" ? L.circle(z.center, { radius: z.radius_m, ...st }) : L.polygon(z.points, st);
       if (restricted || z.custom) shape.bindTooltip(z.name + (z.custom ? " (your zone, " + z.kind + ")" : " (restricted)"));
       shape.addTo(g); shape.bringToBack();
@@ -291,7 +344,7 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
     const g = evLayer.current; if (!g) return; g.clearLayers();
     (events || []).filter(e => e.status !== "ended").forEach(e => {
       const live = e.status === "active";
-      L.circle([e.lat, e.lon], { radius: e.radius_m * 2, color: "#2563eb", weight: 1.5, dashArray: live ? null : "4 5", fillColor: "#2563eb", fillOpacity: live ? .09 : .03, interactive: false }).addTo(g);
+      L.circle([e.lat, e.lon], { radius: e.radius_m * 2, color: "#1f4bff", weight: 1.5, dashArray: live ? null : "4 5", fillColor: "#1f4bff", fillOpacity: live ? .09 : .03, interactive: false }).addTo(g);
       L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "ev-wrap", html: `<div class="ev-pin ${live ? "live" : ""}">★</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: -200 })
         .bindTooltip(`<b>${e.name}</b><br>${live ? "Live now" : "Starts in " + Math.max(1, Math.round(e.minutesToStart)) + " min"}${e.synthetic ? " · synthetic" : ""}`).addTo(g);
     });
@@ -342,6 +395,8 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
         el.querySelectorAll(".body, ellipse").forEach(n => n.setAttribute("fill", lv.color));
       }
     });
+    const keep = new Set(list.map(v => v.deviceId));
+    Object.keys(markers.current).forEach(id => { if (!keep.has(id)) { markers.current[id].remove(); delete markers.current[id]; delete last.current[id]; } });
     if (!fitted.current && list.length > 3) {
       fitted.current = true;
       map.current.invalidateSize();
@@ -386,11 +441,13 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
 }
 
 function ZoneTool({ zones, mode, setMode, kind, setKind, name, setName, onDelete, drawApi }) {
+  const [open, setOpen] = useState(false);
   const mine = zones.filter(z => z.custom);
+  if (!open && !mode) return <button onClick={() => setOpen(true)} className="searchbox absolute right-3 top-3 z-[1000] cursor-pointer !py-2 hover:!border-[color:var(--ink)]" title="Draw a geofence on the map"><Icon name="pin" size={15} /><span className="text-[12px] font-medium" style={{ color: "var(--ink)" }}>Draw geofence</span></button>;
   const hint = mode === "circle" ? "Click the centre, move out, then click again to set the radius." : mode === "polygon" ? "Click each corner. Double-click, Enter or Finish to close the shape." : null;
   const btn = (id, label) => <button onClick={() => setMode(mode === id ? null : id)} className={"chip " + (mode === id ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200")}>{label}</button>;
-  return (<div className="absolute right-3 top-3 z-[1000] w-56 rounded-xl bg-white/95 border border-ink-200 shadow-sm p-3 text-[12px]">
-    <div className="font-medium text-[13px] mb-2">Draw a geofence</div>
+  return (<div className="absolute right-3 top-3 z-[1000] w-60 rounded-2xl p-3.5 text-[12px]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow-lg)" }}>
+    <div className="flex items-center justify-between mb-2.5"><div className="font-semibold text-[13px]">Draw a geofence</div><button onClick={() => { setOpen(false); setMode(null); }} className="muted hover:text-ink-900"><Icon name="x" size={15} /></button></div>
     <div className="flex gap-1.5 mb-2">{btn("circle", "Circle")}{btn("polygon", "Polygon")}</div>
     <div className="flex gap-1.5 mb-2">
       <span onClick={() => setKind("restricted")} className={"chip " + (kind === "restricted" ? "bg-red-100 text-red-700" : "bg-ink-100 text-ink-600")}>Restricted</span>
@@ -430,6 +487,17 @@ const ICONS = {
   arrow: ["M5 12h14", "M13 6l6 6-6 6"],
   building: ["M4 21V8l8-4 8 4v13", "M9 21v-6h6v6", "M9 11h.01M15 11h.01"],
   pin: ["M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"],
+  heart: ["M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"],
+  search: ["M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z", "M20 20l-4-4"],
+  chevron: ["M6 9l6 6 6-6"],
+  x: ["M6 6l12 12M18 6L6 18"],
+  nav: ["M4 11l16-7-7 16-2-7-7-2Z"],
+  bell: ["M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15L6 17Z", "M10 21a2 2 0 0 0 4 0"],
+  mapview: ["M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z", "M9 4v14M15 6v14"],
+  list: ["M4 6h16M4 12h16M4 18h16"],
+  rupee: ["M7 5h10", "M7 9.5h10", "M9 5c5.5 0 7 3.2 4.6 6.2C12 13.2 9.5 13.4 9 13.4L16.5 20"],
+  route: ["M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"],
+  users: ["M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z", "M2.5 20c0-3.3 2.9-5.5 6.5-5.5S15.5 16.7 15.5 20", "M16 4.5a3.5 3.5 0 0 1 0 6.5", "M18 14.8c2 .6 3.5 2.3 3.5 5.2"],
 };
 function Icon({ name, size = 18, stroke = 1.7, className = "" }) {
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -473,34 +541,67 @@ function IconBtn({ icon, title, onClick, href }) {
     : <button className="icon-btn" onClick={onClick} title={title} aria-label={title}>{inner}</button>;
 }
 
-const TABS = [["live", "Live", "map"], ["forecast", "Forecast", "trend"], ["drivers", "Drivers", "user"], ["maintenance", "Maintenance", "wrench"]];
-function TabNav({ tab, setTab }) {
-  const refs = useRef({}), [ind, setInd] = useState({ left: 4, width: 0 });
-  useEffect(() => {
-    const place = () => { const el = refs.current[tab]; if (el) setInd({ left: el.offsetLeft, width: el.offsetWidth }); };
-    place(); window.addEventListener("resize", place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    return () => window.removeEventListener("resize", place);
-  }, [tab]);
-  return (<nav className="relative flex items-center p-1 rounded-full" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
-    <span className="tab-ind absolute top-1 bottom-1 rounded-full" style={{ left: ind.left, width: ind.width }}></span>
-    {TABS.map(([id, label, ic]) => (
-      <button key={id} ref={el => { refs.current[id] = el; }} onClick={() => setTab(id)}
-        className={"relative z-10 flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors " + (tab === id ? "text-white" : "text-ink-600 hover:text-ink-900")}>
-        <Icon name={ic} size={15} /><span className="hidden sm:inline">{label}</span></button>))}
+function useClock() {
+  const f = () => {
+    const d = new Date(), off = -d.getTimezoneOffset(), sg = off >= 0 ? "+" : "-", ab = Math.abs(off);
+    return d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }) + " (UTC" + sg + Math.floor(ab / 60) + (ab % 60 ? ":" + String(ab % 60).padStart(2, "0") : "") + ")";
+  };
+  const [t, setT] = useState(f);
+  useEffect(() => { const i = setInterval(() => setT(f()), 15000); return () => clearInterval(i); }, []);
+  return t;
+}
+
+function Logo({ size = 34 }) {
+  return (<svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--ink)" />
+    <path d="M9 24L17.5 8h7L16 24z" fill="var(--shell)" /><path d="M17 24l4.2-7.6H25L20.8 24z" fill="var(--accent)" /></svg>);
+}
+
+function Stat({ label, value, hint, color, icon, spark, sparkColor, prefix = "", suffix = "" }) {
+  const n = typeof value === "number" ? value : (typeof value === "string" && /^[\d,]+$/.test(value) ? parseInt(value.replace(/,/g, ""), 10) : null);
+  const cv = useCountUp(n == null ? 0 : n);
+  return (<div className="px-5 py-4 relative overflow-hidden">
+    <div className="flex items-center justify-between"><span className="eyebrow">{label}</span>{icon && <span style={{ color: "var(--muted)" }}><Icon name={icon} size={15} /></span>}</div>
+    <div className="text-[34px] leading-none font-semibold mt-3 tabular-nums" style={{ color: color || "var(--ink)", letterSpacing: "-0.02em" }}>{n == null ? value : prefix + Math.round(cv).toLocaleString("en-IN") + suffix}</div>
+    <div className="text-xs muted mt-2.5 pr-20">{hint}</div>
+    {spark && <div className="absolute right-4 bottom-4"><Spark data={spark} color={sparkColor || "var(--accent)"} /></div>}</div>);
+}
+
+function TopBar({ live, mode, inReplay, dark, toggleDark }) {
+  const clock = useClock();
+  return (<header className="h-[60px] flex-shrink-0 flex items-center justify-between gap-4 px-5" style={{ background: "var(--shell)", borderBottom: "1px solid var(--line)" }}>
+    <div className="flex items-center gap-6 min-w-0">
+      <div className="flex items-center gap-2.5"><Logo /><div className="leading-[1.05] font-semibold text-[13px] tracking-wide uppercase">Fleet<br />Guardian</div></div>
+      <div className="hidden md:flex items-center gap-5 text-[13px]">
+        <span className="flex items-center gap-2"><Icon name="clock" size={15} />{clock}</span>
+        <span className="flex items-center gap-2"><Icon name="nav" size={15} />Bengaluru, IN</span></div></div>
+    <div className="flex items-center gap-2.5">
+      <span className="hidden sm:inline-flex items-center gap-2 px-3 h-[34px] rounded-[10px] text-[12px] font-medium" style={{ border: "1px solid var(--line)", background: "var(--surface)" }}>
+        <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? (mode === "poll" ? "Live · polling" : "Live") : "Offline"}</span>
+      <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="pill-dark"><Icon name="doc" size={14} />Fleet report</a>
+      <IconBtn icon={dark ? "sun" : "moon"} title={dark ? "Light mode" : "Dark mode"} onClick={toggleDark} />
+      <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[12px] font-semibold" style={{ background: "var(--accent-soft)", color: "var(--accent)", border: "1px solid var(--line)" }} title="admin">AD</div>
+    </div></header>);
+}
+
+function SideNav({ tab, setTab, alerts, onLogout }) {
+  const item = (id, label, icon, badge) => (<button key={id} onClick={() => setTab(id)} className={"nav-item " + (tab === id ? "on" : "")} title={label}>
+    <Icon name={icon} size={19} /><span className="hidden lg:inline">{label}</span>{badge > 0 && <span className="nav-badge hidden lg:inline-flex">{badge}</span>}</button>);
+  const rule = <div className="my-3 mx-5" style={{ borderTop: "1px solid var(--line)" }}></div>;
+  return (<nav className="w-[68px] lg:w-[218px] flex-shrink-0 py-3 flex flex-col" style={{ background: "var(--shell)", borderRight: "1px solid var(--line)" }}>
+    {item("live", "Cabs", "car")}{item("business", "Business", "rupee")}{item("forecast", "Forecast", "trend")}{item("drivers", "Drivers", "user")}{item("maintenance", "Maintenance", "wrench")}
+    {rule}{item("alerts", "Alerts", "bell", alerts)}{item("events", "City events", "star")}
+    <div className="flex-1"></div>
+    <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="nav-item no-underline" title="Fleet report"><Icon name="doc" size={19} /><span className="hidden lg:inline">Report</span></a>
+    <button className="nav-item" onClick={onLogout} title="Sign out"><Icon name="logout" size={19} /><span className="hidden lg:inline">Sign out</span></button>
   </nav>);
 }
 
-function Stat({ label, value, hint, color, icon, spark, sparkColor }) {
-  const n = typeof value === "number" ? value : (typeof value === "string" && /^[\d,]+$/.test(value) ? parseInt(value.replace(/,/g, ""), 10) : null);
-  const cv = useCountUp(n == null ? 0 : n);
-  const shown = n == null ? value : Math.round(cv).toLocaleString();
-  return (<div className="px-5 py-4 relative overflow-hidden">
-    <div className="flex items-center gap-2">{icon && <span className="tile-icon"><Icon name={icon} size={15} /></span>}<span className="text-[13px] muted">{label}</span></div>
-    <div className="text-[34px] leading-none font-semibold mt-3 tabular-nums" style={{ color: color || "var(--ink)", letterSpacing: "-0.02em" }}>{shown}</div>
-    <div className="text-xs muted mt-2.5 pr-20">{hint}</div>
-    {spark && <div className="absolute right-4 bottom-4 opacity-95"><Spark data={spark} color={sparkColor || "var(--accent)"} /></div>}</div>);
+function Page({ title, sub, right, children }) {
+  return (<div className="flex-1 min-w-0 overflow-auto" style={{ background: "var(--bg)" }}><div className="max-w-[1240px] mx-auto px-6 py-6 space-y-5">
+    <div className="flex items-end justify-between gap-4 flex-wrap"><div><h1 className="text-[22px] font-semibold tracking-tight">{title}</h1>{sub && <div className="text-[13px] muted mt-1">{sub}</div>}</div>{right}</div>
+    {children}</div></div>);
 }
+
 function Pill({ level, score }) {
   const l = LEVELS[level] || LEVELS.low;
   return <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap" style={{ background: l.soft, color: l.color }}>
@@ -543,7 +644,7 @@ function Detail({ v, detail, limits, onBack, now, onTrip }) {
     <div className="space-y-4">
       <Meter label="Speed" value={v.speed} unit="km/h" max={140} marks={[limit]} color={speedColor} note={replay ? null : roadNote} />
       <Meter label="Engine temperature" value={v.engineTemperature} unit="°C" max={130} marks={[lim.tempWarn, lim.tempCritical]} color={tempColor} />
-      <Meter label="Fuel" value={v.fuelLevel} unit="%" max={100} marks={[]} color="#2563eb" />
+      <Meter label="Fuel" value={v.fuelLevel} unit="%" max={100} marks={[]} color="#1f4bff" />
     </div>
     {v.eventsNear && v.eventsNear.length > 0 && <div className="rounded-xl p-3 text-[13px] note-blue">Near a live event: <b>{v.eventsNear.join(", ")}</b>. Expect slower traffic here.</div>}
     {!replay && v.maintenance && v.maintenance.status !== "ok" && <MaintBlock m={v.maintenance} />}
@@ -591,7 +692,7 @@ function RiskChart({ hist, cursor }) {
   return (<div>
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
       {[30, 60, 80].map(g => <line key={g} x1={P} x2={W - P} y1={y(g)} y2={y(g)} style={{ stroke: "var(--line)" }} />)}
-      <defs><linearGradient id="riskfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2563eb" stopOpacity=".22" /><stop offset="100%" stopColor="#2563eb" stopOpacity="0" /></linearGradient></defs>
+      <defs><linearGradient id="riskfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1f4bff" stopOpacity=".22" /><stop offset="100%" stopColor="#1f4bff" stopOpacity="0" /></linearGradient></defs>
       {(() => { const pts = s.filter(r => r.risk != null); if (pts.length < 2) return null; return <polygon points={`${x(pts[0].ts).toFixed(1)},${H - P} ${line("risk")} ${x(pts[pts.length - 1].ts).toFixed(1)},${H - P}`} fill="url(#riskfill)" />; })()}
       <polyline points={line("predicted_for_now")} fill="none" stroke={INDIGO} strokeWidth="1.8" strokeDasharray="4 3" />
       <polyline points={line("risk")} fill="none" style={{ stroke: "var(--ink)" }} strokeWidth="1.8" />
@@ -697,26 +798,25 @@ function ForecastTab({ vehicles, acc, hist, sel, setSelected, horizonMin, replay
 
 /* ---------------------------------------------------------------- events ---- */
 const CAT_ICON = { tech_park: "building", stadium: "star", concert: "bolt", expo: "pin", other: "pin" };
-function EventsPanel({ events, onFocus }) {
+function EventsPanel({ events, onFocus, bare }) {
   const list = events.filter(e => e.status !== "ended"), nowS = Date.now() / 1000;
-  return (<section className="panel p-5">
-    <div className="flex items-start justify-between mb-4 gap-3 flex-wrap"><div><div className="section-title">City events near the fleet</div><div className="text-xs muted mt-0.5">Synthetic schedule: matches, concerts and tech-park shift changes</div></div>
-      <span className="eyebrow">{list.filter(e => e.status === "active").length} live · {list.filter(e => e.status === "upcoming").length} upcoming</span></div>
-    <div className="flex gap-3.5 overflow-x-auto pb-2 -mx-1 px-1">{list.map((e, idx) => {
-      const live = e.status === "active", pct = live ? Math.min(100, Math.max(0, (nowS - e.start) / (e.end - e.start) * 100)) : 0, cg = e.congestion;
-      const cc = cg == null ? "var(--muted)" : cg >= .35 ? "#dc2626" : cg >= .15 ? "#d97706" : "#16a34a";
-      return (<div key={e.id} onClick={() => onFocus({ lat: e.lat, lon: e.lon, n: Date.now() })} className="reveal lift min-w-[280px] max-w-[310px] flex-1 rounded-2xl p-4 cursor-pointer relative overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--line)", animationDelay: idx * 60 + "ms" }}>
-        {live && <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div>}
-        <div className="flex items-start gap-3"><span className="tile-icon" style={{ width: 36, height: 36, borderRadius: 12 }}><Icon name={CAT_ICON[e.category] || "pin"} size={18} /></span>
-          <div className="min-w-0 flex-1"><div className="font-medium text-[13.5px] leading-snug">{e.name}</div><div className="text-xs muted mt-0.5 truncate">{e.venue}</div></div>
-          <span className="text-[10.5px] font-semibold tracking-wide px-2 py-1 rounded-full whitespace-nowrap flex items-center gap-1.5" style={live ? { background: "#2563eb", color: "#fff" } : { background: "var(--surface2)", color: "var(--muted)", border: "1px solid var(--line)" }}>{live && <span className="w-1.5 h-1.5 rounded-full bg-white livedot"></span>}{live ? "LIVE" : "in " + Math.max(1, Math.round(e.minutesToStart)) + " min"}</span></div>
-        <div className="grid grid-cols-3 gap-2 mt-4">
-          <div><div className="eyebrow">Expected</div><div className="text-sm font-semibold tabular-nums mt-0.5">{num(e.attendance)}</div></div>
-          <div><div className="eyebrow">Near</div><div className="text-sm font-semibold tabular-nums mt-0.5">{e.vehiclesNear}</div></div>
-          <div><div className="eyebrow">Slowdown</div><div className="text-sm font-semibold tabular-nums mt-0.5" style={{ color: cc }}>{cg == null ? "–" : Math.round(cg * 100) + "%"}</div></div></div>
-        {live && <div className="mt-3"><div className="h-1 rounded-full" style={{ background: "var(--line)" }}><div className="h-1 rounded-full bar-anim" style={{ width: pct + "%", background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div></div><div className="text-[11px] muted mt-1">{Math.round(e.minutesLeft)} min left</div></div>}
-        <div className="text-xs mt-3 leading-snug muted">{e.advice}</div></div>); })}</div>
-  </section>);
+  const cards = list.map((e, idx) => {
+    const live = e.status === "active", pct = live ? Math.min(100, Math.max(0, (nowS - e.start) / (e.end - e.start) * 100)) : 0, cg = e.congestion;
+    const cc = cg == null ? "var(--muted)" : cg >= .35 ? "#dc2626" : cg >= .15 ? "#d97706" : "#16a34a";
+    return (<div key={e.id} onClick={() => onFocus({ lat: e.lat, lon: e.lon, n: Date.now() })} className={"reveal vcard overflow-hidden " + (bare ? "" : "min-w-[280px] max-w-[310px] flex-1")} style={{ animationDelay: idx * 50 + "ms" }}>
+      {live && <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,var(--accent),#7f9bff)" }}></div>}
+      <div className="flex items-start gap-3"><span className="tile-icon" style={{ width: 38, height: 38, borderRadius: 12 }}><Icon name={CAT_ICON[e.category] || "pin"} size={18} /></span>
+        <div className="min-w-0 flex-1"><div className="font-semibold text-[14px] leading-snug">{e.name}</div><div className="text-xs muted mt-0.5 truncate">{e.venue}</div></div>
+        <span className="text-[10.5px] font-semibold px-2 py-1 rounded-full whitespace-nowrap flex items-center gap-1.5" style={live ? { background: "var(--ink)", color: "var(--shell)" } : { background: "var(--surface2)", color: "var(--muted)" }}>{live && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 livedot"></span>}{live ? "LIVE" : "in " + Math.max(1, Math.round(e.minutesToStart)) + " min"}</span></div>
+      <div className="grid grid-cols-3 gap-2 mt-4">
+        <div><div className="eyebrow">Expected</div><div className="text-sm font-semibold tabular-nums mt-1">{num(e.attendance)}</div></div>
+        <div><div className="eyebrow">Near</div><div className="text-sm font-semibold tabular-nums mt-1">{e.vehiclesNear}</div></div>
+        <div><div className="eyebrow">Slowdown</div><div className="text-sm font-semibold tabular-nums mt-1" style={{ color: cc }}>{cg == null ? "–" : Math.round(cg * 100) + "%"}</div></div></div>
+      {live && <div className="mt-3"><div className="h-1 rounded-full" style={{ background: "var(--line)" }}><div className="h-1 rounded-full bar-anim" style={{ width: pct + "%", background: "var(--ink)" }}></div></div><div className="text-[11px] muted mt-1">{Math.round(e.minutesLeft)} min left</div></div>}
+      <div className="text-xs mt-3 leading-snug muted">{e.advice}</div></div>);
+  });
+  if (bare) return <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">{cards}</div>;
+  return (<section className="panel p-5"><div className="flex gap-3.5 overflow-x-auto pb-2 -mx-1 px-1">{cards}</div></section>);
 }
 
 /* ------------------------------------------------------------ maintenance ---- */
@@ -729,7 +829,7 @@ function MaintenanceTab({ data, total }) {
     <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
       <Stat label="Urgent" icon="alert" value={cnt("urgent")} hint="stop and inspect" color={cnt("urgent") ? "#dc2626" : null} />
       <Stat label="Service soon" icon="wrench" value={cnt("service_soon")} hint="book this week" color={cnt("service_soon") ? "#d97706" : null} />
-      <Stat label="Watch" icon="clock" value={cnt("watch")} hint="trend worth checking" color={cnt("watch") ? "#2563eb" : null} />
+      <Stat label="Watch" icon="clock" value={cnt("watch")} hint="trend worth checking" color={cnt("watch") ? "#1f4bff" : null} />
       <Stat label="Healthy" icon="check" value={healthy} hint="no worrying trends" color="#16a34a" />
     </section>
     <div className="flex items-end justify-between flex-wrap gap-2"><div><div className="section-title">Vehicles that need attention</div>
@@ -778,7 +878,7 @@ function TripModal({ id, onClose }) {
     if (!data || !map.current) return;
     const g = layers.current; g.clearLayers();
     const pts = data.points.map(p => [p.lat, p.lon]);
-    const line = L.polyline(pts, { color: "#2563eb", weight: 3.5, opacity: .75 }).addTo(g);
+    const line = L.polyline(pts, { color: "#1f4bff", weight: 3.5, opacity: .75 }).addTo(g);
     map.current.invalidateSize(); map.current.fitBounds(line.getBounds().pad(.2), { maxZoom: 16 });
     L.circleMarker(pts[0], { radius: 6, color: "#fff", weight: 2, fillColor: "#16a34a", fillOpacity: 1 }).bindTooltip("Start").addTo(g);
     L.circleMarker(pts[pts.length - 1], { radius: 6, color: "#fff", weight: 2, fillColor: "#0a0a0b", fillOpacity: 1 }).bindTooltip("End").addTo(g);
@@ -844,7 +944,7 @@ function Podium({ top, onSel }) {
       <div className="text-[13px] font-medium mt-2 truncate px-2">{c.driver}</div>
       <div className="text-xs muted">{c.deviceId}</div>
       <div className="text-2xl font-semibold tabular-nums mt-1.5" style={{ color: (GRADE[c.grade] || GRADE.D).color, letterSpacing: "-0.02em" }}>{c.score}</div>
-      <div className="mt-3 flex items-end justify-center text-3xl font-semibold" style={{ height: heights[i], background: first ? "linear-gradient(180deg,#2563eb,#1d4ed8)" : "linear-gradient(180deg,var(--accent-soft),transparent)", color: first ? "#fff" : "var(--accent)", paddingBottom: 10 }}>{c.rank}</div></div>); })}</div>);
+      <div className="mt-3 flex items-end justify-center text-3xl font-semibold" style={{ height: heights[i], background: first ? "linear-gradient(180deg,#1f4bff,#1536cc)" : "linear-gradient(180deg,var(--accent-soft),transparent)", color: first ? "#fff" : "var(--accent)", paddingBottom: 10 }}>{c.rank}</div></div>); })}</div>);
 }
 const TIP = { high: { bar: "#dc2626", cls: "tip-high" }, medium: { bar: "#d97706", cls: "tip-medium" }, good: { bar: "#16a34a", cls: "tip-good" } };
 
@@ -893,7 +993,7 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
           <div><div className="section-title mb-2.5">Where points were lost</div>
             <div className="space-y-2.5">{card.breakdown.map(b => (
               <div key={b.key}><div className="flex justify-between text-[13px]"><span>{b.label}</span><span className="muted tabular-nums">{b.penalty > 0 ? "−" + b.penalty : "0"}</span></div>
-                <div className="h-1.5 rounded-full bg-ink-100 mt-1"><div className="h-1.5 rounded-full bar-anim" style={{ width: Math.min(100, b.penalty / 35 * 100) + "%", background: "linear-gradient(90deg,#2563eb,#60a5fa)" }}></div></div>
+                <div className="h-1.5 rounded-full bg-ink-100 mt-1"><div className="h-1.5 rounded-full bar-anim" style={{ width: Math.min(100, b.penalty / 35 * 100) + "%", background: "linear-gradient(90deg,#1f4bff,#7f9bff)" }}></div></div>
                 <div className="text-[11px] muted mt-0.5">{b.detail}</div></div>))}</div></div>
           <div><div className="section-title mb-2.5">Coaching tips</div>
             <div className="space-y-2">{card.tips.map((t, i) => { const s = TIP[t.level] || TIP.medium; return (
@@ -921,7 +1021,7 @@ function PlanArt() {
       {minor.map((d, i) => <path key={"n" + i} d={d} stroke="rgba(255,255,255,.09)" strokeWidth="1" />)}
       {major.map((d, i) => <path key={"m" + i} d={d} stroke="rgba(255,255,255,.2)" strokeWidth="1" />)}
       <circle cx="430" cy="520" r="230" stroke="rgba(255,255,255,.12)" strokeWidth="1" />
-      <path id="lg-route" className="lg-route" pathLength="1" d={route} stroke="#2563eb" strokeWidth="2.5" />
+      <path id="lg-route" className="lg-route" pathLength="1" d={route} stroke="#1f4bff" strokeWidth="2.5" />
     </g>
     <circle cx="725" cy="130" r="7" fill="none" stroke="#fff" strokeOpacity=".7" />
     <circle cx="725" cy="130" r="2.5" fill="#fff" />
@@ -942,11 +1042,11 @@ function Login({ onSuccess }) {
   };
   return (<div className="lg-page min-h-screen grid lg:grid-cols-[minmax(440px,1fr)_1.15fr]">
     <div className="flex flex-col px-8 sm:px-14 py-9 min-h-screen">
-      <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight"><span className="w-2.5 h-2.5 rounded-full" style={{ background: "#2563eb" }}></span>Fleet Guardian</div>
+      <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight"><Logo size={32} /><span className="uppercase text-[13px] leading-[1.05] tracking-wide">Fleet<br />Guardian</span></div>
       <div className="flex-1 flex items-center">
         <form onSubmit={submit} className="w-full max-w-[340px]">
-          <h1 className="text-[30px] leading-[1.1] font-semibold" style={{ letterSpacing: "-0.025em" }}>Sign in</h1>
-          <p className="text-[14px] mt-2 mb-10" style={{ color: "#6b7280" }}>Use your admin account to continue.</p>
+          <h1 className="text-[34px] font-semibold tracking-tight leading-tight"><span className="mask"><span className="mask-in">Sign in</span></span></h1>
+          <p className="text-[14px] mt-2 mb-9" style={{ color: "#6b7280" }}>Use your admin account to continue.</p>
           <label className="lg-label" htmlFor="u">Username</label>
           <input id="u" className="lg-input mb-7" value={user} onChange={e => setUser(e.target.value)} autoComplete="username" autoFocus spellCheck={false} />
           <div className="flex items-baseline justify-between"><label className="lg-label" htmlFor="p">Password</label>
@@ -959,11 +1059,13 @@ function Login({ onSuccess }) {
       </div>
     </div>
     <div className="hidden lg:block relative overflow-hidden" style={{ background: "#0a0a0b" }}>
+      <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px)", backgroundSize: "64px 64px" }}></div>
       <PlanArt />
+      {[["left-5 top-5", "borderLeft:borderTop"], ["right-5 top-5", "borderRight:borderTop"], ["left-5 bottom-5", "borderLeft:borderBottom"], ["right-5 bottom-5", "borderRight:borderBottom"]].map(([pos, b]) => { const st = { width: 14, height: 14 }; b.split(":").forEach(k => { st[k] = "1px solid rgba(255,255,255,.5)"; }); return <span key={pos} className={"absolute " + pos} style={st}></span>; })}
       <div className="absolute left-12 right-12 bottom-12 text-white">
-        <div className="lg-serif text-[58px] leading-[1.02]" style={{ letterSpacing: "-0.01em" }}>Every vehicle,<br />explained.</div>
+        <div className="text-[54px] font-semibold leading-[1.02]" style={{ letterSpacing: "-0.03em" }}><span className="mask"><span className="mask-in">Every cab,</span></span><span className="mask"><span className="mask-in" style={{ animationDelay: ".12s", color: "#8aa2ff" }}>explained.</span></span></div>
         <div className="flex items-end justify-between mt-6">
-          <div className="text-[14px] max-w-[300px] leading-relaxed" style={{ color: "rgba(255,255,255,.55)" }}>Live risk, forecasts and maintenance for the whole fleet.</div>
+          <div className="text-[14px] max-w-[300px] leading-relaxed" style={{ color: "rgba(255,255,255,.55)" }}>Live safety, earnings and maintenance for your cab fleet.</div>
           <div className="text-[11px] tabular-nums" style={{ color: "rgba(255,255,255,.4)", letterSpacing: ".04em" }}>12.9716° N &nbsp; 77.5946° E</div></div>
       </div>
     </div>
@@ -972,10 +1074,140 @@ function Login({ onSuccess }) {
 
 function Root() {
   const read = () => { try { return localStorage.getItem("fg-auth") === "1"; } catch (e) { return false; } };
+  useEffect(() => {
+    const h = e => { const el = e.target.closest && e.target.closest(".panel"); if (el) { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); } };
+    window.addEventListener("pointermove", h, { passive: true });
+    return () => window.removeEventListener("pointermove", h);
+  }, []);
   const [authed, setAuthed] = useState(read);
+  useEffect(() => { let d = false; try { d = localStorage.getItem("fg-theme") === "dark"; } catch (e) {} document.documentElement.classList.toggle("dark", authed && d); }, [authed]);
   const login = () => { try { localStorage.setItem("fg-auth", "1"); } catch (e) {} setAuthed(true); };
   const logout = () => { try { localStorage.removeItem("fg-auth"); } catch (e) {} setAuthed(false); };
   return authed ? <App onLogout={logout} /> : <Login onSuccess={login} />;
+}
+
+function Wheel({ cx, cy }) {
+  const spokes = [0, 1, 2, 3, 4].map(i => { const t = i * 72 * Math.PI / 180; return [cx + Math.cos(t) * 4, cy + Math.sin(t) * 4, cx + Math.cos(t) * 10, cy + Math.sin(t) * 10]; });
+  return (<g><circle cx={cx} cy={cy} r="22" fill="#0b0d11" /><circle cx={cx} cy={cy} r="19" fill="#16181d" /><circle cx={cx} cy={cy} r="11.5" fill="#d3d8e0" />
+    {spokes.map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="#8993a3" strokeWidth="2.2" strokeLinecap="round" />)}<circle cx={cx} cy={cy} r="3.4" fill="#8993a3" /></g>);
+}
+const CAR_COLORS = ["#f2f4f7", "#dfe3ea", "#aeb6c3", "#1d2026", "#f2f4f7", "#1f4bff"];
+const carColor = id => CAR_COLORS[(parseInt(String(id || "").replace(/\D/g, ""), 10) || 0) % CAR_COLORS.length];
+function VehicleArt({ model = "", color = "#f2f4f7", uid = "x" }) {
+  const mpv = /innova|crysta|ertiga|mpv/i.test(model), ev = /ev|tigor/i.test(model), u = String(uid).replace(/\W/g, ""), g = "vg" + u, gl = "vl" + u, bl = "vb" + u;
+  const body = mpv ? "M22 110V84Q22 76 32 74L70 68Q82 44 112 40H214Q240 40 258 62L268 72L298 80Q312 84 312 98V110Z"
+    : "M22 110V88Q22 80 32 78L76 72Q90 50 120 46H196Q226 46 246 66L252 70L296 78Q312 82 312 96V110Z";
+  return (<svg viewBox="0 0 330 150" className="w-full h-full art" role="img" aria-label={model || "cab"}>
+    <defs>
+      <linearGradient id={g} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".62" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".26" /></linearGradient>
+      <linearGradient id={gl} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e3edfb" /><stop offset="1" stopColor="#62748f" /></linearGradient>
+      <filter id={bl} x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="4.5" /></filter></defs>
+    <ellipse cx="165" cy="133" rx="134" ry="8" fill="#000" opacity=".26" filter={"url(#" + bl + ")"} />
+    <path d={body} fill={color} /><path d={body} fill={"url(#" + g + ")"} />
+    {mpv ? (<g><path d="M88 66Q96 50 114 48H150V66Z" fill={"url(#" + gl + ")"} /><path d="M156 48H194V66H156Z" fill={"url(#" + gl + ")"} /><path d="M200 48H214Q232 48 246 64L250 66H200Z" fill={"url(#" + gl + ")"} />
+      <path d="M153 48V66M197 48V66" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)
+      : (<g><path d="M96 72Q103 55 122 53H146V72Z" fill={"url(#" + gl + ")"} /><path d="M152 53H196Q216 53 232 70L238 72H152Z" fill={"url(#" + gl + ")"} /><path d="M149 53V72" stroke="rgba(0,0,0,.32)" strokeWidth="3" /></g>)}
+    <path d="M149 74V106M102 76L96 106" stroke="rgba(0,0,0,.15)" strokeWidth="1.5" /><path d="M158 86h12" stroke="rgba(0,0,0,.35)" strokeWidth="2" strokeLinecap="round" />
+    <rect x="20" y="104" width="292" height="7" rx="2" fill="rgba(0,0,0,.34)" />
+    {ev && <g><path d="M30 94H300" stroke="#1f4bff" strokeWidth="3" strokeLinecap="round" opacity=".85" /><path d="M270 82l-6 9h4.5l-2 8 8-11h-4.5z" fill="#1f4bff" /></g>}
+    <rect x="298" y={mpv ? 86 : 83} width="11" height="7" rx="2" fill="#fff3c4" /><rect x="20" y="86" width="4" height="12" rx="1.5" fill="#ff5a4f" />
+    <rect x="24" y="97" width="15" height="6" rx="1.5" fill="#f4c430" opacity=".95" />
+    <Wheel cx="86" cy="112" /><Wheel cx="250" cy="112" />
+  </svg>);
+}
+
+const PLAT = { uber: "Uber", ola: "Ola", rapido: "Rapido", namma_yatri: "Namma Yatri" };
+const inr = n => (n < 0 ? "-₹" : "₹") + Math.abs(Math.round(n || 0)).toLocaleString("en-IN");
+const STATE = { on_trip: { label: "On trip", color: "#1f4bff", soft: "rgba(31,75,255,.1)" }, idle: { label: "Idle", color: "#6b7280", soft: "rgba(107,114,128,.12)" }, offline: { label: "Off duty", color: "#9aa0ab", soft: "rgba(154,160,171,.14)" } };
+function PlatformBadge({ k, small }) {
+  const [bad, setBad] = useState(false), name = PLAT[k] || String(k || "").replace(/_/g, " ");
+  if (!k) return null;
+  if (CFG.LOGOS && !bad) return <img src={"logos/" + k + ".svg"} alt={name} title={name} onError={() => setBad(true)} style={{ height: small ? 14 : 18 }} />;
+  return <span className={"inline-flex items-center rounded-md font-semibold whitespace-nowrap " + (small ? "px-1.5 py-0.5 text-[10.5px]" : "px-2 py-1 text-[11px]")} style={{ background: "var(--surface2)", border: "1px solid var(--line)", color: "var(--ink)" }}>{name}</span>;
+}
+const DEF_F = { status: "any", cab: "any", platforms: {}, attn: false, risk: [0, 100], levels: { low: true, medium: true, high: true, critical: true }, models: {}, fuel: "any", maint: { ok: true, watch: true, service_soon: true, urgent: true }, nearEvent: false };
+const passes = (v, f) => {
+  if (f.status === "moving" && !(v.speed > 1)) return false;
+  if (f.status === "stopped" && v.speed > 1) return false;
+  if (f.cab !== "any" && v.cabState !== f.cab) return false;
+  if (v.platform && f.platforms[v.platform] === false) return false;
+  if (f.attn && !(v.riskLevel === "high" || v.riskLevel === "critical" || (v.violations && v.violations.length) || v.tempLevel > 0)) return false;
+  if (v.riskScore < f.risk[0] || v.riskScore > f.risk[1]) return false;
+  if (v.riskLevel && f.levels[v.riskLevel] === false) return false;
+  if (v.model && f.models[v.model] === false) return false;
+  if (f.fuel === "low" && !(v.fuelLevel < 25)) return false;
+  if (f.fuel === "mid" && !(v.fuelLevel >= 25 && v.fuelLevel <= 60)) return false;
+  if (f.fuel === "high" && !(v.fuelLevel > 60)) return false;
+  if (f.maint[(v.maintenance && v.maintenance.status) || "ok"] === false) return false;
+  if (f.nearEvent && !(v.eventsNear && v.eventsNear.length)) return false;
+  return true;
+};
+function FSec({ title, open = true, children, right }) {
+  const [o, setO] = useState(open);
+  return (<div className="fsec"><div className={"fhead " + (o ? "" : "shut")} onClick={() => setO(!o)}><span className="eyebrow">{title}</span><span className="flex items-center gap-2">{right}<span style={{ color: "var(--muted)" }}><Icon name="chevron" size={15} /></span></span></div>{o && <div className="mt-3">{children}</div>}</div>);
+}
+function FilterPanel({ f, setF, vehicles, models }) {
+  const all = Object.values(vehicles), BINS = 20;
+  const bins = Array.from({ length: BINS }, (_, i) => all.filter(v => Math.min(BINS - 1, Math.floor((v.riskScore || 0) / (100 / BINS))) === i).length), mx = Math.max(1, ...bins);
+  const dirty = JSON.stringify(f) !== JSON.stringify(DEF_F);
+  const set = patch => setF({ ...f, ...patch });
+  const chips = (key, opts) => <div className="flex gap-1 flex-wrap -ml-2">{opts.map(([v, l]) => <button key={v} className={"fchip " + (f[key] === v ? "on" : "")} onClick={() => set({ [key]: v })}>{l}</button>)}</div>;
+  const cbx = (group, k, label) => <label key={k} className="cbx"><input type="checkbox" checked={f[group][k] !== false} onChange={e => set({ [group]: { ...f[group], [k]: e.target.checked } })} />{label}</label>;
+  return (<aside className="hidden xl:block w-[270px] flex-shrink-0 overflow-auto px-5 py-4" style={{ background: "var(--shell)", borderRight: "1px solid var(--line)" }}>
+    <div className="flex items-center justify-between mb-1"><span className="text-[15px] font-semibold">Filter by</span>
+      <button onClick={() => setF(DEF_F)} disabled={!dirty} className="text-[12px] flex items-center gap-1 transition" style={{ color: "var(--muted)", opacity: dirty ? 1 : .5 }}>Reset all <Icon name="x" size={13} /></button></div>
+    <div className="fsec"><div className="eyebrow mb-2.5">Cab state</div>{chips("cab", [["any", "Any"], ["on_trip", "On trip"], ["idle", "Idle"], ["offline", "Off"]])}</div>
+    <div className="fsec"><div className="eyebrow mb-2.5">Movement</div>{chips("status", [["any", "Any"], ["moving", "Moving"], ["stopped", "Stopped"]])}</div>
+    <FSec title="Platform"><div className="grid grid-cols-2 gap-y-3">{Object.entries(PLAT).map(([k, n]) => cbx("platforms", k, n))}</div></FSec>
+    <div className="fsec flex items-center justify-between"><span className="eyebrow">Needs attention only</span><button className={"switch " + (f.attn ? "on" : "")} onClick={() => set({ attn: !f.attn })} aria-label="Needs attention only"></button></div>
+    <FSec title="Risk score">
+      <div className="rbars">{bins.map((c, i) => { const lo = i * 100 / BINS, inside = lo + 100 / BINS > f.risk[0] && lo < f.risk[1]; return <span key={i} style={{ height: Math.max(8, c / mx * 100) + "%", background: inside ? "var(--ink)" : "var(--line)" }}></span>; })}</div>
+      <div className="range">
+        <input type="range" min="0" max="100" value={f.risk[0]} onChange={e => set({ risk: [Math.min(+e.target.value, f.risk[1]), f.risk[1]] })} />
+        <input type="range" min="0" max="100" value={f.risk[1]} onChange={e => set({ risk: [f.risk[0], Math.max(+e.target.value, f.risk[0])] })} /></div>
+      <div className="flex gap-2 mt-3"><div className="rbox">FROM <b className="tabular-nums">{f.risk[0]}</b></div><div className="rbox">TO <b className="tabular-nums">{f.risk[1]}</b></div></div></FSec>
+    <FSec title="Risk level"><div className="grid grid-cols-2 gap-y-3">{Object.entries(LEVELS).map(([k, l]) => cbx("levels", k, l.label))}</div></FSec>
+    {models.length > 0 && <FSec title="Vehicle model"><div className="space-y-3">{models.map(m => cbx("models", m, m))}</div></FSec>}
+    <FSec title="Fuel level">{chips("fuel", [["any", "Any"], ["low", "Low"], ["mid", "Mid"], ["high", "High"]])}</FSec>
+    <FSec title="Maintenance" open={false}><div className="grid grid-cols-2 gap-y-3">{Object.entries(MSTAT).map(([k, m]) => cbx("maint", k, m.label))}</div></FSec>
+    <div className="fsec flex items-center justify-between"><span className="eyebrow">Near a live event</span><button className={"switch " + (f.nearEvent ? "on" : "")} onClick={() => set({ nearEvent: !f.nearEvent })} aria-label="Near a live event"></button></div>
+  </aside>);
+}
+
+function VehicleCard({ v, sel, pinned, onSelect, onPin, idx }) {
+  const lv = LEVELS[v.riskLevel] || LEVELS.low, st = status(v), m = v.maintenance && v.maintenance.status !== "ok" ? MSTAT[v.maintenance.status] : null, near = v.eventsNear && v.eventsNear.length > 0;
+  const cs = STATE[v.cabState];
+  return (<div onClick={onSelect} className={"vcard reveal " + (sel ? "sel" : "")} style={{ animationDelay: Math.min(idx, 10) * 35 + "ms" }}>
+    <div className="flex items-center justify-between text-[12px]">
+      <div className="flex items-center gap-3.5 min-w-0">
+        <span className="flex items-center gap-1.5 muted whitespace-nowrap"><Icon name="gauge" size={14} /><b className="tabular-nums" style={{ color: "var(--ink)" }}>{Math.round(v.speed)} km/h</b><span>(limit {Math.round(v.speedLimit || 0)})</span></span>
+        <span className="flex items-center gap-1 whitespace-nowrap" style={{ color: lv.color }}><Icon name="shield" size={14} /><b className="tabular-nums">{Math.round(v.riskScore)}</b></span></div>
+      <button onClick={e => { e.stopPropagation(); onPin(); }} className="p-1 -m-1 transition" style={{ color: pinned ? "#e5484d" : "var(--muted)" }} title={pinned ? "Unpin" : "Pin to the top"}>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg></button></div>
+    <div className="relative h-[130px] my-1.5"><VehicleArt model={v.model || ""} color={carColor(v.deviceId)} uid={v.deviceId} />
+      <div className="absolute left-0 bottom-0 flex items-center gap-1.5">
+        {cs && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1.5" style={{ background: cs.soft, color: cs.color }}>{v.cabState === "on_trip" && <span className="w-1.5 h-1.5 rounded-full livedot" style={{ background: cs.color }}></span>}{cs.label}{v.cabState === "on_trip" && v.loaded === false ? " · to pickup" : ""}</span>}
+        {m && <span className="text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: m.soft, color: m.color }}>{m.label}</span>}</div>
+      <div className="absolute right-0 bottom-0 flex items-center gap-1.5">{near && <span className="text-[11px] font-medium px-2 py-0.5 rounded-full note-blue">Near event</span>}{v.platform && v.cabState !== "offline" && <PlatformBadge k={v.platform} small />}</div></div>
+    <div className="flex items-end justify-between gap-3">
+      <div className="min-w-0"><div className="text-[15px] font-semibold leading-tight">{v.deviceId}</div>
+        <div className="text-[12px] truncate mt-1"><span style={{ color: TONE[st.tone] }}>{v.replay ? "At " + clock(v.ts) : st.text}</span><span className="muted"> · {v.model || "Cab"}</span></div></div>
+      <div className="text-right flex-shrink-0"><div className="text-[17px] font-semibold tabular-nums leading-none">{v.todayNet != null ? inr(v.todayNet) : "–"}</div><div className="text-[11px] muted mt-1">{v.todayTrips != null ? v.todayTrips + " trip" + (v.todayTrips === 1 ? "" : "s") + " today" : "today"}</div></div></div>
+  </div>);
+}
+
+function MapCard({ v, onClose, onDetails, onTrip }) {
+  const lv = LEVELS[v.riskLevel] || LEVELS.low, st = status(v);
+  return (<div className="mappop absolute right-16 bottom-4 z-[1000] w-[264px]">
+    <div className="flex items-center justify-between text-[12px]"><span className="flex items-center gap-1.5" style={{ color: lv.color }}><Icon name="shield" size={14} /><b>Risk {Math.round(v.riskScore)}</b><span className="muted font-normal">· {lv.label}</span></span>
+      <button onClick={onClose} className="muted hover:text-ink-900"><Icon name="x" size={15} /></button></div>
+    <div className="h-[92px] my-1"><VehicleArt model={v.model || ""} color={carColor(v.deviceId)} uid={"m" + v.deviceId} /></div>
+    <div className="text-[15px] font-semibold leading-tight">{v.deviceId} <span className="muted font-normal text-[13px]">· {v.model || "Vehicle"}</span></div>
+    <div className="text-[12px] mt-1" style={{ color: TONE[st.tone] }}>{st.text} · {Math.round(v.speed)}/{Math.round(v.speedLimit || 0)} km/h</div>
+    {v.cabState && <div className="text-[12px] mt-1.5 flex items-center gap-2"><span style={{ color: (STATE[v.cabState] || {}).color }}>{(STATE[v.cabState] || {}).label}</span>{v.platform && v.cabState !== "offline" && <PlatformBadge k={v.platform} small />}{v.todayNet != null && <span className="muted">· {inr(v.todayNet)} today</span>}</div>}
+    <div className="mt-3 space-y-2"><button className="btn-dark" onClick={onDetails}><span>View details</span><span className="tabular-nums">Risk {Math.round(v.riskScore)}</span></button>
+      <button onClick={onTrip} className="w-full text-[12px] py-1.5 rounded-lg hover:bg-[color:var(--surface2)] transition" style={{ color: "var(--muted)" }}>Replay trip</button></div>
+  </div>);
 }
 
 function MapLegend({ vehicles }) {
@@ -987,6 +1219,100 @@ function MapLegend({ vehicles }) {
   </div>);
 }
 const TYPE_ICON = { overspeed: "gauge", engine_temp: "thermo", harsh_braking: "alert", geofence: "pin" };
+
+/* ---------------------------------------------------------------- business ---- */
+const KIND_ICON = { platform: "route", concentration: "alert", cancellations: "alert", fuel_economy: "fuel", empty_km: "nav", rating: "star", profit: "rupee", fatigue: "clock", event: "building" };
+const SEV_COL = { high: "#dc2626", medium: "#d97706", info: "#1f4bff" };
+function Insights({ list }) {
+  if (!list || !list.length) return <div className="panel p-8 text-center text-sm muted">No recommendations yet. They appear once there are enough trips to say something reliable.</div>;
+  return (<div className="grid md:grid-cols-2 gap-4">{list.map((i, idx) => { const c = SEV_COL[i.severity] || "#1f4bff"; return (
+    <div key={i.id} className="vcard reveal overflow-hidden" style={{ cursor: "default", animationDelay: idx * 60 + "ms" }}>
+      <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: c }}></div>
+      <div className="flex items-start gap-3"><span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: c + "1c", color: c }}><Icon name={KIND_ICON[i.kind] || "alert"} size={18} /></span>
+        <div className="min-w-0"><div className="font-semibold text-[14px] leading-snug">{i.title}</div><div className="text-[13px] muted mt-1.5 leading-relaxed">{i.body}</div></div></div>
+      <div className="mt-3 pt-3 flex items-start gap-2 text-[13px]" style={{ borderTop: "1px solid var(--line)" }}><span style={{ color: "var(--accent)" }} className="mt-0.5"><Icon name="arrow" size={14} /></span><span className="flex-1">{i.action}</span>
+        {i.impactPerDay > 0 && <span className="text-[11px] font-semibold px-2 py-1 rounded-full whitespace-nowrap" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>≈ {inr(i.impactPerDay)} / day</span>}</div>
+    </div>); })}</div>);
+}
+function MoneyBar({ f }) {
+  const total = Math.max(1, f.gross + f.tips);
+  const seg = [["Platform fees", f.fees, "#9aa3b2"], ["Fuel / energy", f.fuel, "#d98a00"], ["Driver pay", f.driverPay, "#4b5563"], ["Fixed costs", f.fixed, "#c4cad5"], [f.profit >= 0 ? "Profit" : "Loss", Math.abs(f.profit), f.profit >= 0 ? "#1f4bff" : "#dc2626"]];
+  return (<div><div className="flex h-3.5 rounded-full overflow-hidden" style={{ background: "var(--line)" }}>{seg.map(([l, v, c]) => <div key={l} className="bar-anim" title={l + " " + inr(v)} style={{ width: (v / (total + (f.profit < 0 ? Math.abs(f.profit) : 0)) * 100) + "%", background: c }}></div>)}</div>
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">{seg.map(([l, v, c]) => (<div key={l}><div className="flex items-center gap-1.5 text-[11px] muted"><span className="w-2 h-2 rounded-full" style={{ background: c }}></span>{l}</div><div className="text-[15px] font-semibold tabular-nums mt-1">{inr(v)}</div><div className="text-[11px] muted tabular-nums">₹{(v / total * 100).toFixed(0)} of every ₹100</div></div>))}</div></div>);
+}
+function HourChart({ hourly }) {
+  const mx = Math.max(0.01, ...hourly), nowH = new Date().getHours();
+  return (<div><div className="flex gap-1 h-[110px]">{hourly.map((v, h) => { const peak = (h >= 7 && h < 11) || (h >= 17 && h < 21); return (
+    <div key={h} className="flex-1 h-full flex flex-col justify-end group relative" title={h + ":00  " + v.toFixed(1) + " trips a day on average"}>
+      <div className="rounded-t-sm bar-anim" style={{ height: Math.max(3, v / mx * 100) + "%", background: h === nowH ? "var(--accent)" : peak ? "var(--ink)" : "var(--line)" }}></div></div>); })}</div>
+    <div className="flex justify-between text-[10.5px] muted mt-1.5">{[0, 6, 12, 18, 23].map(h => <span key={h}>{String(h).padStart(2, "0")}:00</span>)}</div>
+    <div className="flex items-center gap-4 text-[11px] muted mt-2"><span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm" style={{ background: "var(--ink)" }}></span>Peak hours</span><span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm" style={{ background: "var(--accent)" }}></span>Now</span></div></div>);
+}
+function Stars({ r }) { return <span className="inline-flex items-center gap-1 tabular-nums"><span style={{ color: "#e0a100" }}>★</span>{r == null ? "–" : r.toFixed(2)}</span>; }
+
+function BusinessPage({ biz, trips, onPick }) {
+  if (!biz) return <div className="space-y-5"><div className="panel p-5"><Skeleton rows={2} h={80} /></div><div className="panel p-5"><Skeleton rows={4} h={48} /></div></div>;
+  const f = biz.fleet, plats = biz.platforms, vs = biz.vehicles, td = biz.today, days = biz.window.days;
+  if (!f.trips) return <div className="panel p-10 text-center text-sm muted">No trips yet. Start the simulator with trips enabled and they will appear here.</div>;
+  const bestHr = plats.length ? Math.max(...plats.map(p => p.netPerBusyHour)) : 0, maxProfit = Math.max(1, ...vs.map(v => Math.abs(v.profitPerDay)));
+  return (<div className="space-y-5">
+    <div className="text-[13px] muted -mt-2">Last {days} days · today so far: <b style={{ color: "var(--ink)" }}>{td.trips} trips</b>, <b style={{ color: "var(--ink)" }}>{inr(td.net)}</b> earned after platform fees</div>
+    <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
+      <Stat label="Net profit" icon="rupee" value={Math.round(f.profit)} prefix="₹" color={f.profit < 0 ? "#dc2626" : null} hint={"after fees, fuel, wages and fixed costs · " + (f.margin * 100).toFixed(0) + "% of fares"} />
+      <Stat label="Profit / cab / day" icon="car" value={Math.round(f.profitPerCabDay)} prefix="₹" color={f.profitPerCabDay < 0 ? "#dc2626" : null} hint={vs.length + " cabs · " + f.tripsPerCabDay.toFixed(1) + " trips each a day"} />
+      <Stat label="Gross fares" icon="trend" value={Math.round(f.gross)} prefix="₹" hint={"plus " + inr(f.tips) + " in tips"} />
+      <Stat label="Platform fees" icon="route" value={Math.round(f.fees)} prefix="₹" hint={(f.takeRate * 100).toFixed(1) + "% of fares kept by platforms"} />
+    </section>
+    <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
+      <Stat label="Utilisation" icon="gauge" value={Math.round(f.utilisation * 100)} suffix="%" hint="busy hours of an assumed 10 h shift" />
+      <Stat label="Empty km" icon="nav" value={Math.round(f.emptyShare * 100)} suffix="%" hint="driven with no passenger" />
+      <Stat label="Average rating" icon="star" value={f.avgRating ? f.avgRating.toFixed(2) : "–"} hint={f.ratedTrips + " rated trips"} />
+      <Stat label="Cancellations" icon="alert" value={Math.round(f.cancelRate * 100)} suffix="%" hint={f.cancelled + " of " + f.requests + " requests"} />
+    </section>
+    <div><div className="section-title">What to do</div><div className="text-xs muted mb-3 mt-0.5">Recommendations from your own trips. Each shows the numbers behind it.</div><Insights list={biz.insights} /></div>
+    <section className="panel p-5">
+      <div className="flex items-start justify-between flex-wrap gap-2 mb-4"><div><div className="section-title">Platforms compared</div><div className="text-xs muted mt-0.5">Net = fare minus the platform's cut plus tips, before fuel and wages. Fee models are assumptions.</div></div></div>
+      <div className="overflow-x-auto"><div className="min-w-[760px]">
+        <div className="grid grid-cols-[1.5fr_.9fr_.8fr_.8fr_1.5fr_.7fr_.8fr_1fr] gap-3 eyebrow pb-2" style={{ borderBottom: "1px solid var(--line)" }}><span>Platform</span><span>Trips</span><span>Avg fare</span><span>Cut kept</span><span>Net per busy hour</span><span>Cancel</span><span>Rating</span><span className="text-right">Net total</span></div>
+        {plats.map(pl => { const best = pl.netPerBusyHour === bestHr; return (
+          <div key={pl.key} className="grid grid-cols-[1.5fr_.9fr_.8fr_.8fr_1.5fr_.7fr_.8fr_1fr] gap-3 items-center py-3 text-[13px]" style={{ borderBottom: "1px solid var(--line)" }}>
+            <div className="flex items-center gap-2 flex-wrap"><PlatformBadge k={pl.key} />{best && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>BEST ₹/HR</span>}</div>
+            <div><div className="tabular-nums font-medium">{pl.trips}</div><div className="h-1 rounded-full mt-1" style={{ background: "var(--line)" }}><div className="h-1 rounded-full bar-anim" style={{ width: pl.share * 100 + "%", background: "var(--ink)" }}></div></div></div>
+            <span className="tabular-nums">{inr(pl.avgFare)}</span>
+            <span className="tabular-nums">{(pl.takeRate * 100).toFixed(0)}%</span>
+            <div><div className="tabular-nums font-semibold" style={{ color: best ? "var(--accent)" : "var(--ink)" }}>{inr(pl.netPerBusyHour)}<span className="muted font-normal text-[11px]"> /hr</span></div>
+              <div className="text-[11px] muted tabular-nums">peak {inr(pl.peak.netPerBusyHour)} · off {inr(pl.offPeak.netPerBusyHour)}</div></div>
+            <span className="tabular-nums" style={{ color: pl.cancelRate > f.cancelRate + 0.03 ? "#d97706" : "var(--ink)" }}>{(pl.cancelRate * 100).toFixed(0)}%</span>
+            <Stars r={pl.avgRating} />
+            <span className="tabular-nums font-semibold text-right">{inr(pl.net)}</span></div>); })}
+      </div></div></section>
+    <section className="grid lg:grid-cols-2 gap-5">
+      <div className="panel p-5"><div className="section-title">Where every rupee goes</div><div className="text-xs muted mb-4 mt-0.5">Fares plus tips over the last {days} days</div><MoneyBar f={f} /></div>
+      <div className="panel p-5"><div className="section-title">Demand through the day</div><div className="text-xs muted mb-4 mt-0.5">Average trips started in each hour</div><HourChart hourly={biz.hourly} /></div></section>
+    <section className="panel p-5">
+      <div className="section-title">Profit by cab</div><div className="text-xs muted mb-3 mt-0.5">After fees, fuel, wages and fixed costs. Select a cab to see it on the map.</div>
+      <div className="overflow-x-auto"><div className="min-w-[760px]">
+        <div className="grid grid-cols-[1.4fr_1.7fr_.7fr_.8fr_.7fr_.8fr_1fr] gap-3 eyebrow pb-2" style={{ borderBottom: "1px solid var(--line)" }}><span>Cab</span><span>Profit a day</span><span>Trips/day</span><span>Utilisation</span><span>Empty km</span><span>Rating</span><span>Fuel economy</span></div>
+        {vs.map(v => { const trend = v.ecoRecent && v.ecoBefore ? (v.ecoRecent / v.ecoBefore - 1) * 100 : null; return (
+          <div key={v.deviceId} onClick={() => onPick(v.deviceId)} className="grid grid-cols-[1.4fr_1.7fr_.7fr_.8fr_.7fr_.8fr_1fr] gap-3 items-center py-2.5 text-[13px] cursor-pointer hover:bg-[color:var(--surface2)] transition -mx-2 px-2 rounded-lg">
+            <div><div className="font-semibold">{v.deviceId}</div><div className="text-[11px] muted truncate">{v.model || ""}</div></div>
+            <div className="flex items-center gap-3"><div className="flex-1 h-1.5 rounded-full" style={{ background: "var(--line)" }}><div className="h-1.5 rounded-full bar-anim" style={{ width: Math.max(2, Math.abs(v.profitPerDay) / maxProfit * 100) + "%", background: v.profitPerDay < 0 ? "#dc2626" : "var(--ink)" }}></div></div><span className="tabular-nums font-semibold w-16 text-right" style={{ color: v.profitPerDay < 0 ? "#dc2626" : "var(--ink)" }}>{inr(v.profitPerDay)}</span></div>
+            <span className="tabular-nums">{v.tripsPerDay.toFixed(1)}</span><span className="tabular-nums">{Math.round(v.utilisation * 100)}%</span><span className="tabular-nums">{Math.round(v.emptyShare * 100)}%</span><Stars r={v.avgRating} />
+            <span className="tabular-nums">{v.kmPerUnit ? v.kmPerUnit.toFixed(1) + " km/" + (v.unit || "") : "–"}{trend != null && Math.abs(trend) >= 1 && <span className="text-[11px] ml-1.5" style={{ color: trend < 0 ? "#dc2626" : "#16a34a" }}>{trend > 0 ? "▲" : "▼"}{Math.abs(trend).toFixed(0)}%</span>}</span></div>); })}
+      </div></div></section>
+    {trips && trips.length > 0 && <section className="panel p-5"><div className="section-title">Latest trips</div><div className="text-xs muted mb-3 mt-0.5">Net is after the platform's cut, plus any tip.</div>
+      <div className="overflow-x-auto"><div className="min-w-[680px]">{trips.slice(0, 8).map(t => (
+        <div key={t.id} className="grid grid-cols-[.8fr_.9fr_1.1fr_2fr_.6fr_.7fr_.8fr_.7fr] gap-3 items-center py-2 text-[13px]" style={{ borderTop: "1px solid var(--line)" }}>
+          <span className="muted tabular-nums">{clock(t.ts)}</span><span className="font-medium">{t.device}</span><PlatformBadge k={t.platform} small />
+          <span className="truncate">{t.pickup_zone || "–"} <span className="muted">→</span> {t.status === "cancelled" ? <span style={{ color: "#d97706" }}>cancelled by {t.cancel_by}</span> : (t.drop_zone || "–")}</span>
+          <span className="tabular-nums muted">{t.status === "completed" ? t.dist.toFixed(1) + " km" : ""}</span><span className="tabular-nums">{t.status === "completed" ? inr(t.fare) : ""}</span><span className="tabular-nums font-semibold">{t.status === "completed" ? inr(t.net) : ""}</span><Stars r={t.rating} /></div>))}</div></div></section>}
+    <details className="panel p-5 text-[13px]"><summary className="cursor-pointer font-medium">How this is calculated</summary>
+      <div className="mt-3 space-y-2 muted leading-relaxed">
+        <p>{biz.dataNote}</p>
+        <p>Platform cut: {Object.entries(biz.assumptions.platforms).map(([k, m]) => (PLAT[k] || k) + (m.model === "commission" ? " " + Math.round(m.rate * 100) + "% of each fare" : m.model === "subscription" ? " ₹" + m.daily_fee + " a working day" : " ₹" + m.fee + " a trip")).join(", ")}. Driver pay ₹{biz.assumptions.costs.driver_per_day} and fixed costs ₹{biz.assumptions.costs.fixed_per_day} per working day. Fuel prices per litre (kg for CNG, kWh for EV): {Object.entries(biz.assumptions.costs.fuel_price).map(([k, v]) => k + " ₹" + v).join(", ")}.</p>
+        <p>Utilisation divides busy hours (trip time plus time driving empty to the pickup) by an assumed {biz.assumptions.costs.shift_hours}-hour shift. Peak hours are {biz.assumptions.peakHours}.</p></div></details>
+  </div>);
+}
 
 /* ---------------------------------------------------------------------- app ---- */
 function App({ onLogout }) {
@@ -1017,8 +1343,17 @@ function App({ onLogout }) {
     if (!summary) return;
     setSeries(p => ({ safety: [...p.safety, 100 - summary.avgRisk].slice(-40), active: [...p.active, summary.activeVehicles].slice(-40), crit: [...p.crit, summary.criticalVehicles].slice(-40) }));
   }, [summary && summary.now]);
-  const evs = usePoll("/api/events", 4000, tab === "live");
+  const evs = usePoll("/api/events", 4000, tab === "live" || tab === "events");
+  const [f, setF] = useState(DEF_F);
+  const [sortKey, setSortKey] = useState("risk");
+  const [showMap, setShowMap] = useState(true);
+  const [drawer, setDrawer] = useState(false);
+  const [q, setQ] = useState("");
+  const [pins, setPins] = useState(() => { try { return JSON.parse(localStorage.getItem("fg-pins") || "[]"); } catch (e) { return []; } });
+  const togglePin = id => setPins(p => { const n = p.includes(id) ? p.filter(x => x !== id) : [...p, id]; try { localStorage.setItem("fg-pins", JSON.stringify(n)); } catch (e) {} return n; });
   const maint = usePoll("/api/maintenance", 4000, tab === "maintenance");
+  const biz = usePoll("/api/business/summary?days=7", 6000, tab === "business");
+  const recentTrips = usePoll("/api/trips?limit=12", 6000, tab === "business");
   const drawApi = useRef(null);
   const big = !!(summary && summary.largeFleet);
 
@@ -1078,82 +1413,82 @@ function App({ onLogout }) {
   const base = selected ? vehicles[selected] : null;
   const sel = base && !inReplay && detail && detail.deviceId === selected ? { ...base, ...detail } : base;
   const hour = [["Speeding", "overspeed"], ["Zone violations", "geofence"], ["Engine heat", "engine_temp"], ["Hard braking", "harsh_braking"]];
-  return (<div className="max-w-[1280px] mx-auto px-5 pb-8 space-y-5">
-    <header className="topbar sticky top-0 z-[1500] -mx-5 px-5 py-3 flex items-center justify-between gap-4">
-      <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-[10px] bg-ink-900 text-white text-[11px] font-semibold tracking-wide flex items-center justify-center relative">FG<span className="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full border-2 border-white" style={{ background: "#2563eb" }}></span></div>
-        <div className="hidden sm:block leading-tight"><div className="font-semibold tracking-tight text-[15px]">Fleet Guardian</div><div className="text-[11px] muted">Fleet intelligence</div></div></div>
-      <TabNav tab={tab} setTab={setTab} />
-      <div className="flex items-center gap-2">
-        <span className="hidden md:inline-flex items-center gap-2 px-3 h-9 rounded-full text-[12px] font-medium" style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--muted)" }}>
-          <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? (mode === "poll" ? "Live · polling" : "Live") : "Reconnecting"}</span>
-        <IconBtn icon="doc" title="Fleet report (print or save as PDF)" href={API_BASE + "/api/report.html"} />
-        <IconBtn icon={dark ? "sun" : "moon"} title={dark ? "Light mode" : "Dark mode"} onClick={toggleDark} />
-        <IconBtn icon="logout" title="Sign out" onClick={onLogout} />
-      </div>
-    </header>
-    {toast && <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full bg-ink-900 text-white text-[13px] shadow-lg">{toast}</div>}
+  const models = useMemo(() => [...new Set(Object.values(liveVehicles).map(v => v.model).filter(Boolean))].sort(), [liveVehicles]);
+  const filtered = useMemo(() => {
+    let arr = list.filter(v => passes(v, f));
+    if (q.trim()) { const t = q.trim().toLowerCase(); arr = arr.filter(v => (v.deviceId + " " + (v.model || "")).toLowerCase().includes(t)); }
+    const key = { risk: v => -v.riskScore, speed: v => -v.speed, fuel: v => v.fuelLevel == null ? 999 : v.fuelLevel, name: v => v.deviceId }[sortKey];
+    return [...arr].sort((x, y) => (pins.includes(y.deviceId) - pins.includes(x.deviceId)) || (key(x) > key(y) ? 1 : key(x) < key(y) ? -1 : 0));
+  }, [list, f, q, sortKey, pins]);
+  const fMap = useMemo(() => Object.fromEntries(filtered.map(v => [v.deviceId, v])), [filtered]);
+  const critCount = summary ? Object.values(summary.incidentsLastHour || {}).reduce((a, o) => a + (o.critical || 0), 0) : 0;
+  const pick = v => { setSelected(v.deviceId); if (v.lat != null) setFocusEv({ lat: v.lat, lon: v.lon, n: Date.now() }); };
+  const mapVeh = sel && fMap[sel.deviceId] ? sel : null;
 
-    <div key={tab} className="tab-in space-y-5">
-    {tab === "forecast" ? <ForecastTab vehicles={fvehicles} acc={acc} hist={hist} sel={fcSel} setSelected={setSelected} horizonMin={horizonMin} replayTs={replayTs} replay={replay} summary={summary} big={big} />
-    : tab === "drivers" ? <DriversTab lb={lb} card={card} sel={dId} setSel={setDsel} onTrip={setTripFor} />
-    : tab === "maintenance" ? <MaintenanceTab data={maint} total={summary && summary.totalVehicles} />
-    : <>
-    {down && <div className="rounded-xl p-3 text-[13px] bg-red-50 text-red-700 border border-red-200">Can't reach the backend at <b>{API_BASE || location.origin}</b>. Check that it is running and that CORS_ORIGINS allows this page.</div>}
-    {!down && summary && summary.totalVehicles === 0 && <div className="rounded-xl p-3 text-[13px] note-blue">Connected. Waiting for vehicles to report. Start the simulator and they will appear here.</div>}
-    <section className="panel grid grid-cols-2 md:grid-cols-4 divide-x divide-ink-200">
-      <Stat label="Vehicles" icon="car" value={summary ? num(summary.totalVehicles) : "–"} hint="in your fleet" />
-      <Stat label="On the road" icon="pin" value={summary ? num(summary.activeVehicles) : "–"} hint="reporting right now" spark={series.active} />
-      <Stat label="Need attention" icon="alert" value={summary ? num(summary.criticalVehicles) : "–"} hint="had a critical alert, last 30 min" color={summary && summary.criticalVehicles ? "#dc2626" : null} spark={series.crit} sparkColor="#dc2626" />
-      <Stat label="Fleet safety" icon="shield" value={avg == null ? "–" : Math.round(100 - avg)} hint={avg == null ? "" : "out of 100 · " + LEVELS[avgLevel].label} color={LEVELS[avgLevel].color} spark={series.safety} sparkColor={LEVELS[avgLevel].color} />
-    </section>
-
-    {evs && evs.some(e => e.status !== "ended") && <EventsPanel events={evs} onFocus={setFocusEv} />}
-
-    <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <div className={"panel lg:col-span-2 h-[580px] flex flex-col overflow-hidden relative " + (inReplay ? "replay" : "")}>
-        <div className="flex-1 min-h-0 p-1.5 relative">
-          <FleetMap vehicles={vehicles} zones={zones} stations={stations} selected={selected} onSelect={setSelected} trail={!inReplay && detail && detail.trail}
-            drawMode={drawMode} onDraw={saveZone} onCancelDraw={() => setDrawMode(null)} drawApi={drawApi} events={evs || []} focus={focusEv} />
-          <MapLegend vehicles={vehicles} />
-        </div>
-        <ZoneTool zones={zones} mode={drawMode} setMode={setDrawMode} kind={drawKind} setKind={setDrawKind} name={drawName} setName={setDrawName} onDelete={deleteZone} drawApi={drawApi} />
-        {big ? <div className="px-4 py-3 text-xs muted border-t border-ink-100">Time machine is off for large fleets ({num(summary.totalVehicles)} vehicles). Vehicles are shown as dots.</div>
-             : <TimeMachine tl={tl} replayTs={replayTs} setReplayTs={setReplayTs} playing={playing} setPlaying={setPlaying} />}
-      </div>
-      <div className={"panel h-[580px] overflow-auto " + (inReplay ? "replay" : "")}>
-        {sel ? <Detail v={sel} detail={detail} limits={summary && summary.limits} onBack={() => setSelected(null)} now={now} onTrip={setTripFor} /> :
-          <div className="p-5">
-            {inReplay && <div className="rounded-xl p-3 mb-4 text-[13px] note-blue">Replaying <b>{clock(replayTs)}</b>. Open the Forecast tab to compare what we predicted with what happened.</div>}
-            <div className="section-title">Vehicles</div>
-            <div className="text-xs muted mb-3">{big ? "Top 50 of " + num(list.length) + " by risk. " : "Highest risk first. "}Select one for details.</div>
-            <div className="space-y-1 -mx-1">{list.slice(0, 50).map((v, idx) => { const st = status(v), lv = LEVELS[v.riskLevel] || LEVELS.low, m = v.maintenance && v.maintenance.status !== "ok" ? MSTAT[v.maintenance.status] : null; return (
-              <div key={v.deviceId} onClick={() => setSelected(v.deviceId)} className="reveal flex items-center gap-3 p-2.5 rounded-xl cursor-pointer border border-transparent hover:border-[color:var(--line)] hover:bg-[color:var(--surface2)] transition" style={{ animationDelay: Math.min(idx, 12) * 25 + "ms" }}>
-                <div className="relative w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: lv.soft, color: lv.color }}><Icon name="car" size={17} />{m && <span className="absolute -right-1 -top-1 w-3 h-3 rounded-full border-2" style={{ background: m.color, borderColor: "var(--surface)" }} title={"Maintenance: " + m.label}></span>}</div>
-                <div className="min-w-0 flex-1"><div className="text-sm font-medium leading-tight">{v.deviceId}</div><div className="text-xs truncate mt-0.5" style={{ color: TONE[st.tone] }}>{v.replay ? Math.round(v.speed) + " km/h" : st.text}</div></div>
-                <div className="text-right flex-shrink-0">{!v.replay && <div className="text-xs muted tabular-nums">{Math.round(v.speed)}<span className="opacity-60">/{Math.round(v.speedLimit || 0)}</span> km/h</div>}<div className="mt-1"><Pill level={v.riskLevel} score={v.riskScore} /></div></div></div>); })}</div>
-          </div>}
+  const livePage = (<>
+    <FilterPanel f={f} setF={setF} vehicles={vehicles} models={models} />
+    <section className="flex-1 min-w-0 flex flex-col" style={{ background: "var(--bg)" }}>
+      <div className="px-6 pt-5 pb-3 flex flex-wrap items-end justify-between gap-3">
+        <div><h1 className="text-[22px] font-semibold tracking-tight"><span className="tabular-nums">{filtered.length}</span> cab{filtered.length === 1 ? "" : "s"}{filtered.length !== list.length && <span className="muted font-normal text-[15px]"> of {list.length}</span>}</h1>
+          <div className="text-[13px] muted mt-1">{down ? "Can't reach the backend" : summary ? (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100" : "Loading…"}</div></div>
+        <div className="flex items-center gap-5 text-[13px]">
+          <label className="relative flex items-center gap-1.5 cursor-pointer"><select value={sortKey} onChange={e => setSortKey(e.target.value)} className="appearance-none bg-transparent pr-5 outline-none cursor-pointer font-medium" style={{ color: "var(--ink)" }}>
+            <option value="risk">Highest risk</option><option value="speed">Fastest</option><option value="fuel">Lowest fuel</option><option value="name">Vehicle ID</option></select>
+            <span className="absolute right-0 pointer-events-none" style={{ color: "var(--muted)" }}><Icon name="chevron" size={14} /></span></label>
+          <button onClick={() => setShowMap(!showMap)} className="flex items-center gap-2 font-medium hover:opacity-70 transition"><span>{showMap ? "Hide map" : "Show map"}</span><Icon name="mapview" size={16} /></button></div></div>
+      {down && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px] bg-red-50 text-red-700 border border-red-200">Can't reach the backend at <b>{API_BASE || location.origin}</b>. Check that it is running and that CORS_ORIGINS allows this page.</div>}
+      {!down && summary && summary.totalVehicles === 0 && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px] note-blue">Connected. Waiting for cabs to report. Start the simulator and they will appear here.</div>}
+      <div className="flex-1 min-h-0 flex gap-4 px-6 pb-5">
+        <div className={"overflow-auto " + (showMap ? "w-[340px] xl:w-[392px] flex-shrink-0 space-y-3.5 pr-1" : "flex-1 grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 content-start pb-2")}>
+          {filtered.length === 0 && <div className="panel p-8 text-center text-sm muted col-span-full">{list.length ? <>No cabs match these filters. <button className="underline" style={{ color: "var(--ink)" }} onClick={() => { setF(DEF_F); setQ(""); }}>Reset filters</button></> : <Skeleton rows={3} h={180} />}</div>}
+          {filtered.slice(0, 80).map((v, i) => <VehicleCard key={v.deviceId} v={v} idx={i} sel={selected === v.deviceId} pinned={pins.includes(v.deviceId)} onSelect={() => pick(v)} onPin={() => togglePin(v.deviceId)} />)}</div>
+        {showMap && <div className={"panel flex-1 min-w-0 flex flex-col overflow-hidden relative " + (inReplay ? "replay" : "")}>
+          <div className="flex-1 min-h-0 relative">
+            <FleetMap vehicles={fMap} zones={zones} stations={stations} selected={selected} onSelect={setSelected} trail={!inReplay && detail && detail.trail}
+              drawMode={drawMode} onDraw={saveZone} onCancelDraw={() => setDrawMode(null)} drawApi={drawApi} events={evs || []} focus={focusEv} />
+            <div className="absolute left-3 top-3 z-[1000] w-[270px] max-w-[60%]"><div className="searchbox"><Icon name="search" size={16} /><input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && filtered[0]) pick(filtered[0]); }} placeholder="Search cab or model…" />{q && <button onClick={() => setQ("")}><Icon name="x" size={14} /></button>}</div></div>
+            <ZoneTool zones={zones} mode={drawMode} setMode={setDrawMode} kind={drawKind} setKind={setDrawKind} name={drawName} setName={setDrawName} onDelete={deleteZone} drawApi={drawApi} />
+            <MapLegend vehicles={fMap} />
+            {mapVeh && <MapCard v={mapVeh} onClose={() => setSelected(null)} onDetails={() => setDrawer(true)} onTrip={() => setTripFor(mapVeh.deviceId)} />}
+          </div>
+          {big ? <div className="px-4 py-3 text-xs muted" style={{ borderTop: "1px solid var(--line)" }}>Time machine is off for large fleets ({num(summary.totalVehicles)} vehicles). Vehicles are shown as dots.</div>
+               : <TimeMachine tl={tl} replayTs={replayTs} setReplayTs={setReplayTs} playing={playing} setPlaying={setPlaying} />}
+        </div>}
       </div>
     </section>
+  </>);
 
-    <section className="panel p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-        <div><div className="section-title">{inReplay ? "What happened in the minute before " + clock(replayTs) : "What happened"}</div>
-          <div className="text-xs muted mt-0.5">{inReplay ? "Replay mode" : "Last hour: " + hour.map(([l, t]) => n(t) + " " + l.toLowerCase()).join(" · ")}</div></div>
-        <div className="flex gap-0.5 p-1 rounded-full" style={{ background: "var(--surface2)", border: "1px solid var(--line)" }}>{FILTERS.map(([k, l]) => <button key={k} onClick={() => setFilter(k)} className={"px-3 py-1 rounded-full text-xs font-medium transition " + (filter === k ? "bg-ink-900 text-white shadow" : "text-ink-600 hover:text-ink-900")}>{l}</button>)}</div>
-      </div>
-      <div className="max-h-[340px] overflow-auto mt-3 space-y-0.5">
-        {shown.length === 0 && <div className="py-10 flex flex-col items-center gap-2 muted text-sm"><span className="tile-icon" style={{ width: 40, height: 40, borderRadius: 14 }}><Icon name="check" size={20} /></span>Nothing to report. All quiet.</div>}
-        {shown.slice(0, 80).map((i, idx) => { const c = SEV[i.severity] || "#d97706"; return (
-          <div key={i.id} onClick={() => setSelected(i.deviceId)} className="reveal flex items-center gap-3 py-2 px-2 -mx-2 rounded-xl cursor-pointer hover:bg-[color:var(--surface2)] transition" style={{ animationDelay: Math.min(idx, 10) * 20 + "ms" }}>
-            <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: c + "1f", color: c }}><Icon name={TYPE_ICON[i.type] || "alert"} size={16} /></span>
-            <span className="text-sm font-medium w-[72px] flex-shrink-0">{i.deviceId}</span>
-            <span className="text-sm flex-1 min-w-0 truncate">{say(i)}</span>
-            <span className="hidden sm:inline text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: c + "1f", color: c }}>{i.severity === "critical" ? "Critical" : "Warning"}</span>
-            <span className="text-xs muted whitespace-nowrap w-16 text-right">{inReplay ? clock(i.ts) : ago(i.ts, now)}</span></div>); })}
-      </div>
-    </section></>}
+  const alertsPage = (<Page title="Alerts" sub={inReplay ? "What happened in the minute before " + clock(replayTs) : "Last hour: " + hour.map(([l, t]) => n(t) + " " + l.toLowerCase()).join(" · ")}
+    right={<div className="flex gap-1 flex-wrap">{FILTERS.map(([k, l]) => <button key={k} onClick={() => setFilter(k)} className={"fchip " + (filter === k ? "on" : "")}>{l}</button>)}</div>}>
+    <div className="panel p-2">
+      {shown.length === 0 && <div className="py-14 flex flex-col items-center gap-2 muted text-sm"><span className="tile-icon" style={{ width: 44, height: 44, borderRadius: 14 }}><Icon name="check" size={22} /></span>Nothing to report. All quiet.</div>}
+      {shown.slice(0, 120).map((i, idx) => { const c = SEV[i.severity] || "#d97706"; return (
+        <div key={i.id} onClick={() => { setSelected(i.deviceId); setTab("live"); const v = vehicles[i.deviceId]; if (v && v.lat != null) setFocusEv({ lat: v.lat, lon: v.lon, n: Date.now() }); }} className="reveal flex items-center gap-3 py-2.5 px-3 rounded-xl cursor-pointer hover:bg-[color:var(--surface2)] transition" style={{ animationDelay: Math.min(idx, 10) * 20 + "ms" }}>
+          <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: c + "1f", color: c }}><Icon name={TYPE_ICON[i.type] || "alert"} size={17} /></span>
+          <span className="text-sm font-semibold w-[76px] flex-shrink-0">{i.deviceId}</span>
+          <span className="text-sm flex-1 min-w-0 truncate">{say(i)}</span>
+          <span className="hidden sm:inline text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: c + "1f", color: c }}>{i.severity === "critical" ? "Critical" : "Warning"}</span>
+          <span className="text-xs muted whitespace-nowrap w-20 text-right">{inReplay ? clock(i.ts) : ago(i.ts, now)}</span></div>); })}
+    </div></Page>);
+
+  const eventsPage = (<Page title="City events" sub="A synthetic schedule of matches, concerts and tech-park shift changes, and how they affect the fleet. Select one to see it on the map.">
+    {evs && evs.some(e => e.status !== "ended") ? <EventsPanel bare events={evs} onFocus={e => { setFocusEv(e); setTab("live"); }} /> : <div className="panel p-10 text-center text-sm muted">No events right now.</div>}
+  </Page>);
+
+  const content = tab === "forecast" ? <Page title="Forecast" sub="Overheating, fuel and risk, predicted minutes ahead from the live stream."><ForecastTab vehicles={fvehicles} acc={acc} hist={hist} sel={fcSel} setSelected={setSelected} horizonMin={horizonMin} replayTs={replayTs} replay={replay} summary={summary} big={big} /></Page>
+    : tab === "drivers" ? <Page title="Drivers" sub="Safety scores, coaching and trip replay for every driver."><DriversTab lb={lb} card={card} sel={dId} setSel={setDsel} onTrip={setTripFor} /></Page>
+    : tab === "maintenance" ? <Page title="Maintenance" sub="Tyres, battery and cooling, flagged from each vehicle's own trends."><MaintenanceTab data={maint} total={summary && summary.totalVehicles} /></Page>
+    : tab === "business" ? <Page title="Business" sub="Trips, earnings and profit across your platforms, and what to do about them."><BusinessPage biz={biz} trips={recentTrips && recentTrips.trips} onPick={id => { setSelected(id); setTab("live"); const v = vehicles[id]; if (v && v.lat != null) setFocusEv({ lat: v.lat, lon: v.lon, n: Date.now() }); }} /></Page>
+    : tab === "alerts" ? alertsPage : tab === "events" ? eventsPage : livePage;
+
+  return (<div className="h-screen flex flex-col" style={{ background: "var(--shell)" }}>
+    <TopBar live={live} mode={mode} inReplay={inReplay} dark={dark} toggleDark={toggleDark} />
+    <div className="flex-1 min-h-0 flex">
+      <SideNav tab={tab} setTab={t => { setTab(t); setDrawer(false); }} alerts={critCount} onLogout={onLogout} />
+      <div key={tab} className="flex-1 min-w-0 flex tab-in">{content}</div>
     </div>
+    {tab === "live" && drawer && sel && <div className="drawer"><Detail v={sel} detail={detail} limits={summary && summary.limits} onBack={() => setDrawer(false)} now={now} onTrip={setTripFor} /></div>}
+    {toast && <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full text-[13px] shadow-lg" style={{ background: "var(--ink)", color: "var(--shell)" }}>{toast}</div>}
     {tripFor && <TripModal id={tripFor} onClose={() => setTripFor(null)} />}
   </div>);
 }
