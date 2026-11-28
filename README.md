@@ -1,0 +1,27 @@
+# Fleet Guardian: dashboard
+
+Single-page React + Tailwind + Leaflet dashboard (no build step, libraries load from CDNs). Black, blue and white
+theme with a dark mode.
+
+Tabs: **Live** (map, city events, geofence drawing, time machine, incidents), **Forecast**, **Drivers** (scorecards,
+leaderboard, trip replay), **Maintenance**, **Pipeline** (alerts topic, scale test). Header: fleet **Report** (printable)
+and a light/dark switch.
+
+## Run locally
+```bash
+./serve.sh        # http://localhost:5173
+```
+Start the backend (`http://localhost:8080` by default) and the simulator first. The page shows a clear message if it
+cannot reach the backend, and falls back to polling if WebSockets are blocked.
+
+## Configure
+Edit `config.js`:
+```js
+window.FG_CONFIG = { API_BASE: "http://localhost:8080", API_TOKEN: "" };
+```
+`API_BASE` is the backend URL (for example your Condense ingress URL). The backend must list this page's origin in its
+`CORS_ORIGINS`. `API_TOKEN` is only needed if you set `API_TOKEN` on the backend; anything in this file is public.
+
+Deploying to Vercel is a later step: it is a static site, so the project root is this folder with no build command.
+
+Map data © OpenStreetMap contributors.
