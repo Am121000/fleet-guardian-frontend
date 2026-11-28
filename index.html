@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fleet Guardian</title>
 <script src="config.js"></script>
-<script>try { var t = localStorage.getItem("fg-theme"); if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark"); } catch (e) {}</script>
+<script>try { var t = localStorage.getItem("fg-theme"); if (t === "dark") document.documentElement.classList.add("dark"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -711,7 +711,7 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
       <div className="lg:col-span-2 space-y-5">
         <div className="panel p-5">
           <div className="text-[13px] font-medium">Leaderboard</div>
-          <div className="text-xs muted mb-3">Safest first. Scores use this session's driving: incidents per 100 km, time over the limit, and zone and engine events. Driver names are synthetic.</div>
+          <div className="text-xs muted mb-3">Safest first. Scores use this session's driving: incidents per 100 km, time over the limit, and zone and engine events. Drivers are numbered after their vehicle.</div>
           <div className="divide-y divide-ink-100">{lb.best.map(row)}</div>
         </div>
         <div className="panel p-5">
