@@ -47,6 +47,8 @@ casual visitors out of a demo and is **not real security**. The sign-in details 
 **Business** (profit and KPIs, platform comparison, recommendations, profit by cab, demand by hour, latest trips),
 **Fleet planning** (fuel type, body type and model comparison with payback, a best-next-purchase card, a what-if calculator),
 **Forecast**, **Drivers** (scorecards, leaderboard, trip replay), **Maintenance**, **Alerts** and **City events**.
+**Ask Fleet Guardian** (chat button, bottom right) is a small rule-based helper, not an AI model. It answers basic questions about the app and the live fleet, sends
+questions about one area to that page with a link (deep links like `#business` also work), and for anything complex offers a name-and-email form so a person can reply.
 Header: a printable fleet **Report** and a light/dark switch. When the data service is unreachable the pages say so plainly
 and keep showing the last data.
 

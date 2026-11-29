@@ -1429,10 +1429,121 @@ function PlanningPage({ plan }) {
   </div>);
 }
 
+/* ------------------------------------------------------------------ assistant ---- */
+// A small rule-based helper (no AI model, no network calls for answers). Basic questions get a short answer,
+// questions about one area get a link to that page, and anything it cannot answer offers a contact form.
+const TABS = { live: "Cabs", business: "Business", planning: "Fleet planning", forecast: "Forecast", drivers: "Drivers", maintenance: "Maintenance", alerts: "Alerts", events: "City events" };
+const TAB_ALIAS = { cabs: "live", cab: "live", map: "live", fleet: "live", plan: "planning", event: "events", driver: "drivers", alert: "alerts" };
+const tabFromHash = () => { const h = (location.hash || "").replace(/^#\/?/, "").toLowerCase(); const t = TAB_ALIAS[h] || h; return TABS[t] ? t : null; };
+const TOPICS = [
+  ["planning", /\b(buy|purchase|new (car|cab|vehicle)s?|hatchback|sedan|suv|cng|diesel|petrol|ev\b|electric|payback|invest|which (car|model)|body type|fuel type|add cabs?)\b/, "Which car to buy next, by body type, fuel and model, with payback time, is on the Fleet planning page."],
+  ["business", /\b(profit|earn\w*|revenue|income|money|trips?|platforms?|uber|ola|rapido|namma|yatri|fees?|commission|subscription|utili[sz]ation|cancel\w*|ratings?|fares?|kpis?|net)\b/, "Profit, earnings, trips and the platform comparison are on the Business page."],
+  ["forecast", /\b(forecast\w*|predict\w*|overheat\w*|refuel\w*|fuel (left|level|out)|eta|run out|minutes? ahead)\b/, "Overheating, fuel and risk predictions, minutes ahead, are on the Forecast page."],
+  ["drivers", /\b(drivers?|scorecards?|coach\w*|leaderboard|hard brak\w*|speeding|trip replay|safety score)\b/, "Driver scores, coaching tips and trip replay are on the Drivers page."],
+  ["maintenance", /\b(maintenance|tyres?|tires?|batter\w*|coolant|service|repair\w*|breakdown)\b/, "Tyre, battery and cooling flags for each cab are on the Maintenance page."],
+  ["alerts", /\b(alerts?|incidents?|violations?|warnings?|notifications?)\b/, "Live incidents, such as speeding, zone violations, engine heat and hard braking, are on the Alerts page."],
+  ["events", /\b(events?|match|matches|concert|stadium|ipl|shift change|crowd|traffic|congestion)\b/, "City events and how they change demand and traffic are on the City events page."],
+  ["live", /\b(map|locat\w*|track\w*|geofenc\w*|zones?|time machine|replay|where|position)\b/, "The live map, geofences and time machine are on the Cabs page."],
+];
+const FAQ = [
+  [/^(hi|hello|hey|hii|namaste|good (morning|afternoon|evening))\b|^help\b|what can you (do|help)/, "Hi! I can answer quick questions about Fleet Guardian and point you to the right page. Try one of the suggestions below."],
+  [/\b(what is|what's|about|explain|purpose|overview)\b.*\b(this(?! (week|month|day|year|morning|evening|time))|fleet guardian|app|dashboard|product|project)\b|^what does (this|it) do/, "Fleet Guardian AI is a live control room for a cab fleet. It shows every cab on a map, warns about risk early, scores drivers, and turns trips into profit and buying advice."],
+  [/\b(who|whom)\b.*\b(for|use|users?)\b|\btarget (user|customer)s?\b/, "It is built for cab fleet owners running 10 to 200 cars on platforms like Uber, Ola, Rapido and Namma Yatri, and for the managers who coach their drivers."],
+  [/\b(real|fake|simulat\w*|demo|sample|synthetic|dummy)\b.*\b(data|numbers|trips?)\b|\bis (this|the data) real\b|\bdata (real|simulated)\b/, "All data here is simulated: trips, fares, ratings, platform fees, car prices and city events are invented assumptions, not real platform or vehicle data."],
+  [/\bhow\b.*\b(risk|score)\b|\brisk (score|level)\b|\bwhat does (the )?risk\b/, "A cab's risk score adds up points from its recent behaviour: speeding over the road's limit, hard braking, entering restricted zones and engine overheating. Open a cab on the Cabs page to see exactly which signals add to its score."],
+  [/\b(features?|pages?|sections?|menu|what (all )?can)\b/, "The app has eight pages: Cabs, Business, Fleet planning, Forecast, Drivers, Maintenance, Alerts and City events, plus a printable fleet report."],
+  [/\b(condense|kafka|built|tech|stack|architecture|how does (it|this) work)\b/, "Telemetry flows through Condense (Kafka): a data simulator feeds our enrichment app, then our backend scores it and this dashboard shows it live."],
+  [/\b(dark mode|light mode|theme)\b/, "Use the moon or sun button in the top bar to switch between light and dark mode."],
+  [/\b(mobile|phone|tablet|responsive|screen)\b/, "Yes, the dashboard works on phones, tablets and desktops. On small screens the menu moves to the bottom."],
+  [/\b(thanks?|thank you|thx|great|awesome|nice)\b/, "You're welcome! Ask me anything else, or open any page from the menu."],
+];
+const COMPLEX = /\b(integrat\w*|pricing|price|cost|quote|demo for|custom\w*|contact|human|person|agent|support|sales|enterprise|partnership|hire|deploy (it )?(for|at|in)|my (own )?fleet|real data|connect (my|our)|api key|security|compliance|contract|trial|onboard\w*)\b/;
+function assist(q, vehicles, summary, setTab) {
+  const t = q.toLowerCase().trim().replace(/\s+/g, " ");
+  const words = t.split(" ").length;
+  const list = Object.values(vehicles || {}).filter(v => v && v.riskScore != null);
+  const nm = v => v.deviceId + (v.model ? " (" + v.model + ")" : "");
+  if (!t) return null;
+  if (COMPLEX.test(t) || words > 28) return { text: "That needs a person to answer properly. Leave your name and email and a professional will get back to you.", form: true };
+  // live numbers straight from what the dashboard already holds
+  if (/\b(how many|number of|count)\b.*\b(cabs?|vehicles?)\b|\bfleet size\b/.test(t)) return list.length ? { text: "There are " + list.length + " cabs reporting right now.", links: ["live"] } : { text: "No cabs are reporting yet. They appear as soon as data arrives.", links: ["live"] };
+  if (/\b(riskiest|highest risk|most risky|worst (cab|vehicle)|biggest risk)\b|\bwhich (cab|vehicle).*\brisk/.test(t) && list.length) { const v = list.slice().sort((a, b) => b.riskScore - a.riskScore)[0]; return v.riskScore < 5 ? { text: "No cab shows elevated risk right now. The highest is " + nm(v) + " at " + Math.round(v.riskScore) + " out of 100.", links: ["live"] } : { text: "The highest risk right now is " + nm(v) + " with a score of " + Math.round(v.riskScore) + " out of 100.", links: ["live"] }; }
+  if (/\b(fastest|highest speed|top speed)\b/.test(t) && list.length) { const v = list.slice().sort((a, b) => (b.speed || 0) - (a.speed || 0))[0]; return { text: nm(v) + " is the fastest cab at the moment, at " + Math.round(v.speed || 0) + " km/h.", links: ["live"] }; }
+  if (/\b(lowest fuel|least fuel|low fuel|running low)\b/.test(t) && list.length) { const f = list.filter(v => v.fuelLevel != null).sort((a, b) => a.fuelLevel - b.fuelLevel)[0]; if (f) return { text: nm(f) + " has the lowest fuel or charge, at " + Math.round(f.fuelLevel) + "%.", links: ["live"] }; }
+  if (/\b(need(s|ing)? attention|critical|in danger|any (problem|issue)s?|how('s| is) (the )?fleet|fleet (status|safety|health))\b/.test(t) && summary) return { text: (summary.criticalVehicles ? summary.criticalVehicles + " cab(s) need attention. " : "No cab needs attention right now. ") + "Fleet safety is " + Math.round(100 - (summary.avgRisk || 0)) + " out of 100.", links: ["alerts"] };
+  for (const [re, ans] of FAQ) if (re.test(t)) return { text: ans, links: /pages?|features?|sections?|menu/.test(t) ? ["live", "business", "planning"] : [] };
+  if (/\b(report|print|pdf)\b/.test(t)) return { text: "The printable fleet report opens in a new tab.", report: true };
+  for (const [tab, re, ans] of TOPICS) if (re.test(t)) return { text: ans, links: [tab] };
+  return { text: "I'm not sure I can answer that well. Leave your name and email and a professional will get back to you.", form: true };
+}
+function Assistant({ vehicles, summary, tab, setTab }) {
+  const SUGGEST = ["What is Fleet Guardian?", "Which cab is riskiest?", "Is the data real?", "How is risk calculated?", "Which car should I buy?"];
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState([{ from: "bot", text: "Hi! Ask me a quick question about the fleet or this app. I'm a simple helper, not an AI model, so for anything complex I'll pass you to a person.", links: [] }]);
+  const [input, setInput] = useState("");
+  const [form, setForm] = useState(null);                 // null | { q, name, email, state: "idle" | "sending" | "done" | "error", err }
+  const end = useRef(null);
+  useEffect(() => { if (end.current && end.current.scrollIntoView) end.current.scrollIntoView({ block: "end" }); }, [msgs, form, open]);
+  const ask = text => {
+    const q = (text || input).trim().slice(0, 400); if (!q) return;
+    setInput(""); const r = assist(q, vehicles, summary, setTab) || { text: "Could you rephrase that?", links: [] };
+    setMsgs(m => [...m, { from: "me", text: q }, { from: "bot", ...r }]);
+    if (r.form) setForm({ q, name: "", email: "", state: "idle", err: "", website: "" }); else setForm(null);
+  };
+  const go = t => { setTab(t); try { history.replaceState(null, "", "#" + t); } catch (e) {} if (window.innerWidth < 768) setOpen(false); };
+  const submit = async e => {
+    e.preventDefault(); if (!form || form.state === "sending") return;
+    const name = form.name.trim(), email = form.email.trim();
+    if (name.length < 2) return setForm({ ...form, err: "Please enter your name." });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setForm({ ...form, err: "Please enter a valid email address." });
+    if (form.website) return setForm({ ...form, state: "done" });            // hidden field filled in: a bot, pretend success
+    try { const last = +localStorage.getItem("fg-contact-at") || 0; if (Date.now() - last < 30000) return setForm({ ...form, err: "Please wait a moment before sending another request." }); } catch (x) {}
+    setForm({ ...form, state: "sending", err: "" });
+    try {
+      const r = await fetch(API_BASE + "/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, message: form.q, page: tab }) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      try { localStorage.setItem("fg-contact-at", String(Date.now())); } catch (x) {}
+      setForm({ ...form, state: "done" });
+      setMsgs(m => [...m, { from: "bot", text: "Thank you, " + name.split(" ")[0] + ". Your question is with our team and a professional will get back to you at " + email + ".", links: [] }]);
+    } catch (x) { setForm({ ...form, state: "error", err: "We could not send this right now. Please try again in a few minutes." }); }
+  };
+  const Bubble = ({ m }) => m.from === "me"
+    ? <div className="flex justify-end"><div className="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-md text-[13px]" style={{ background: "var(--ink)", color: "var(--shell)" }}>{m.text}</div></div>
+    : <div className="flex justify-start"><div className="max-w-[90%] px-3 py-2 rounded-2xl rounded-bl-md text-[13px] leading-relaxed" style={{ background: "var(--surface2)", color: "var(--ink)" }}>
+        <div>{m.text}</div>
+        {(m.links || []).map(t => <a key={t} href={"#" + t} onClick={e => { e.preventDefault(); go(t); }} className="chip mt-2 mr-1.5 inline-flex items-center gap-1 bg-brand-100 text-brand-700 no-underline">Open {TABS[t]} →</a>)}
+        {m.report && <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="chip mt-2 inline-flex items-center gap-1 bg-brand-100 text-brand-700 no-underline">Open fleet report →</a>}
+      </div></div>;
+  return (<>
+    <button onClick={() => setOpen(!open)} aria-label={open ? "Close assistant" : "Open assistant"} title="Ask Fleet Guardian"
+      className="fixed right-4 bottom-20 md:bottom-5 z-[1500] w-[52px] h-[52px] rounded-full flex items-center justify-center shadow-lg transition hover:scale-105" style={{ background: "var(--accent)", color: "#fff" }}>
+      {open ? <Icon name="x" size={22} /> : <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z" /><path d="M9 11h6M9 14h4" /></svg>}</button>
+    {open && <div role="dialog" aria-label="Ask Fleet Guardian" className="fixed right-4 bottom-36 md:bottom-[84px] z-[1500] w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-170px)] rounded-2xl flex flex-col overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow-lg)" }}>
+      <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: "1px solid var(--line)" }}><div><div className="text-[14px] font-semibold">Ask Fleet Guardian</div><div className="text-[11px] muted">Quick answers · simple helper, not an AI model</div></div>
+        <button onClick={() => setOpen(false)} className="muted p-1" aria-label="Close"><Icon name="x" size={16} /></button></div>
+      <div className="flex-1 overflow-auto px-3 py-3 space-y-2.5">
+        {msgs.map((m, i) => <Bubble key={i} m={m} />)}
+        {form && form.state !== "done" && <form onSubmit={submit} noValidate className="rounded-2xl p-3 space-y-2 text-[13px]" style={{ border: "1px solid var(--line)", background: "var(--surface)" }}>
+          <div className="font-medium">Send your question to our team</div>
+          <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value, err: "" })} placeholder="Your name" maxLength={80} autoComplete="name" className="w-full rounded-lg px-3 py-2 outline-none" style={{ border: "1px solid var(--line)", background: "var(--surface)", color: "var(--ink)" }} />
+          <input value={form.email} onChange={e => setForm({ ...form, email: e.target.value, err: "" })} placeholder="Your email" type="email" maxLength={120} autoComplete="email" className="w-full rounded-lg px-3 py-2 outline-none" style={{ border: "1px solid var(--line)", background: "var(--surface)", color: "var(--ink)" }} />
+          <input value={form.website || ""} onChange={e => setForm({ ...form, website: e.target.value })} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+          <div className="text-[11px] muted">We use your name and email only to reply to this question.</div>
+          {form.err && <div className="text-[12px]" style={{ color: "#b42318" }}>{form.err}</div>}
+          <button type="submit" disabled={form.state === "sending"} className="w-full rounded-lg py-2 font-medium" style={{ background: "var(--accent)", color: "#fff", opacity: form.state === "sending" ? .6 : 1 }}>{form.state === "sending" ? "Sending…" : "Send"}</button></form>}
+        <div ref={end}></div></div>
+      <div className="px-3 pt-2 flex gap-1.5 overflow-x-auto" style={{ borderTop: "1px solid var(--line)", scrollbarWidth: "none" }}>{SUGGEST.map(s => <button key={s} onClick={() => ask(s)} className="chip bg-ink-100 text-ink-700 whitespace-nowrap flex-shrink-0">{s}</button>)}</div>
+      <form onSubmit={e => { e.preventDefault(); ask(); }} className="p-3 flex gap-2"><input value={input} onChange={e => setInput(e.target.value)} placeholder="Type your question…" maxLength={400} aria-label="Your question" className="flex-1 rounded-lg px-3 py-2 text-[13px] outline-none" style={{ border: "1px solid var(--line)", background: "var(--surface)", color: "var(--ink)" }} />
+        <button type="submit" className="rounded-lg px-3 font-medium text-[13px]" style={{ background: "var(--ink)", color: "var(--shell)" }}>Ask</button></form>
+    </div>}
+  </>);
+}
+
 /* ---------------------------------------------------------------------- app ---- */
 function App({ onLogout }) {
   const { vehicles: liveVehicles, incidents: liveIncidents, summary, live, zones, down, mode } = useFleet();
-  const [tab, setTab] = useState("live");
+  const [tab, setTab] = useState(() => tabFromHash() || "live");
+  useEffect(() => { const h = () => { const t = tabFromHash(); if (t) setTab(t); }; window.addEventListener("hashchange", h); return () => window.removeEventListener("hashchange", h); }, []);
   const [stations, setStations] = useState([]);
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -1610,6 +1721,7 @@ function App({ onLogout }) {
     {tab === "live" && drawer && sel && <div className="drawer"><Detail v={sel} detail={detail} limits={summary && summary.limits} onBack={() => setDrawer(false)} now={now} onTrip={setTripFor} /></div>}
     {toast && <div className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full text-[13px] shadow-lg" style={{ background: "var(--ink)", color: "var(--shell)" }}>{toast}</div>}
     {tripFor && <TripModal id={tripFor} onClose={() => setTripFor(null)} />}
+    <Assistant vehicles={vehicles} summary={summary} tab={tab} setTab={t => { setTab(t); setDrawer(false); }} />
   </div>);
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<Root />);
