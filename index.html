@@ -160,6 +160,22 @@ tailwind.config = { theme: { extend: { colors: {
   .leaflet-container { background:#eceef2; border-radius:0; }
   .leaflet-tile-pane { filter:grayscale(1) brightness(1.06) contrast(.9); }
   html.dark .leaflet-container { background:#0e1117; }
+  @media (max-width: 767px) {
+    .sidenav { border-right:0 !important; border-top:1px solid var(--line); }
+    .sidenav .nav-item { width:auto; flex-direction:column; justify-content:center; gap:3px; padding:8px 10px; min-width:66px; flex-shrink:0; font-size:10.5px; text-align:center; text-decoration:none; }
+    .sidenav .nav-item.on::before { left:12px; right:12px; top:0; bottom:auto; width:auto; height:3px; border-radius:0 0 3px 3px; }
+    .sidenav .nav-badge { display:none; }
+    .drawer { top:0; width:100%; }
+    .sidenav { scrollbar-width:none; } .sidenav::-webkit-scrollbar { display:none; }
+  }
+  @media (max-width: 639px) {
+    .map-search { right:12px; width:auto !important; max-width:none !important; }
+    .zone-btn, .zone-panel { top:60px !important; }
+    .zone-panel { width:auto !important; left:12px; }
+    .maplegend { flex-wrap:wrap; gap:4px 10px !important; max-width:calc(100% - 64px); }
+    .mappop { left:12px !important; right:12px !important; width:auto !important; bottom:64px !important; }
+  }
+  html, body { max-width:100%; overflow-x:hidden; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
   .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:8px; font-size:12px; cursor:pointer; user-select:none; }
 </style>
@@ -445,10 +461,10 @@ function FleetMap({ vehicles, zones, stations, selected, onSelect, trail, drawMo
 function ZoneTool({ zones, mode, setMode, kind, setKind, name, setName, onDelete, drawApi }) {
   const [open, setOpen] = useState(false);
   const mine = zones.filter(z => z.custom);
-  if (!open && !mode) return <button onClick={() => setOpen(true)} className="searchbox absolute right-3 top-3 z-[1000] cursor-pointer !py-2 hover:!border-[color:var(--ink)]" title="Draw a geofence on the map"><Icon name="pin" size={15} /><span className="text-[12px] font-medium" style={{ color: "var(--ink)" }}>Draw geofence</span></button>;
+  if (!open && !mode) return <button onClick={() => setOpen(true)} className="zone-btn searchbox absolute right-3 top-3 z-[1000] cursor-pointer !py-2 hover:!border-[color:var(--ink)]" title="Draw a geofence on the map"><Icon name="pin" size={15} /><span className="text-[12px] font-medium" style={{ color: "var(--ink)" }}>Draw geofence</span></button>;
   const hint = mode === "circle" ? "Click the centre, move out, then click again to set the radius." : mode === "polygon" ? "Click each corner. Double-click, Enter or Finish to close the shape." : null;
   const btn = (id, label) => <button onClick={() => setMode(mode === id ? null : id)} className={"chip " + (mode === id ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200")}>{label}</button>;
-  return (<div className="absolute right-3 top-3 z-[1000] w-60 rounded-2xl p-3.5 text-[12px]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow-lg)" }}>
+  return (<div className="zone-panel absolute right-3 top-3 z-[1000] w-60 rounded-2xl p-3.5 text-[12px]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow-lg)" }}>
     <div className="flex items-center justify-between mb-2.5"><div className="font-semibold text-[13px]">Draw a geofence</div><button onClick={() => { setOpen(false); setMode(null); }} className="muted hover:text-ink-900"><Icon name="x" size={15} /></button></div>
     <div className="flex gap-1.5 mb-2">{btn("circle", "Circle")}{btn("polygon", "Polygon")}</div>
     <div className="flex gap-1.5 mb-2">
@@ -571,7 +587,7 @@ function Stat({ label, value, hint, color, icon, spark, sparkColor, prefix = "",
 
 function TopBar({ live, mode, inReplay, dark, toggleDark }) {
   const clock = useClock();
-  return (<header className="h-[60px] flex-shrink-0 flex items-center justify-between gap-4 px-5" style={{ background: "var(--shell)", borderBottom: "1px solid var(--line)" }}>
+  return (<header className="h-[60px] flex-shrink-0 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5" style={{ background: "var(--shell)", borderBottom: "1px solid var(--line)" }}>
     <div className="flex items-center gap-6 min-w-0">
       <div className="flex items-center gap-2.5"><Logo /><div className="leading-[1.05] font-semibold text-[13px] tracking-wide uppercase">Fleet<br />Guardian</div></div>
       <div className="hidden md:flex items-center gap-5 text-[13px]">
@@ -580,7 +596,7 @@ function TopBar({ live, mode, inReplay, dark, toggleDark }) {
     <div className="flex items-center gap-2.5">
       <span className="hidden sm:inline-flex items-center gap-2 px-3 h-[34px] rounded-[10px] text-[12px] font-medium" style={{ border: "1px solid var(--line)", background: "var(--surface)" }}>
         <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? "Live" : "Offline"}</span>
-      <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="pill-dark"><Icon name="doc" size={14} />Fleet report</a>
+      <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="pill-dark"><Icon name="doc" size={14} /><span className="hidden sm:inline">Fleet report</span></a>
       <IconBtn icon={dark ? "sun" : "moon"} title={dark ? "Light mode" : "Dark mode"} onClick={toggleDark} />
       <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[12px] font-semibold" style={{ background: "var(--accent-soft)", color: "var(--accent)", border: "1px solid var(--line)" }} title="admin">AD</div>
     </div></header>);
@@ -588,14 +604,14 @@ function TopBar({ live, mode, inReplay, dark, toggleDark }) {
 
 function SideNav({ tab, setTab, alerts, onLogout }) {
   const item = (id, label, icon, badge) => (<button key={id} onClick={() => setTab(id)} className={"nav-item " + (tab === id ? "on" : "")} title={label}>
-    <Icon name={icon} size={19} /><span className="hidden lg:inline">{label}</span>{badge > 0 && <span className="nav-badge hidden lg:inline-flex">{badge}</span>}</button>);
-  const rule = <div className="my-3 mx-5" style={{ borderTop: "1px solid var(--line)" }}></div>;
-  return (<nav className="w-[68px] lg:w-[218px] flex-shrink-0 py-3 flex flex-col" style={{ background: "var(--shell)", borderRight: "1px solid var(--line)" }}>
+    <Icon name={icon} size={19} /><span className="md:hidden lg:inline">{label}</span>{badge > 0 && <span className="nav-badge hidden lg:inline-flex">{badge}</span>}</button>);
+  const rule = <div className="hidden md:block my-3 mx-5" style={{ borderTop: "1px solid var(--line)" }}></div>;
+  return (<nav className="sidenav order-2 md:order-1 w-full md:w-[68px] lg:w-[218px] flex-shrink-0 py-0 md:py-3 flex flex-row md:flex-col overflow-x-auto md:overflow-x-visible" style={{ background: "var(--shell)", borderRight: "1px solid var(--line)" }}>
     {item("live", "Cabs", "car")}{item("business", "Business", "rupee")}{item("planning", "Fleet planning", "cart")}{item("forecast", "Forecast", "trend")}{item("drivers", "Drivers", "user")}{item("maintenance", "Maintenance", "wrench")}
     {rule}{item("alerts", "Alerts", "bell", alerts)}{item("events", "City events", "star")}
-    <div className="flex-1"></div>
-    <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="nav-item no-underline" title="Fleet report"><Icon name="doc" size={19} /><span className="hidden lg:inline">Report</span></a>
-    <button className="nav-item" onClick={onLogout} title="Sign out"><Icon name="logout" size={19} /><span className="hidden lg:inline">Sign out</span></button>
+    <div className="hidden md:block flex-1"></div>
+    <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="nav-item no-underline" title="Fleet report"><Icon name="doc" size={19} /><span className="md:hidden lg:inline">Report</span></a>
+    <button className="nav-item" onClick={onLogout} title="Sign out"><Icon name="logout" size={19} /><span className="md:hidden lg:inline">Sign out</span></button>
   </nav>);
 }
 
@@ -614,7 +630,7 @@ function OfflineCard() {
 const PAGE_TITLES = { business: "Business", planning: "Fleet planning", forecast: "Forecast", drivers: "Drivers", maintenance: "Maintenance", alerts: "Alerts", events: "City events" };
 
 function Page({ title, sub, right, children }) {
-  return (<div className="flex-1 min-w-0 overflow-auto" style={{ background: "var(--bg)" }}><div className="max-w-[1240px] mx-auto px-6 py-6 space-y-5">
+  return (<div className="flex-1 min-w-0 overflow-auto" style={{ background: "var(--bg)" }}><div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
     <div className="flex items-end justify-between gap-4 flex-wrap"><div><h1 className="text-[22px] font-semibold tracking-tight">{title}</h1>{sub && <div className="text-[13px] muted mt-1">{sub}</div>}</div>{right}</div>
     {children}</div></div>);
 }
@@ -1025,7 +1041,9 @@ function DriversTab({ lb, card, sel, setSel, onTrip }) {
 
 /* ---------------------------------------------------------------- login ---- */
 // Demo access gate only. It runs in the browser, so anyone can read these values: it is not real security.
-const ADMIN = { user: "admin", pass: "admin" };
+// Client-side demo gate: only a salted SHA-256 of the account is stored here, never the plain text. This is not real security.
+const ADMIN_HASH = "a27eaacf4bfcb424999545de68651aa4c0412fc0a04c1acb02ca4a1c9fc1f4f9";
+const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map(b => b.toString(16).padStart(2, "0")).join("");
 
 function PlanArt() {
   const major = ["M-20 180 C160 150 300 260 520 210 S760 120 840 160", "M-20 420 C140 380 260 470 430 440 S700 330 840 380",
@@ -1053,10 +1071,12 @@ function Login({ onSuccess }) {
   const submit = e => {
     e.preventDefault(); if (busy) return;
     setBusy(true); setErr("");
-    setTimeout(() => {
-      if (user.trim() === ADMIN.user && pass === ADMIN.pass) onSuccess();
-      else { setBusy(false); setErr("Incorrect username or password."); }
-    }, 500);
+    const started = Date.now();
+    (async () => {
+      let ok = false;
+      try { ok = (await sha256("fleet-guardian:" + user.trim() + ":" + pass)) === ADMIN_HASH; } catch (e) { ok = false; }
+      setTimeout(() => { if (ok) onSuccess(); else { setBusy(false); setErr("Incorrect username or password."); } }, Math.max(0, 500 - (Date.now() - started)));
+    })();
   };
   return (<div className="lg-page min-h-screen grid lg:grid-cols-[minmax(440px,1fr)_1.15fr]">
     <div className="flex flex-col px-8 sm:px-14 py-9 min-h-screen">
@@ -1064,7 +1084,7 @@ function Login({ onSuccess }) {
       <div className="flex-1 flex items-center">
         <form onSubmit={submit} className="w-full max-w-[340px]">
           <h1 className="text-[34px] font-semibold tracking-tight leading-tight"><span className="mask"><span className="mask-in">Sign in</span></span></h1>
-          <p className="text-[14px] mt-2 mb-9" style={{ color: "#6b7280" }}>Use your admin account to continue.</p>
+          <p className="text-[14px] mt-2 mb-9" style={{ color: "#6b7280" }}>Sign in to continue.</p>
           <label className="lg-label" htmlFor="u">Username</label>
           <input id="u" className="lg-input mb-7" value={user} onChange={e => setUser(e.target.value)} autoComplete="username" autoFocus spellCheck={false} />
           <div className="flex items-baseline justify-between"><label className="lg-label" htmlFor="p">Password</label>
@@ -1072,7 +1092,6 @@ function Login({ onSuccess }) {
           <input id="p" className="lg-input" type={show ? "text" : "password"} value={pass} onChange={e => setPass(e.target.value)} autoComplete="current-password" />
           <div className="h-10 pt-3 text-[13px]" style={{ color: "#b42318" }}>{err}</div>
           <button type="submit" className="lg-btn" disabled={busy || !user || !pass}><span>{busy ? "Signing in…" : "Sign in"}</span><span className="arr">→</span></button>
-          <div className="text-[12px] mt-4" style={{ color: "#9aa0ab" }}>Demo: admin / admin</div>
         </form>
       </div>
     </div>
@@ -1245,7 +1264,7 @@ function MapCard({ v, onClose, onDetails, onTrip }) {
 function MapLegend({ vehicles }) {
   const counts = { low: 0, medium: 0, high: 0, critical: 0 };
   Object.values(vehicles).forEach(v => { if (counts[v.riskLevel] !== undefined) counts[v.riskLevel]++; });
-  return (<div className="absolute left-3 bottom-3 z-[1000] flex items-center gap-3 px-3 py-2 rounded-xl text-[11px]"
+  return (<div className="maplegend absolute left-3 bottom-3 z-[1000] flex items-center gap-3 px-3 py-2 rounded-xl text-[11px]"
     style={{ background: "color-mix(in srgb, var(--surface) 88%, transparent)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
     {Object.entries(LEVELS).map(([k, l]) => <span key={k} className="flex items-center gap-1.5 whitespace-nowrap"><span className="w-2 h-2 rounded-full" style={{ background: l.color }}></span><span className="muted">{l.label}</span><b className="tabular-nums">{counts[k]}</b></span>)}
   </div>);
@@ -1526,7 +1545,7 @@ function App({ onLogout }) {
   const livePage = (<>
     <FilterPanel f={f} setF={setF} vehicles={vehicles} models={models} />
     <section className="flex-1 min-w-0 flex flex-col" style={{ background: "var(--bg)" }}>
-      <div className="px-6 pt-5 pb-3 flex flex-wrap items-end justify-between gap-3">
+      <div className="px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-end justify-between gap-3">
         <div><h1 className="text-[22px] font-semibold tracking-tight"><span className="tabular-nums">{filtered.length}</span> cab{filtered.length === 1 ? "" : "s"}{filtered.length !== list.length && <span className="muted font-normal text-[15px]"> of {list.length}</span>}</h1>
           <div className="text-[13px] muted mt-1">{down ? "Live data unavailable" : summary ? (summary.totalVehicles === 0 ? "No cabs reporting yet" : (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100") : "Loading…"}{!down && other && other.count > 0 && <span> · {other.count} other asset{other.count === 1 ? "" : "s"} connected, not counted here</span>}</div></div>
         <div className="flex items-center gap-5 text-[13px]">
@@ -1534,16 +1553,16 @@ function App({ onLogout }) {
             <option value="risk">Highest risk</option><option value="speed">Fastest</option><option value="fuel">Lowest fuel</option><option value="name">Vehicle ID</option></select>
             <span className="absolute right-0 pointer-events-none" style={{ color: "var(--muted)" }}><Icon name="chevron" size={14} /></span></label>
           <button onClick={() => setShowMap(!showMap)} className="flex items-center gap-2 font-medium hover:opacity-70 transition"><span>{showMap ? "Hide map" : "Show map"}</span><Icon name="mapview" size={16} /></button></div></div>
-      {down && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px]" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", border: "1px solid rgba(220,38,38,.25)" }}>Live data is temporarily unavailable. We are reconnecting and will update this page automatically.</div>}
-      <div className="flex-1 min-h-0 flex gap-4 px-6 pb-5">
-        <div className={"overflow-auto " + (showMap ? "w-[340px] xl:w-[392px] flex-shrink-0 space-y-3.5 pr-1" : "flex-1 grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 content-start pb-2")}>
+      {down && <div className="mx-4 sm:mx-6 mb-3 rounded-xl p-3 text-[13px]" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", border: "1px solid rgba(220,38,38,.25)" }}>Live data is temporarily unavailable. We are reconnecting and will update this page automatically.</div>}
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-4 px-4 sm:px-6 pb-5 overflow-y-auto lg:overflow-visible">
+        <div className={"lg:overflow-auto " + (showMap ? "w-full lg:w-[340px] xl:w-[392px] flex-shrink-0 space-y-3.5 lg:pr-1" : "flex-1 grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 content-start pb-2")}>
           {filtered.length === 0 && <div className="panel p-8 text-center text-sm muted col-span-full">{list.length ? <>No cabs match these filters. <button className="underline" style={{ color: "var(--ink)" }} onClick={() => { setF(DEF_F); setQ(""); }}>Reset filters</button></> : (down ? "Live cab data is temporarily unavailable." : summary && summary.totalVehicles === 0 ? "No cabs have reported yet. They appear here as soon as the first telemetry arrives." : <Skeleton rows={3} h={180} />)}</div>}
           {filtered.slice(0, 80).map((v, i) => <VehicleCard key={v.deviceId} v={v} idx={i} sel={selected === v.deviceId} pinned={pins.includes(v.deviceId)} onSelect={() => pick(v)} onPin={() => togglePin(v.deviceId)} />)}</div>
-        {showMap && <div className={"panel flex-1 min-w-0 flex flex-col overflow-hidden relative " + (inReplay ? "replay" : "")}>
+        {showMap && <div className={"panel order-first lg:order-none h-[460px] lg:h-auto flex-none lg:flex-1 min-w-0 flex flex-col overflow-hidden relative " + (inReplay ? "replay" : "")}>
           <div className="flex-1 min-h-0 relative">
             <FleetMap vehicles={fMap} zones={zones} stations={stations} selected={selected} onSelect={setSelected} trail={!inReplay && detail && detail.trail}
               drawMode={drawMode} onDraw={saveZone} onCancelDraw={() => setDrawMode(null)} drawApi={drawApi} events={evs || []} focus={focusEv} />
-            <div className="absolute left-3 top-3 z-[1000] w-[270px] max-w-[60%]"><div className="searchbox"><Icon name="search" size={16} /><input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && filtered[0]) pick(filtered[0]); }} placeholder="Search cab or model…" />{q && <button onClick={() => setQ("")}><Icon name="x" size={14} /></button>}</div></div>
+            <div className="map-search absolute left-3 top-3 z-[1000] w-[270px] max-w-[60%]"><div className="searchbox"><Icon name="search" size={16} /><input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && filtered[0]) pick(filtered[0]); }} placeholder="Search cab or model…" />{q && <button onClick={() => setQ("")}><Icon name="x" size={14} /></button>}</div></div>
             <ZoneTool zones={zones} mode={drawMode} setMode={setDrawMode} kind={drawKind} setKind={setDrawKind} name={drawName} setName={setDrawName} onDelete={deleteZone} drawApi={drawApi} />
             <MapLegend vehicles={fMap} />
             {mapVeh && <MapCard v={mapVeh} onClose={() => setSelected(null)} onDetails={() => setDrawer(true)} onTrip={() => setTripFor(mapVeh.deviceId)} />}
@@ -1584,12 +1603,12 @@ function App({ onLogout }) {
   return (<div className="h-screen flex flex-col" style={{ background: "var(--shell)" }}>
     <TopBar live={live} mode={mode} inReplay={inReplay} dark={dark} toggleDark={toggleDark} />
     {down && summary && <div className="flex-shrink-0 px-5 py-2 text-[13px] flex items-center gap-2" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", borderBottom: "1px solid rgba(220,38,38,.25)" }}><Icon name="alert" size={15} />Connection interrupted. Showing the most recent data while we reconnect…</div>}
-    <div className="flex-1 min-h-0 flex">
+    <div className="flex-1 min-h-0 flex flex-col md:flex-row">
       <SideNav tab={tab} setTab={t => { setTab(t); setDrawer(false); }} alerts={critCount} onLogout={onLogout} />
-      <div key={tab} className="flex-1 min-w-0 flex tab-in">{content}</div>
+      <div key={tab} className="flex-1 min-w-0 min-h-0 flex tab-in order-1 md:order-2">{content}</div>
     </div>
     {tab === "live" && drawer && sel && <div className="drawer"><Detail v={sel} detail={detail} limits={summary && summary.limits} onBack={() => setDrawer(false)} now={now} onTrip={setTripFor} /></div>}
-    {toast && <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full text-[13px] shadow-lg" style={{ background: "var(--ink)", color: "var(--shell)" }}>{toast}</div>}
+    {toast && <div className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2.5 rounded-full text-[13px] shadow-lg" style={{ background: "var(--ink)", color: "var(--shell)" }}>{toast}</div>}
     {tripFor && <TripModal id={tripFor} onClose={() => setTripFor(null)} />}
   </div>);
 }
