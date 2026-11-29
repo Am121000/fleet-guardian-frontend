@@ -14,7 +14,7 @@ Condense, our own apps process it there, and a web dashboard shows the result.
 
 ![Architecture](docs/architecture.svg)
 
-**Live dashboard:** https://fleet-guardian-frontend.vercel.app/ (sign-in details are in the hackathon submission)
+**Live dashboard:** https://fleet-guardian-frontend.vercel.app/ (sign-in details are in "For the jury" below)
 
 ### The three repositories
 
@@ -34,13 +34,42 @@ Condense, our own apps process it there, and a web dashboard shows the result.
 4. The **dashboard** on Vercel calls that API and updates live.
 
 ---
+## For the jury
+
+**Live dashboard:** https://fleet-guardian-frontend.vercel.app/
+
+**Sign in:** username `admin`, password `admin`. This is a demo account only. It is a simple gate in the web page, and there is no real or personal data behind it.
+
+**Live backend check:** open `https://app.condense.io/9aa1b586-85b0-4c0d-a21a-ea0e067460a3/api/health`. A healthy run shows `"status":"ok"`, `"kafka":{"connected":true,"error":null}` and a `received` number that keeps growing.
+
+**The pipeline on Condense** (see `docs/condense-pipeline.png` in the backend repo):
+
+| Step | Name on Condense | What it is | Topic it uses |
+|---|---|---|---|
+| Input | `fleet-data-simulator` | Condense's own Data Simulator connector | writes `sales_ocean_test_fleet` |
+| Transform | `Fleet Data Enricher` | our app, built from the `fleet-guardian-simulator` repo (`SIM_MODE=both`) | reads `sales_ocean_test_fleet`, writes `sales-ocean_fleet_events` |
+| Output | `Fleet Guardian Backend` | our app, built from the `fleet-guardian-backend` repo | reads `sales-ocean_fleet_events`, serves the dashboard over HTTPS |
+
+Consumer groups: `sales-ocean_fleet-guardian-enricher` and `sales-ocean_fleet-guardian`.
+
+**How to check it yourself, without any password:**
+1. Open the health link above and refresh it twice. `received` should go up each time.
+2. Open the dashboard and sign in. The 16 simulated cabs plus 5 cabs from the Condense Data Simulator (`VH-1101` to `VH-1105`, converted by the enricher) move on the map.
+3. On any of those cabs, "Details" explains the risk score.
+
+**Not shared here:** the Kafka password and access to our Condense workspace. Nothing in this repository contains a secret; the settings are read from environment variables (see `.env.example`).
+
+**Repositories:** [backend](https://github.com/Am121000/fleet-guardian-backend) · [simulator and enricher](https://github.com/Am121000/fleet-guardian-simulator) · [dashboard](https://github.com/Am121000/fleet-guardian-frontend). All three are MIT licensed.
+
+---
+
 ## This repo: the dashboard
 
 A single-page React + Tailwind + Leaflet app (no build step, libraries load from CDNs). Black, blue and white theme with a dark
 mode. It works on phones, tablets and desktops: on small screens the navigation becomes a bottom bar and the map sits above the cab list.
 
 **Sign-in** is a client-side demo gate: only a hash of the demo account is stored in `index.html`, never the plain text. It keeps
-casual visitors out of a demo and is **not real security**. The sign-in details are in the hackathon submission.
+casual visitors out of a demo and is **not real security**. The demo sign-in is listed under "For the jury" above.
 
 ### Pages
 **Cabs** (filters, cab cards with state, platform and today's earnings, map, details drawer, geofence drawing, time machine),
@@ -81,3 +110,6 @@ environment variables. Set in Project Settings, Environment Variables:
 Redeploy after changing a variable. The backend must be served over https (a page on https cannot call an http backend).
 
 Map data © OpenStreetMap contributors.
+
+## License
+MIT. See `LICENSE`.
