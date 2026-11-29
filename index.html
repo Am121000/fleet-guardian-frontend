@@ -577,7 +577,7 @@ function TopBar({ live, mode, inReplay, dark, toggleDark }) {
         <span className="flex items-center gap-2"><Icon name="nav" size={15} />Bengaluru, IN</span></div></div>
     <div className="flex items-center gap-2.5">
       <span className="hidden sm:inline-flex items-center gap-2 px-3 h-[34px] rounded-[10px] text-[12px] font-medium" style={{ border: "1px solid var(--line)", background: "var(--surface)" }}>
-        <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? (mode === "poll" ? "Live · polling" : "Live") : "Offline"}</span>
+        <span className={"w-2 h-2 rounded-full " + (live ? "bg-emerald-500 livedot" : "bg-red-500")}></span>{inReplay ? "Replay" : live ? "Live" : "Offline"}</span>
       <a href={API_BASE + "/api/report.html"} target="_blank" rel="noreferrer" className="pill-dark"><Icon name="doc" size={14} />Fleet report</a>
       <IconBtn icon={dark ? "sun" : "moon"} title={dark ? "Light mode" : "Dark mode"} onClick={toggleDark} />
       <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[12px] font-semibold" style={{ background: "var(--accent-soft)", color: "var(--accent)", border: "1px solid var(--line)" }} title="admin">AD</div>
@@ -598,12 +598,16 @@ function SideNav({ tab, setTab, alerts, onLogout }) {
 }
 
 function OfflineCard() {
-  const unset = !API_BASE && !/^(localhost|127\.)/.test(location.hostname);
+  useEffect(() => {
+    // developer hint, kept off the screen
+    console.warn("Fleet Guardian: the data service is not reachable at " + (API_BASE || location.origin) + ". " +
+      (!API_BASE && !/^(localhost|127\.)/.test(location.hostname) ? "No address is configured: set API_BASE for this deployment. " : "") + "Check that the service is running, served over https, and that CORS_ORIGINS allows this site.");
+  }, []);
   return (<div className="panel py-14 px-6 flex flex-col items-center text-center gap-3">
     <span className="tile-icon" style={{ width: 52, height: 52, borderRadius: 18, background: "rgba(220,38,38,.12)", color: "#dc2626" }}><Icon name="alert" size={26} /></span>
-    <div className="font-semibold text-[16px]">Can't reach the backend</div>
-    <div className="text-sm muted max-w-md leading-relaxed">{unset ? <>No backend address is configured for this site. Set <b style={{ color: "var(--ink)" }}>API_BASE</b> in the hosting settings and redeploy.</> : <>The dashboard is trying <b style={{ color: "var(--ink)" }}>{API_BASE || location.origin}</b> and getting no answer. Check that the backend is running, that it is served over https, and that its CORS_ORIGINS includes this page.</>} This page keeps retrying.</div>
-    <button className="pill-dark mt-1" onClick={() => location.reload()}>Try again</button></div>);
+    <div className="font-semibold text-[16px]">Live data is unavailable</div>
+    <div className="text-sm muted max-w-md leading-relaxed">We can't connect to your fleet data right now. This is usually temporary. This page will keep trying and update as soon as the connection returns.</div>
+    <button className="pill-dark mt-1" onClick={() => location.reload()}>Retry now</button></div>);
 }
 const PAGE_TITLES = { business: "Business", planning: "Fleet planning", forecast: "Forecast", drivers: "Drivers", maintenance: "Maintenance", alerts: "Alerts", events: "City events" };
 
@@ -1278,7 +1282,7 @@ function Stars({ r }) { return <span className="inline-flex items-center gap-1 t
 function BusinessPage({ biz, trips, onPick }) {
   if (!biz) return <div className="space-y-5"><div className="panel p-5"><Skeleton rows={2} h={80} /></div><div className="panel p-5"><Skeleton rows={4} h={48} /></div></div>;
   const f = biz.fleet, plats = biz.platforms, vs = biz.vehicles, td = biz.today, days = biz.window.days;
-  if (!f.trips) return <div className="panel p-10 text-center text-sm muted">No trips yet. Start the simulator with trips enabled and they will appear here.</div>;
+  if (!f.trips) return <div className="panel p-10 text-center text-sm muted">No trips recorded yet. Trip data appears here as soon as cabs complete their first trips.</div>;
   const bestHr = plats.length ? Math.max(...plats.map(p => p.netPerBusyHour)) : 0, maxProfit = Math.max(1, ...vs.map(v => Math.abs(v.profitPerDay)));
   return (<div className="space-y-5">
     <div className="text-[13px] muted -mt-2">Last {days} days · today so far: <b style={{ color: "var(--ink)" }}>{td.trips} trips</b>, <b style={{ color: "var(--ink)" }}>{inr(td.net)}</b> earned after platform fees</div>
@@ -1520,17 +1524,16 @@ function App({ onLogout }) {
     <section className="flex-1 min-w-0 flex flex-col" style={{ background: "var(--bg)" }}>
       <div className="px-6 pt-5 pb-3 flex flex-wrap items-end justify-between gap-3">
         <div><h1 className="text-[22px] font-semibold tracking-tight"><span className="tabular-nums">{filtered.length}</span> cab{filtered.length === 1 ? "" : "s"}{filtered.length !== list.length && <span className="muted font-normal text-[15px]"> of {list.length}</span>}</h1>
-          <div className="text-[13px] muted mt-1">{down ? "Can't reach the backend" : summary ? (summary.totalVehicles === 0 ? "No cabs reporting yet" : (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100") : "Loading…"}</div></div>
+          <div className="text-[13px] muted mt-1">{down ? "Live data unavailable" : summary ? (summary.totalVehicles === 0 ? "No cabs reporting yet" : (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100") : "Loading…"}</div></div>
         <div className="flex items-center gap-5 text-[13px]">
           <label className="relative flex items-center gap-1.5 cursor-pointer"><select value={sortKey} onChange={e => setSortKey(e.target.value)} className="appearance-none bg-transparent pr-5 outline-none cursor-pointer font-medium" style={{ color: "var(--ink)" }}>
             <option value="risk">Highest risk</option><option value="speed">Fastest</option><option value="fuel">Lowest fuel</option><option value="name">Vehicle ID</option></select>
             <span className="absolute right-0 pointer-events-none" style={{ color: "var(--muted)" }}><Icon name="chevron" size={14} /></span></label>
           <button onClick={() => setShowMap(!showMap)} className="flex items-center gap-2 font-medium hover:opacity-70 transition"><span>{showMap ? "Hide map" : "Show map"}</span><Icon name="mapview" size={16} /></button></div></div>
-      {down && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px] bg-red-50 text-red-700 border border-red-200">Can't reach the backend at <b>{API_BASE || location.origin}</b>. Check that it is running and that CORS_ORIGINS allows this page.</div>}
-      {!down && summary && summary.totalVehicles === 0 && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px] note-blue">Connected. Waiting for cabs to report. Start the simulator and they will appear here.</div>}
+      {down && <div className="mx-6 mb-3 rounded-xl p-3 text-[13px]" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", border: "1px solid rgba(220,38,38,.25)" }}>Live data is temporarily unavailable. We are reconnecting and will update this page automatically.</div>}
       <div className="flex-1 min-h-0 flex gap-4 px-6 pb-5">
         <div className={"overflow-auto " + (showMap ? "w-[340px] xl:w-[392px] flex-shrink-0 space-y-3.5 pr-1" : "flex-1 grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 content-start pb-2")}>
-          {filtered.length === 0 && <div className="panel p-8 text-center text-sm muted col-span-full">{list.length ? <>No cabs match these filters. <button className="underline" style={{ color: "var(--ink)" }} onClick={() => { setF(DEF_F); setQ(""); }}>Reset filters</button></> : (down ? "No cab data yet, because the backend can't be reached." : summary && summary.totalVehicles === 0 ? "No cabs have reported yet. They appear here as soon as the first telemetry arrives." : <Skeleton rows={3} h={180} />)}</div>}
+          {filtered.length === 0 && <div className="panel p-8 text-center text-sm muted col-span-full">{list.length ? <>No cabs match these filters. <button className="underline" style={{ color: "var(--ink)" }} onClick={() => { setF(DEF_F); setQ(""); }}>Reset filters</button></> : (down ? "Live cab data is temporarily unavailable." : summary && summary.totalVehicles === 0 ? "No cabs have reported yet. They appear here as soon as the first telemetry arrives." : <Skeleton rows={3} h={180} />)}</div>}
           {filtered.slice(0, 80).map((v, i) => <VehicleCard key={v.deviceId} v={v} idx={i} sel={selected === v.deviceId} pinned={pins.includes(v.deviceId)} onSelect={() => pick(v)} onPin={() => togglePin(v.deviceId)} />)}</div>
         {showMap && <div className={"panel flex-1 min-w-0 flex flex-col overflow-hidden relative " + (inReplay ? "replay" : "")}>
           <div className="flex-1 min-h-0 relative">
@@ -1571,12 +1574,12 @@ function App({ onLogout }) {
     : tab === "business" ? <Page title="Business" sub="Trips, earnings and profit across your platforms, and what to do about them."><BusinessPage biz={biz} trips={recentTrips && recentTrips.trips} onPick={id => { setSelected(id); setTab("live"); const v = vehicles[id]; if (v && v.lat != null) setFocusEv({ lat: v.lat, lon: v.lon, n: Date.now() }); }} /></Page>
     : tab === "planning" ? <Page title="Fleet planning" sub="Which cabs earn the most for their cost, to guide what you buy next."><PlanningPage plan={plan} /></Page>
     : tab === "alerts" ? alertsPage : tab === "events" ? eventsPage : livePage;
-  const offline = down && !summary;                                   // never reached the backend: say so instead of showing empty or loading pages
+  const offline = down && !summary;                                   // never connected: say so instead of showing empty or loading pages
   const content = offline && tab !== "live" ? <Page title={PAGE_TITLES[tab] || "Fleet Guardian"}><OfflineCard /></Page> : inner;
 
   return (<div className="h-screen flex flex-col" style={{ background: "var(--shell)" }}>
     <TopBar live={live} mode={mode} inReplay={inReplay} dark={dark} toggleDark={toggleDark} />
-    {down && summary && <div className="flex-shrink-0 px-5 py-2 text-[13px] flex items-center gap-2" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", borderBottom: "1px solid rgba(220,38,38,.25)" }}><Icon name="alert" size={15} />Lost the connection to the backend. Showing the last data received. Retrying…</div>}
+    {down && summary && <div className="flex-shrink-0 px-5 py-2 text-[13px] flex items-center gap-2" style={{ background: "rgba(220,38,38,.1)", color: "#dc2626", borderBottom: "1px solid rgba(220,38,38,.25)" }}><Icon name="alert" size={15} />Connection interrupted. Showing the most recent data while we reconnect…</div>}
     <div className="flex-1 min-h-0 flex">
       <SideNav tab={tab} setTab={t => { setTab(t); setDrawer(false); }} alerts={critCount} onLogout={onLogout} />
       <div key={tab} className="flex-1 min-w-0 flex tab-in">{content}</div>
