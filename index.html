@@ -1102,7 +1102,8 @@ function Root() {
   return authed ? <App onLogout={logout} /> : <Login onSuccess={login} />;
 }
 
-function Wheel({ cx, cy }) {
+function Wheel({ cx: cx0, cy: cy0 }) {
+  const cx = Number(cx0), cy = Number(cy0);
   const spokes = [0, 1, 2, 3, 4].map(i => { const t = i * 72 * Math.PI / 180; return [cx + Math.cos(t) * 4, cy + Math.sin(t) * 4, cx + Math.cos(t) * 10, cy + Math.sin(t) * 10]; });
   return (<g><circle cx={cx} cy={cy} r="22" fill="#0b0d11" /><circle cx={cx} cy={cy} r="19" fill="#16181d" /><circle cx={cx} cy={cy} r="11.5" fill="#d3d8e0" />
     {spokes.map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="#8993a3" strokeWidth="2.2" strokeLinecap="round" />)}<circle cx={cx} cy={cy} r="3.4" fill="#8993a3" /></g>);
@@ -1446,6 +1447,7 @@ function App({ onLogout }) {
   const togglePin = id => setPins(p => { const n = p.includes(id) ? p.filter(x => x !== id) : [...p, id]; try { localStorage.setItem("fg-pins", JSON.stringify(n)); } catch (e) {} return n; });
   const maint = usePoll("/api/maintenance", 4000, tab === "maintenance");
   const biz = usePoll("/api/business/summary?days=7", 6000, tab === "business");
+  const other = usePoll("/api/assets/other", 10000, tab === "live");
   const plan = usePoll("/api/fleet/planning?days=7", 6000, tab === "planning");
   const recentTrips = usePoll("/api/trips?limit=12", 6000, tab === "business");
   const drawApi = useRef(null);
@@ -1524,7 +1526,7 @@ function App({ onLogout }) {
     <section className="flex-1 min-w-0 flex flex-col" style={{ background: "var(--bg)" }}>
       <div className="px-6 pt-5 pb-3 flex flex-wrap items-end justify-between gap-3">
         <div><h1 className="text-[22px] font-semibold tracking-tight"><span className="tabular-nums">{filtered.length}</span> cab{filtered.length === 1 ? "" : "s"}{filtered.length !== list.length && <span className="muted font-normal text-[15px]"> of {list.length}</span>}</h1>
-          <div className="text-[13px] muted mt-1">{down ? "Live data unavailable" : summary ? (summary.totalVehicles === 0 ? "No cabs reporting yet" : (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100") : "Loading…"}</div></div>
+          <div className="text-[13px] muted mt-1">{down ? "Live data unavailable" : summary ? (summary.totalVehicles === 0 ? "No cabs reporting yet" : (summary.criticalVehicles ? summary.criticalVehicles + " need attention" : "None need attention") + " · fleet safety " + Math.round(100 - avg) + "/100") : "Loading…"}{!down && other && other.count > 0 && <span> · {other.count} other asset{other.count === 1 ? "" : "s"} connected, not counted here</span>}</div></div>
         <div className="flex items-center gap-5 text-[13px]">
           <label className="relative flex items-center gap-1.5 cursor-pointer"><select value={sortKey} onChange={e => setSortKey(e.target.value)} className="appearance-none bg-transparent pr-5 outline-none cursor-pointer font-medium" style={{ color: "var(--ink)" }}>
             <option value="risk">Highest risk</option><option value="speed">Fastest</option><option value="fuel">Lowest fuel</option><option value="name">Vehicle ID</option></select>
